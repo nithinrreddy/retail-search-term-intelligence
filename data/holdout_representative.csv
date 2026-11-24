@@ -1,0 +1,55 @@
+term_id,product_id,product_title,category,search_term,relevance_label,annotation_notes
+R001,P001,Stride Pro Running Shoe,Running Shoes,running shoes under 100 dollars,relevant,Shopping for running shoes; exact price is not provided.
+R002,P001,Stride Pro Running Shoe,Running Shoes,lightweight jogging shoes,relevant,Jogging is a normal use for running shoes.
+R003,P001,Stride Pro Running Shoe,Running Shoes,running shoe sale,relevant,Clear shopping intent for running shoes.
+R004,P001,Stride Pro Running Shoe,Running Shoes,shoes for flat feet running,relevant,"Looking for running shoes, although flat-foot support is not confirmed."
+R005,P001,Stride Pro Running Shoe,Running Shoes,running sneakers for men,relevant,Running sneakers match the product; men's sizing is not specified.
+R006,P001,Stride Pro Running Shoe,Running Shoes,cross training shoes,uncertain,"Cross-training shoes can overlap with running shoes, but the intended activity differs."
+R007,P001,Stride Pro Running Shoe,Running Shoes,walking shoes for women,uncertain,"Running shoes can be used for walking, but women's fit and walking-specific design are unclear."
+R008,P001,Stride Pro Running Shoe,Running Shoes,road running shoes for men,relevant,Road running matches the product's intended use.
+R009,P001,Stride Pro Running Shoe,Running Shoes,best cushioned running shoes,relevant,Comparing running shoes; cushioning details are not provided.
+R010,P002,TrailMax Waterproof Hiking Boot,Hiking Boots,mens hiking boots waterproof,relevant,Waterproof hiking boots directly match the search.
+R011,P002,TrailMax Waterproof Hiking Boot,Hiking Boots,boots for day hikes,relevant,Hiking boots are appropriate for day hikes.
+R012,P002,TrailMax Waterproof Hiking Boot,Hiking Boots,insulated winter hiking boots,uncertain,Winter insulation is requested but not mentioned in the product title.
+R013,P002,TrailMax Waterproof Hiking Boot,Hiking Boots,work boots steel toe,unrelated,Steel-toe work boots are intended for workplace protection.
+R014,P002,TrailMax Waterproof Hiking Boot,Hiking Boots,hiking boots size 11,relevant,Shopping for hiking boots; size availability is unknown.
+R015,P002,TrailMax Waterproof Hiking Boot,Hiking Boots,trail running shoes,unrelated,Trail running shoes are a different footwear type from hiking boots.
+R016,P002,TrailMax Waterproof Hiking Boot,Hiking Boots,waterproof ankle boots,uncertain,Waterproof ankle boots could mean hiking boots or casual footwear.
+R017,P002,TrailMax Waterproof Hiking Boot,Hiking Boots,snow boots for women,uncertain,"Snow boots may overlap with winter hiking footwear, but insulation and fit are unclear."
+R018,P002,TrailMax Waterproof Hiking Boot,Hiking Boots,lightweight hiking boots for backpacking,relevant,Backpacking is a hiking use; weight is not confirmed.
+R019,P003,CloudSoft Memory Foam Pillow,Bedding,pillow for back sleepers,relevant,A sleeping pillow matches the requested use.
+R020,P003,CloudSoft Memory Foam Pillow,Bedding,best pillow for neck support,relevant,Shopping for a supportive sleeping pillow.
+R021,P003,CloudSoft Memory Foam Pillow,Bedding,restwell bedding products,uncertain,The search names another bedding brand and does not specify a product.
+R022,P003,CloudSoft Memory Foam Pillow,Bedding,cooling gel pillow,uncertain,The advertised pillow may not have cooling gel.
+R023,P003,CloudSoft Memory Foam Pillow,Bedding,body pillow for side sleeping,unrelated,A body pillow is a different form of pillow.
+R024,P003,CloudSoft Memory Foam Pillow,Bedding,throw pillows for couch,unrelated,Decorative couch pillows have a different purpose.
+R025,P003,CloudSoft Memory Foam Pillow,Bedding,pillow cases queen size,unrelated,"Looking for pillowcases, not a pillow."
+R026,P003,CloudSoft Memory Foam Pillow,Bedding,firm memory foam pillow,relevant,Memory foam matches directly; firmness is not stated.
+R027,P003,CloudSoft Memory Foam Pillow,Bedding,pillow for hot sleepers,uncertain,Cooling performance for hot sleepers is not established.
+R028,P004,ProBlend 900W Blender,Kitchen Appliances,best blender for protein shakes,relevant,Protein shakes are a typical blender use.
+R029,P004,ProBlend 900W Blender,Kitchen Appliances,blender with ice crusher,relevant,Looking for a blender for ice crushing; exact capability is not confirmed.
+R030,P004,ProBlend 900W Blender,Kitchen Appliances,kitchencore appliance reviews,uncertain,The query names another appliance brand without specifying a blender.
+R031,P004,ProBlend 900W Blender,Kitchen Appliances,food processor for chopping vegetables,unrelated,A food processor is a different appliance for the requested chopping task.
+R032,P004,ProBlend 900W Blender,Kitchen Appliances,blender jar replacement part,unrelated,"Looking for a replacement part, not a complete blender."
+R033,P004,ProBlend 900W Blender,Kitchen Appliances,immersion hand blender,unrelated,An immersion blender is a different appliance format.
+R034,P004,ProBlend 900W Blender,Kitchen Appliances,smoothie maker machine,relevant,A countertop blender can make smoothies.
+R035,P004,ProBlend 900W Blender,Kitchen Appliances,blender for daily smoothies,relevant,Making smoothies is a normal blender use.
+R036,P004,ProBlend 900W Blender,Kitchen Appliances,quiet blender for apartments,uncertain,Noise level is important here but not stated in the product details.
+R037,P005,Glow Vitamin C Serum 30ml,Skincare,vitamin c serum before bed,unrelated,Asking about when to apply serum rather than shopping for it.
+R038,P005,Glow Vitamin C Serum 30ml,Skincare,best face serum for glow,relevant,A brightening vitamin C serum fits the desired facial glow.
+R039,P005,Glow Vitamin C Serum 30ml,Skincare,lumera skincare products,uncertain,The query names another skincare brand without identifying a product type.
+R040,P005,Glow Vitamin C Serum 30ml,Skincare,anti aging serum for wrinkles,relevant,Vitamin C serum is relevant to anti-aging skincare research.
+R041,P005,Glow Vitamin C Serum 30ml,Skincare,serum for oily acne prone skin,uncertain,The serum's suitability for oily or acne-prone skin is not established.
+R042,P005,Glow Vitamin C Serum 30ml,Skincare,vitamin c tablets for immunity,unrelated,Oral vitamin supplements are different from topical skincare.
+R043,P005,Glow Vitamin C Serum 30ml,Skincare,lightweight daily face cream,unrelated,Looking for a face cream rather than a serum.
+R044,P005,Glow Vitamin C Serum 30ml,Skincare,30ml serum bottle dropper,uncertain,Could mean a dropper bottle or a serum packaged with one.
+R045,P005,Glow Vitamin C Serum 30ml,Skincare,serum for dark spots and sun damage,relevant,Vitamin C facial serum is relevant to the requested brightening use.
+R046,P006,Apexor Mesh Gaming Chair Pro,Gaming Chairs,gaming chair reviews and ratings,relevant,Reviews and ratings suggest purchase research for gaming chairs.
+R047,P006,Apexor Mesh Gaming Chair Pro,Gaming Chairs,gaming chair for lower back pain,relevant,Shopping for a gaming chair with back support; specific support features are unknown.
+R048,P006,Apexor Mesh Gaming Chair Pro,Gaming Chairs,apexor chair size and weight limit,relevant,Checking dimensions and weight capacity of the advertised chair before purchase.
+R049,P006,Apexor Mesh Gaming Chair Pro,Gaming Chairs,breathable mesh seat for desk work,relevant,Mesh seating fits the request for a breathable desk chair.
+R050,P006,Apexor Mesh Gaming Chair Pro,Gaming Chairs,gaming desk and chair setup,relevant,The advertised chair could be part of the requested gaming setup.
+R051,P006,Apexor Mesh Gaming Chair Pro,Gaming Chairs,pc gaming accessories,uncertain,Gaming accessories is broad and may or may not include chairs.
+R052,P006,Apexor Mesh Gaming Chair Pro,Gaming Chairs,chair with good back support for long sitting,relevant,A gaming chair is relevant to seating for extended periods.
+R053,P006,Apexor Mesh Gaming Chair Pro,Gaming Chairs,gaming chair with footrest,uncertain,A footrest is specifically requested but not mentioned in the title.
+R054,P006,Apexor Mesh Gaming Chair Pro,Gaming Chairs,racing style gaming chair,uncertain,The chair's racing-style design is not confirmed.

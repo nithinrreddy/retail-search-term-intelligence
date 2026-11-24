@@ -1,0 +1,37 @@
+term_id,product_id,product_title,category,search_term,relevance_label,annotation_notes
+C001,P001,Stride Pro Running Shoe,Running Shoes,sneakers for jogging,relevant,Jogging sneakers are another way to describe running shoes.
+C002,P001,Stride Pro Running Shoe,Running Shoes,shoe rack organizer,unrelated,"Looking for shoe storage, not footwear."
+C003,P001,Stride Pro Running Shoe,Running Shoes,running shoe repair instructions,unrelated,Repair instructions suggest the shoes are already owned.
+C004,P001,Stride Pro Running Shoe,Running Shoes,best running shoes for jogging,relevant,Comparing running shoes before buying.
+C005,P001,Stride Pro Running Shoe,Running Shoes,adidas running shoes,uncertain,"Same product type, but the search specifies Adidas."
+C006,P001,Stride Pro Running Shoe,Running Shoes,asics gel kayano,uncertain,Looking for a specific ASICS running shoe model.
+C007,P002,TrailMax Waterproof Hiking Boot,Hiking Boots,footwear for mountain trails,relevant,Hiking boots are suitable footwear for mountain trails.
+C008,P002,TrailMax Waterproof Hiking Boot,Hiking Boots,boot cut jeans,unrelated,Boot cut refers to the style of jeans.
+C009,P002,TrailMax Waterproof Hiking Boot,Hiking Boots,how to re-waterproof leather boots,unrelated,Maintenance advice for boots the shopper already owns.
+C010,P002,TrailMax Waterproof Hiking Boot,Hiking Boots,best hiking boots for wide feet,relevant,Shopping for hiking boots; wide fit is not confirmed.
+C011,P002,TrailMax Waterproof Hiking Boot,Hiking Boots,columbia hiking boots,uncertain,"Same product type, but Columbia is specified."
+C012,P002,TrailMax Waterproof Hiking Boot,Hiking Boots,salomon hiking boots,uncertain,"Same product type, but Salomon is specified."
+C013,P003,CloudSoft Memory Foam Pillow,Bedding,head support cushion for sleeping,relevant,A sleeping cushion for head support matches the pillow's purpose.
+C014,P003,CloudSoft Memory Foam Pillow,Bedding,pillow fight toys for kids,unrelated,Looking for toys rather than a sleeping pillow.
+C015,P003,CloudSoft Memory Foam Pillow,Bedding,how to wash a memory foam pillow,unrelated,Washing instructions are post-purchase care.
+C016,P003,CloudSoft Memory Foam Pillow,Bedding,best pillow for neck pain reviews,relevant,Researching pillows for neck pain before buying.
+C017,P003,CloudSoft Memory Foam Pillow,Bedding,purple pillow,uncertain,Could refer to the Purple brand or a pillow color; neither is confirmed.
+C018,P003,CloudSoft Memory Foam Pillow,Bedding,casper pillow,uncertain,Casper is a competing pillow brand.
+C019,P004,ProBlend 900W Blender,Kitchen Appliances,machine for crushing ice and making smoothies,relevant,Both tasks are typical uses of a countertop blender.
+C020,P004,ProBlend 900W Blender,Kitchen Appliances,blender attachment for stand mixer,unrelated,"Looking for a stand mixer attachment, not a standalone blender."
+C021,P004,ProBlend 900W Blender,Kitchen Appliances,how to clean a blender after use,unrelated,Cleaning advice for an existing blender.
+C022,P004,ProBlend 900W Blender,Kitchen Appliances,best blender for smoothies reviews,relevant,Reviews indicate someone comparing blenders before purchase.
+C023,P004,ProBlend 900W Blender,Kitchen Appliances,breville blender,uncertain,"Same appliance type, but Breville is specified."
+C024,P004,ProBlend 900W Blender,Kitchen Appliances,cuisinart blender,uncertain,"Same appliance type, but Cuisinart is specified."
+C025,P005,Glow Vitamin C Serum 30ml,Skincare,brightening face treatment drops,relevant,Brightening facial drops match the intended use of vitamin C serum.
+C026,P005,Glow Vitamin C Serum 30ml,Skincare,serum designed specifically for hair growth and shine,unrelated,Hair serum serves a different purpose from facial serum.
+C027,P005,Glow Vitamin C Serum 30ml,Skincare,how to apply vitamin c serum correctly,unrelated,"Asking how to use the serum, rather than which one to buy."
+C028,P005,Glow Vitamin C Serum 30ml,Skincare,does vitamin c serum really work,relevant,Checking effectiveness before deciding whether to buy.
+C029,P005,Glow Vitamin C Serum 30ml,Skincare,paulas choice vitamin c serum,uncertain,"Same serum type, but Paula's Choice is specified."
+C030,P005,Glow Vitamin C Serum 30ml,Skincare,drunk elephant vitamin c serum,uncertain,"Same serum type, but Drunk Elephant is specified."
+C031,P006,Apexor Mesh Gaming Chair Pro,Gaming Chairs,comfortable seat for long gaming sessions,relevant,A gaming chair fits the need for comfortable seating during play.
+C032,P006,Apexor Mesh Gaming Chair Pro,Gaming Chairs,chair cover protector,unrelated,Looking for a chair cover rather than the chair itself.
+C033,P006,Apexor Mesh Gaming Chair Pro,Gaming Chairs,steps to put together a mesh office chair,unrelated,Assembly instructions suggest an existing chair.
+C034,P006,Apexor Mesh Gaming Chair Pro,Gaming Chairs,best gaming chair for back pain reviews,relevant,Comparing gaming chairs for comfort and back support.
+C035,P006,Apexor Mesh Gaming Chair Pro,Gaming Chairs,razer gaming chair,uncertain,"Same chair type, but Razer is specified."
+C036,P006,Apexor Mesh Gaming Chair Pro,Gaming Chairs,dxracer gaming chair,uncertain,"Same chair type, but DXRacer is specified."

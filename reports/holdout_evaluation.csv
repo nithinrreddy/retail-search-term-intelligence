@@ -1,0 +1,5 @@
+model,precision_macro,recall_macro,f1_macro,mcc,roc_auc_macro
+[representative] Rules baseline,0.568,0.502,0.506,0.254,n/a
+[representative] ML model (BoW + Logistic Regression),0.569,0.554,0.55,0.337,0.702
+[challenge] Rules baseline,0.179,0.222,0.198,-0.172,n/a
+[challenge] ML model (BoW + Logistic Regression),0.468,0.472,0.447,0.22,0.747
