@@ -1,0 +1,5 @@
+# Extra dependencies for Phase 2 neural models (not needed for CI or the baselines).
+# On Google Colab, torch and transformers are preinstalled; the notebook installs the rest.
+torch
+transformers
+sentence-transformers
