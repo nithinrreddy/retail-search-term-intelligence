@@ -1,0 +1,26 @@
+# Phase 2 neural models. Data config is configs/esci_us_small_dev.yaml (same splits as Phase 1).
+data_config: configs/esci_us_small_dev.yaml
+seed: 42                       # one seed for initial development (protocol change log, 2026-12-14)
+
+bi_encoder:
+  # Apache-2.0 (model card, huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+  max_seq_length: 128
+  encode_batch_size: 256
+  # classifier on [q, p, |q - p|, q * p]; C chosen on dev from this grid
+  C_grid: [0.1, 1.0, 10.0]
+
+cross_encoder:
+  # Apache-2.0 (model card, huggingface.co/distilbert/distilbert-base-uncased)
+  model_name: distilbert/distilbert-base-uncased
+  max_length: 128              # query + product text, product side truncated first
+  epochs: 3                    # best epoch chosen on dev macro F1 (early stopping)
+  learning_rate: 3.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.06
+  train_batch_size: 32
+  eval_batch_size: 128
+  class_weighting: balanced    # rare classes (C is ~4%) matter for macro F1
+  fp16: auto                   # mixed precision only on a CUDA GPU
+  # CPU fallback: train on a query-grouped sample if no GPU (0 = use all of train_fit)
+  max_train_queries_cpu: 600

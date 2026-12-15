@@ -12,7 +12,7 @@ The scientific rules are in [`docs/experiment_protocol.md`](docs/experiment_prot
 | Original synthetic benchmark (B0), preserved and re-evaluated with repeated randomised grouped CV | Done |
 | Phase 1: ESCI download, verification, DuckDB/Parquet ingestion, quality checks, leakage-controlled splits | Done |
 | Phase 1: lexical and classical baselines on ESCI, dev and one locked-test evaluation | Done |
-| Phase 2: sentence-embedding classifier, DistilBERT cross-encoder | Not started |
+| Phase 2: sentence-embedding classifier, DistilBERT cross-encoder | Code and tests done; GPU training runs pending (Colab notebook) |
 | Phase 3: calibration and selective prediction | Not started |
 | Phase 4: advertising simulator and decision policies | Not started |
 | Phase 5–7: API, monitoring, dashboard, model and dataset cards | Not started |
@@ -78,6 +78,24 @@ python -m searchguard.run_baselines --final-eval   # ONE locked-test evaluation;
 `--final-eval` appends to `reports/esci/run_registry.jsonl`. A second run for the same data needs `--repeat-reason "..."`, which is logged.
 
 To use more data, raise `subset.train_query_fraction` in `configs/esci_us_small_dev.yaml` (or copy it to a new config with a new `subset.name`).
+
+## Phase 2 (neural models, GPU)
+
+Training runs on a GPU through `notebooks/phase2_colab.ipynb` (Google Colab, free T4). Locally, with a GPU and
+`pip install -r requirements-neural.in`:
+
+```bash
+python -m searchguard.run_neural --model bi_encoder          # dev: trains, picks C on dev
+python -m searchguard.run_neural --model cross_encoder       # dev: fine-tunes DistilBERT, keeps best epoch on dev
+python -m searchguard.compare_models --eval dev              # all models, one table, paired intervals
+# after reviewing dev results, once:
+python -m searchguard.run_neural --model bi_encoder --final-eval
+python -m searchguard.run_neural --model cross_encoder --final-eval
+python -m searchguard.compare_models --eval test_locked
+```
+
+Pretrained models: `sentence-transformers/all-MiniLM-L6-v2` and `distilbert/distilbert-base-uncased`, both Apache-2.0
+according to their Hugging Face model cards.
 
 ## Repository layout
 
