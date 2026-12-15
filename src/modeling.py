@@ -138,7 +138,7 @@ def main():
     print(df["relevance_label"].value_counts().to_string())
 
     label_encoder = LabelEncoder().fit(LABELS)
-    y = df["relevance_label"].values
+    y = df["relevance_label"].to_numpy(dtype=object)  # plain array: Arrow-backed strings break sklearn indexing
     texts = df["combined_text"].tolist()
 
     # duplicate check runs on search_term alone, not combined_text -- rows

@@ -1,22 +1,23 @@
-"""Text cleaning for search queries."""
+"""Text cleaning for search queries.
+
+Two cleaners exist on purpose:
+
+- ``clean_text`` (v1) is the original cleaner. It removes digits and punctuation.
+  It is kept unchanged so the historical synthetic-benchmark numbers still
+  reproduce exactly (see docs/phase0_audit.md, finding F6).
+- ``clean_text_v2`` keeps digits and joins numbers to their units, so
+  "900W", "30ml" and "size 11" survive. All new work uses v2.
+
+NLTK resources are loaded lazily, only when ``tokenize`` is called. Importing
+this module never touches the network (audit finding F2).
+"""
 
 import re
-
-import nltk
-from nltk.corpus import stopwords
-from nltk.tokenize import word_tokenize
-
-for resource in ["punkt_tab", "stopwords"]:
-    try:
-        nltk.data.find(f"tokenizers/{resource}" if "punkt" in resource else f"corpora/{resource}")
-    except LookupError:
-        nltk.download(resource, quiet=True)
-
-STOP_WORDS = set(stopwords.words("english"))
+from functools import lru_cache
 
 
 def clean_text(text: str) -> str:
-    # lowercase, strip punctuation/digits, collapse whitespace
+    """v1 (historical): lowercase, strip punctuation AND digits, collapse whitespace."""
     if not isinstance(text, str):
         return ""
     text = text.lower()
@@ -25,11 +26,38 @@ def clean_text(text: str) -> str:
     return text
 
 
-def tokenize(text: str, remove_stopwords: bool = True) -> list:
-    cleaned = clean_text(text)
-    tokens = word_tokenize(cleaned)
+from searchguard.text import clean_text_v2  # noqa: E402,F401  (v2 lives in the package)
+
+
+@lru_cache(maxsize=1)
+def _stop_words() -> frozenset:
+    """Load NLTK stopwords on first use. Raises a clear error instead of downloading."""
+    try:
+        from nltk.corpus import stopwords
+
+        return frozenset(stopwords.words("english"))
+    except LookupError as error:
+        raise RuntimeError(
+            "NLTK 'stopwords' corpus is not installed. Install it once with:\n"
+            "    python -m nltk.downloader stopwords punkt_tab"
+        ) from error
+
+
+def tokenize(text: str, remove_stopwords: bool = True, version: int = 1) -> list:
+    """Tokenise with the v1 or v2 cleaner. Needs NLTK data only when called."""
+    from nltk.tokenize import word_tokenize
+
+    cleaned = clean_text(text) if version == 1 else clean_text_v2(text)
+    try:
+        tokens = word_tokenize(cleaned)
+    except LookupError as error:
+        raise RuntimeError(
+            "NLTK 'punkt_tab' tokenizer is not installed. Install it once with:\n"
+            "    python -m nltk.downloader stopwords punkt_tab"
+        ) from error
     if remove_stopwords:
-        tokens = [t for t in tokens if t not in STOP_WORDS]
+        stop = _stop_words()
+        tokens = [t for t in tokens if t not in stop]
     return tokens
 
 
@@ -37,8 +65,10 @@ if __name__ == "__main__":
     samples = [
         "Running Shoes!!",
         "Vitamin C Serum for Dark Spots (30ml)",
+        "ProBlend 900 W Blender",
         "  extra   spaces   here  ",
         "123 running shoes 2024",
+        "AA batteries 2.5 v, 24 pack",
     ]
     for s in samples:
-        print(f"{s!r:45} -> clean: {clean_text(s)!r:35} tokens: {tokenize(s)}")
+        print(f"{s!r:42} v1: {clean_text(s)!r:32} v2: {clean_text_v2(s)!r}")

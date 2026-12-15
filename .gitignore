@@ -7,3 +7,9 @@ __pycache__/
 
 # Local secrets and environment files
 .env
+# Large or derived data and models (reproducible from commands in README)
+data/external/
+data/processed/
+artifacts/
+.pytest_cache/
+*.egg-info/

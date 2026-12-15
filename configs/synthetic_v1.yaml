@@ -1,0 +1,6 @@
+# Historical synthetic benchmark (B0). Data files under data/*.csv are frozen.
+seed: 42
+n_splits: 5
+n_repeats: 20                 # each repeat = a different random assignment of groups to folds
+duplicate_threshold: 0.92     # same as the original modeling.py
+output_dir: reports/v2

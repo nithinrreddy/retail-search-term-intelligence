@@ -1,0 +1,477 @@
+{
+  "eval_set": "dev",
+  "n_rows": 10623,
+  "n_queries": 522,
+  "bootstrap": {
+    "unit": "query",
+    "resamples": 2000,
+    "seed": 42
+  },
+  "models": {
+    "majority": {
+      "model": "Majority class (always E)",
+      "classification": {
+        "macro_f1": 0.15049022833453973,
+        "weighted_f1": 0.2591894208423928,
+        "accuracy": 0.4305751670902758,
+        "precision": {
+          "E": 0.4306,
+          "S": 0.0,
+          "C": 0.0,
+          "I": 0.0
+        },
+        "recall": {
+          "E": 1.0,
+          "S": 0.0,
+          "C": 0.0,
+          "I": 0.0
+        },
+        "f1": {
+          "E": 0.602,
+          "S": 0.0,
+          "C": 0.0,
+          "I": 0.0
+        },
+        "support": {
+          "E": 4574,
+          "S": 3750,
+          "C": 502,
+          "I": 1797
+        },
+        "mcc": 0.0,
+        "confusion_matrix": {
+          "order": [
+            "E",
+            "S",
+            "C",
+            "I"
+          ],
+          "rows_true_cols_pred": [
+            [
+              4574,
+              0,
+              0,
+              0
+            ],
+            [
+              3750,
+              0,
+              0,
+              0
+            ],
+            [
+              502,
+              0,
+              0,
+              0
+            ],
+            [
+              1797,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "macro_f1": {
+        "point": 0.1505,
+        "ci95": [
+          0.1446,
+          0.1562
+        ]
+      },
+      "probabilistic": {
+        "brier_multiclass": 0.6592779720778592,
+        "log_loss": 1.175535424186524,
+        "ece_top_label_15_equal_mass": 0.03980345036147577
+      },
+      "ndcg_full": {
+        "point": 0.7548,
+        "ci95": [
+          0.7398,
+          0.7694
+        ]
+      },
+      "ndcg_at_10": 0.5928,
+      "ndcg_full_released_script_gains": 0.7235,
+      "queries_with_zero_ideal_dcg": 0,
+      "ndcg_full_counting_zero_ideal_as_0": 0.7548,
+      "train_seconds": 0.0,
+      "model_size_bytes": 291,
+      "latency_cpu": {
+        "single_pair_ms_median": 0.184,
+        "single_pair_ms_p95": 0.254,
+        "batch_1000_ms_per_pair": 0.0001
+      }
+    },
+    "keyword": {
+      "model": "Keyword overlap",
+      "classification": {
+        "macro_f1": 0.2857821513466761,
+        "weighted_f1": 0.347858838136504,
+        "accuracy": 0.345853337098748,
+        "precision": {
+          "E": 0.5315,
+          "S": 0.418,
+          "C": 0.0452,
+          "I": 0.2938
+        },
+        "recall": {
+          "E": 0.4556,
+          "S": 0.1237,
+          "C": 0.1873,
+          "I": 0.5743
+        },
+        "f1": {
+          "E": 0.4906,
+          "S": 0.1909,
+          "C": 0.0728,
+          "I": 0.3887
+        },
+        "support": {
+          "E": 4574,
+          "S": 3750,
+          "C": 502,
+          "I": 1797
+        },
+        "mcc": 0.12445574757849932,
+        "confusion_matrix": {
+          "order": [
+            "E",
+            "S",
+            "C",
+            "I"
+          ],
+          "rows_true_cols_pred": [
+            [
+              2084,
+              436,
+              882,
+              1172
+            ],
+            [
+              1212,
+              464,
+              898,
+              1176
+            ],
+            [
+              219,
+              56,
+              94,
+              133
+            ],
+            [
+              406,
+              154,
+              205,
+              1032
+            ]
+          ]
+        }
+      },
+      "macro_f1": {
+        "point": 0.2858,
+        "ci95": [
+          0.2685,
+          0.3033
+        ]
+      },
+      "probabilistic": {
+        "brier_multiclass": 0.7297512822164408,
+        "log_loss": 1.3420640692234316,
+        "ece_top_label_15_equal_mass": 0.07299291752023149
+      },
+      "ndcg_full": {
+        "point": 0.8115,
+        "ci95": [
+          0.7976,
+          0.8249
+        ]
+      },
+      "ndcg_at_10": 0.6808,
+      "ndcg_full_released_script_gains": 0.7881,
+      "queries_with_zero_ideal_dcg": 0,
+      "ndcg_full_counting_zero_ideal_as_0": 0.8115,
+      "train_seconds": 2.1,
+      "model_size_bytes": 1773,
+      "latency_cpu": {
+        "single_pair_ms_median": 1.974,
+        "single_pair_ms_p95": 2.144,
+        "batch_1000_ms_per_pair": 0.023
+      }
+    },
+    "bm25": {
+      "model": "BM25",
+      "classification": {
+        "macro_f1": 0.3121431558728155,
+        "weighted_f1": 0.4048517461531189,
+        "accuracy": 0.413536665725313,
+        "precision": {
+          "E": 0.5233,
+          "S": 0.4668,
+          "C": 0.0376,
+          "I": 0.2771
+        },
+        "recall": {
+          "E": 0.5531,
+          "S": 0.2328,
+          "C": 0.0299,
+          "I": 0.5426
+        },
+        "f1": {
+          "E": 0.5378,
+          "S": 0.3107,
+          "C": 0.0333,
+          "I": 0.3668
+        },
+        "support": {
+          "E": 4574,
+          "S": 3750,
+          "C": 502,
+          "I": 1797
+        },
+        "mcc": 0.1490428207519292,
+        "confusion_matrix": {
+          "order": [
+            "E",
+            "S",
+            "C",
+            "I"
+          ],
+          "rows_true_cols_pred": [
+            [
+              2530,
+              679,
+              158,
+              1207
+            ],
+            [
+              1522,
+              873,
+              171,
+              1184
+            ],
+            [
+              273,
+              61,
+              15,
+              153
+            ],
+            [
+              510,
+              257,
+              55,
+              975
+            ]
+          ]
+        }
+      },
+      "macro_f1": {
+        "point": 0.3121,
+        "ci95": [
+          0.2959,
+          0.3272
+        ]
+      },
+      "probabilistic": {
+        "brier_multiclass": 0.7260320531038108,
+        "log_loss": 1.3394011091840974,
+        "ece_top_label_15_equal_mass": 0.08183353878629052
+      },
+      "ndcg_full": {
+        "point": 0.8145,
+        "ci95": [
+          0.8012,
+          0.828
+        ]
+      },
+      "ndcg_at_10": 0.6874,
+      "ndcg_full_released_script_gains": 0.7931,
+      "queries_with_zero_ideal_dcg": 0,
+      "ndcg_full_counting_zero_ideal_as_0": 0.8145,
+      "train_seconds": 14.9,
+      "model_size_bytes": 2575820,
+      "latency_cpu": {
+        "single_pair_ms_median": 2.211,
+        "single_pair_ms_p95": 2.51,
+        "batch_1000_ms_per_pair": 0.0931
+      }
+    },
+    "tfidf_lr": {
+      "model": "TF-IDF + LR",
+      "classification": {
+        "macro_f1": 0.3681575404910571,
+        "weighted_f1": 0.4513340019879051,
+        "accuracy": 0.44563682575543634,
+        "precision": {
+          "E": 0.5521,
+          "S": 0.4757,
+          "C": 0.0868,
+          "I": 0.3539
+        },
+        "recall": {
+          "E": 0.5317,
+          "S": 0.3493,
+          "C": 0.1514,
+          "I": 0.5097
+        },
+        "f1": {
+          "E": 0.5417,
+          "S": 0.4028,
+          "C": 0.1103,
+          "I": 0.4178
+        },
+        "support": {
+          "E": 4574,
+          "S": 3750,
+          "C": 502,
+          "I": 1797
+        },
+        "mcc": 0.19280340152866673,
+        "confusion_matrix": {
+          "order": [
+            "E",
+            "S",
+            "C",
+            "I"
+          ],
+          "rows_true_cols_pred": [
+            [
+              2432,
+              971,
+              422,
+              749
+            ],
+            [
+              1345,
+              1310,
+              272,
+              823
+            ],
+            [
+              218,
+              108,
+              76,
+              100
+            ],
+            [
+              410,
+              365,
+              106,
+              916
+            ]
+          ]
+        }
+      },
+      "macro_f1": {
+        "point": 0.3682,
+        "ci95": [
+          0.3438,
+          0.3907
+        ]
+      },
+      "probabilistic": {
+        "brier_multiclass": 0.665743638258693,
+        "log_loss": 1.209856113601609,
+        "ece_top_label_15_equal_mass": 0.030362811334568435
+      },
+      "ndcg_full": {
+        "point": 0.8339,
+        "ci95": [
+          0.8212,
+          0.8465
+        ]
+      },
+      "ndcg_at_10": 0.718,
+      "ndcg_full_released_script_gains": 0.8151,
+      "queries_with_zero_ideal_dcg": 0,
+      "ndcg_full_counting_zero_ideal_as_0": 0.8339,
+      "train_seconds": 74.4,
+      "model_size_bytes": 11461284,
+      "latency_cpu": {
+        "single_pair_ms_median": 6.604,
+        "single_pair_ms_p95": 7.638,
+        "batch_1000_ms_per_pair": 0.4157
+      }
+    }
+  },
+  "paired_comparisons": {
+    "tfidf_lr minus bm25": {
+      "macro_f1": {
+        "point": 0.0561,
+        "ci95": [
+          0.0346,
+          0.0772
+        ],
+        "share_of_resamples_le_0": 0.0,
+        "ci_excludes_0": true
+      },
+      "ndcg_full": {
+        "point": 0.0194,
+        "ci95": [
+          0.0107,
+          0.0284
+        ],
+        "share_of_resamples_le_0": 0.0,
+        "ci_excludes_0": true
+      }
+    },
+    "tfidf_lr minus keyword": {
+      "macro_f1": {
+        "point": 0.0824,
+        "ci95": [
+          0.0596,
+          0.103
+        ],
+        "share_of_resamples_le_0": 0.0,
+        "ci_excludes_0": true
+      },
+      "ndcg_full": {
+        "point": 0.0224,
+        "ci95": [
+          0.0123,
+          0.0325
+        ],
+        "share_of_resamples_le_0": 0.0,
+        "ci_excludes_0": true
+      }
+    },
+    "bm25 minus keyword": {
+      "macro_f1": {
+        "point": 0.0263,
+        "ci95": [
+          0.0106,
+          0.042
+        ],
+        "share_of_resamples_le_0": 0.0015,
+        "ci_excludes_0": true
+      },
+      "ndcg_full": {
+        "point": 0.003,
+        "ci95": [
+          -0.007,
+          0.0129
+        ],
+        "share_of_resamples_le_0": 0.2895,
+        "ci_excludes_0": false
+      }
+    }
+  },
+  "predictions_dir": "artifacts/esci/predictions/dev",
+  "run": {
+    "git_commit": "059db59ff1af59fa4cf43144697a8d05c73b7e1b",
+    "git_dirty": false,
+    "data_fingerprint": "98d31968742f4f5da991761413f680a9f0e6bc599247311a6738fcaf59214c5f",
+    "python": "3.13.18",
+    "scikit_learn": "1.9.1",
+    "hardware": "x86_64, 2 CPU, no GPU used",
+    "utc": "2026-12-14T19:43:54Z"
+  },
+  "tfidf_lr_C_grid_dev_macro_f1": {
+    "0.3": 0.3681575404910571,
+    "1.0": 0.36251370369955105,
+    "3.0": 0.3542945184100984
+  }
+}

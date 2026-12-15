@@ -1,0 +1,32 @@
+# ESCI English development subset (B1). CPU-friendly; change train_query_fraction to scale.
+source:
+  repo: amazon-science/esci-data
+  commit: 7916cdf6ab75a462e77f20ab40428a10923998d5   # pinned; files verified by SHA-256
+
+subset:
+  name: us_small_dev
+  locale: us
+  version_flag: small_version      # Task 1 (ranking) set, with official candidate lists
+  train_query_fraction: 0.25       # share of eligible official-train queries used for development
+  seed: 42
+
+splits:
+  dev_fraction: 0.10               # of the selected training queries
+  calib_fraction: 0.10
+  unseen_product:
+    heldout_product_fraction: 0.10 # of distinct products in the selected training pool
+
+product_text:
+  max_bullet_chars: 500            # bullets are long; titles carry most of the signal
+
+paths:
+  raw_dir: data/external/esci
+  processed_dir: data/processed/esci
+
+evaluation:
+  # Gains for nDCG. Primary: the paper and the KDD Cup setting (E 1.0, S 0.1, C 0.01, I 0.0).
+  # The released ranking script maps S -> 0.01 and C -> 0.1; reported as a sensitivity check.
+  gains_primary: {E: 1.0, S: 0.1, C: 0.01, I: 0.0}
+  gains_released_script: {E: 1.0, S: 0.01, C: 0.1, I: 0.0}
+  bootstrap_resamples: 2000
+  bootstrap_seed: 42
