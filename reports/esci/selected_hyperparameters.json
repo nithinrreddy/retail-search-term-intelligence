@@ -1,0 +1,18 @@
+{
+  "tfidf_lr": {
+    "C": 0.3,
+    "dev_macro_f1_by_C": {
+      "0.3": 0.3681575404910571,
+      "1.0": 0.36251370369955105,
+      "3.0": 0.3542945184100984
+    },
+    "selected_on": "dev"
+  },
+  "git_commit": "059db59ff1af59fa4cf43144697a8d05c73b7e1b",
+  "git_dirty": false,
+  "data_fingerprint": "98d31968742f4f5da991761413f680a9f0e6bc599247311a6738fcaf59214c5f",
+  "python": "3.13.18",
+  "scikit_learn": "1.9.1",
+  "hardware": "x86_64, 2 CPU, no GPU used",
+  "utc": "2026-12-14T19:43:54Z"
+}

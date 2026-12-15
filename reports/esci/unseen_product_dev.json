@@ -1,0 +1,449 @@
+{
+  "eval_set": "unseen_product_eval",
+  "n_rows": 10528,
+  "n_queries": 4381,
+  "bootstrap": {
+    "unit": "query",
+    "resamples": 2000,
+    "seed": 42
+  },
+  "models": {
+    "majority": {
+      "model": "Majority class (always E)",
+      "classification": {
+        "macro_f1": 0.15113658956855988,
+        "weighted_f1": 0.26190500950691553,
+        "accuracy": 0.43322568389057753,
+        "precision": {
+          "E": 0.4332,
+          "S": 0.0,
+          "C": 0.0,
+          "I": 0.0
+        },
+        "recall": {
+          "E": 1.0,
+          "S": 0.0,
+          "C": 0.0,
+          "I": 0.0
+        },
+        "f1": {
+          "E": 0.6045,
+          "S": 0.0,
+          "C": 0.0,
+          "I": 0.0
+        },
+        "support": {
+          "E": 4561,
+          "S": 3759,
+          "C": 483,
+          "I": 1725
+        },
+        "mcc": 0.0,
+        "confusion_matrix": {
+          "order": [
+            "E",
+            "S",
+            "C",
+            "I"
+          ],
+          "rows_true_cols_pred": [
+            [
+              4561,
+              0,
+              0,
+              0
+            ],
+            [
+              3759,
+              0,
+              0,
+              0
+            ],
+            [
+              483,
+              0,
+              0,
+              0
+            ],
+            [
+              1725,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "macro_f1": {
+        "point": 0.1511,
+        "ci95": [
+          0.1484,
+          0.1539
+        ]
+      },
+      "probabilistic": {
+        "brier_multiclass": 0.6558962771900867,
+        "log_loss": 1.1678893595975621,
+        "ece_top_label_15_equal_mass": 0.025463067074994898
+      },
+      "ndcg_full": {
+        "point": 0.9092,
+        "ci95": [
+          0.9044,
+          0.9138
+        ]
+      },
+      "ndcg_at_10": 0.9092,
+      "ndcg_full_released_script_gains": 0.9011,
+      "queries_with_zero_ideal_dcg": 381,
+      "ndcg_full_counting_zero_ideal_as_0": 0.8301,
+      "train_seconds": 0.0
+    },
+    "keyword": {
+      "model": "Keyword overlap",
+      "classification": {
+        "macro_f1": 0.25633320849072505,
+        "weighted_f1": 0.31816796344713166,
+        "accuracy": 0.35362841945288753,
+        "precision": {
+          "E": 0.51,
+          "S": 0.4398,
+          "C": 0.0486,
+          "I": 0.2423
+        },
+        "recall": {
+          "E": 0.5234,
+          "S": 0.0535,
+          "C": 0.089,
+          "I": 0.633
+        },
+        "f1": {
+          "E": 0.5166,
+          "S": 0.0954,
+          "C": 0.0629,
+          "I": 0.3505
+        },
+        "support": {
+          "E": 4561,
+          "S": 3759,
+          "C": 483,
+          "I": 1725
+        },
+        "mcc": 0.11311672817027339,
+        "confusion_matrix": {
+          "order": [
+            "E",
+            "S",
+            "C",
+            "I"
+          ],
+          "rows_true_cols_pred": [
+            [
+              2387,
+              172,
+              425,
+              1577
+            ],
+            [
+              1603,
+              201,
+              321,
+              1634
+            ],
+            [
+              216,
+              21,
+              43,
+              203
+            ],
+            [
+              474,
+              63,
+              96,
+              1092
+            ]
+          ]
+        }
+      },
+      "macro_f1": {
+        "point": 0.2563,
+        "ci95": [
+          0.2474,
+          0.2649
+        ]
+      },
+      "probabilistic": {
+        "brier_multiclass": 0.7336540902650669,
+        "log_loss": 1.344088208642078,
+        "ece_top_label_15_equal_mass": 0.08031271368820593
+      },
+      "ndcg_full": {
+        "point": 0.9275,
+        "ci95": [
+          0.923,
+          0.9317
+        ]
+      },
+      "ndcg_at_10": 0.9275,
+      "ndcg_full_released_script_gains": 0.9208,
+      "queries_with_zero_ideal_dcg": 381,
+      "ndcg_full_counting_zero_ideal_as_0": 0.8469,
+      "train_seconds": 2.7
+    },
+    "bm25": {
+      "model": "BM25",
+      "classification": {
+        "macro_f1": 0.26795548245223,
+        "weighted_f1": 0.3521540492162769,
+        "accuracy": 0.4134688449848024,
+        "precision": {
+          "E": 0.4829,
+          "S": 0.4369,
+          "C": 0.0424,
+          "I": 0.2763
+        },
+        "recall": {
+          "E": 0.702,
+          "S": 0.0737,
+          "C": 0.0104,
+          "I": 0.5038
+        },
+        "f1": {
+          "E": 0.5722,
+          "S": 0.1261,
+          "C": 0.0166,
+          "I": 0.3569
+        },
+        "support": {
+          "E": 4561,
+          "S": 3759,
+          "C": 483,
+          "I": 1725
+        },
+        "mcc": 0.12037744549686143,
+        "confusion_matrix": {
+          "order": [
+            "E",
+            "S",
+            "C",
+            "I"
+          ],
+          "rows_true_cols_pred": [
+            [
+              3202,
+              259,
+              50,
+              1050
+            ],
+            [
+              2336,
+              277,
+              48,
+              1098
+            ],
+            [
+              322,
+              28,
+              5,
+              128
+            ],
+            [
+              771,
+              70,
+              15,
+              869
+            ]
+          ]
+        }
+      },
+      "macro_f1": {
+        "point": 0.268,
+        "ci95": [
+          0.2591,
+          0.2766
+        ]
+      },
+      "probabilistic": {
+        "brier_multiclass": 0.7306302785086607,
+        "log_loss": 1.351538235833644,
+        "ece_top_label_15_equal_mass": 0.07391756527288432
+      },
+      "ndcg_full": {
+        "point": 0.9301,
+        "ci95": [
+          0.9257,
+          0.9344
+        ]
+      },
+      "ndcg_at_10": 0.9301,
+      "ndcg_full_released_script_gains": 0.9248,
+      "queries_with_zero_ideal_dcg": 381,
+      "ndcg_full_counting_zero_ideal_as_0": 0.8492,
+      "train_seconds": 16.5
+    },
+    "tfidf_lr": {
+      "model": "TF-IDF + LR",
+      "classification": {
+        "macro_f1": 0.5300128954273076,
+        "weighted_f1": 0.5784483783693937,
+        "accuracy": 0.5703837386018237,
+        "precision": {
+          "E": 0.6417,
+          "S": 0.6891,
+          "C": 0.2534,
+          "I": 0.4914
+        },
+        "recall": {
+          "E": 0.5986,
+          "S": 0.4706,
+          "C": 0.6957,
+          "I": 0.6783
+        },
+        "f1": {
+          "E": 0.6194,
+          "S": 0.5593,
+          "C": 0.3715,
+          "I": 0.5699
+        },
+        "support": {
+          "E": 4561,
+          "S": 3759,
+          "C": 483,
+          "I": 1725
+        },
+        "mcc": 0.38890482212139527,
+        "confusion_matrix": {
+          "order": [
+            "E",
+            "S",
+            "C",
+            "I"
+          ],
+          "rows_true_cols_pred": [
+            [
+              2730,
+              617,
+              572,
+              642
+            ],
+            [
+              1173,
+              1769,
+              285,
+              532
+            ],
+            [
+              77,
+              33,
+              336,
+              37
+            ],
+            [
+              274,
+              148,
+              133,
+              1170
+            ]
+          ]
+        }
+      },
+      "macro_f1": {
+        "point": 0.53,
+        "ci95": [
+          0.5173,
+          0.5422
+        ]
+      },
+      "probabilistic": {
+        "brier_multiclass": 0.5628793584465,
+        "log_loss": 1.0090816816585666,
+        "ece_top_label_15_equal_mass": 0.05831646938434217
+      },
+      "ndcg_full": {
+        "point": 0.9336,
+        "ci95": [
+          0.9293,
+          0.9376
+        ]
+      },
+      "ndcg_at_10": 0.9336,
+      "ndcg_full_released_script_gains": 0.9285,
+      "queries_with_zero_ideal_dcg": 381,
+      "ndcg_full_counting_zero_ideal_as_0": 0.8524,
+      "train_seconds": 80.0
+    }
+  },
+  "paired_comparisons": {
+    "tfidf_lr minus bm25": {
+      "macro_f1": {
+        "point": 0.262,
+        "ci95": [
+          0.247,
+          0.2759
+        ],
+        "share_of_resamples_le_0": 0.0,
+        "ci_excludes_0": true
+      },
+      "ndcg_full": {
+        "point": 0.0035,
+        "ci95": [
+          0.0005,
+          0.0065
+        ],
+        "share_of_resamples_le_0": 0.01,
+        "ci_excludes_0": true
+      }
+    },
+    "tfidf_lr minus keyword": {
+      "macro_f1": {
+        "point": 0.2737,
+        "ci95": [
+          0.259,
+          0.2873
+        ],
+        "share_of_resamples_le_0": 0.0,
+        "ci_excludes_0": true
+      },
+      "ndcg_full": {
+        "point": 0.0061,
+        "ci95": [
+          0.0028,
+          0.0091
+        ],
+        "share_of_resamples_le_0": 0.0,
+        "ci_excludes_0": true
+      }
+    },
+    "bm25 minus keyword": {
+      "macro_f1": {
+        "point": 0.0117,
+        "ci95": [
+          0.002,
+          0.0209
+        ],
+        "share_of_resamples_le_0": 0.0085,
+        "ci_excludes_0": true
+      },
+      "ndcg_full": {
+        "point": 0.0026,
+        "ci95": [
+          -0.0006,
+          0.0058
+        ],
+        "share_of_resamples_le_0": 0.054,
+        "ci_excludes_0": false
+      }
+    }
+  },
+  "predictions_dir": "artifacts/esci/predictions/unseen_product_eval",
+  "run": {
+    "git_commit": "059db59ff1af59fa4cf43144697a8d05c73b7e1b",
+    "git_dirty": false,
+    "data_fingerprint": "98d31968742f4f5da991761413f680a9f0e6bc599247311a6738fcaf59214c5f",
+    "python": "3.13.18",
+    "scikit_learn": "1.9.1",
+    "hardware": "x86_64, 2 CPU, no GPU used",
+    "utc": "2026-12-14T19:43:54Z"
+  },
+  "product_overlap_train_eval": 0
+}

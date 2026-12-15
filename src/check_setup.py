@@ -13,16 +13,15 @@ import importlib
 import sys
 
 # Libraries used across the project. Each one is needed in a later milestone.
-REQUIRED_PACKAGES = [
+REQUIRED_PACKAGES = [  # updated in Phase 1 to what the code imports
     "pandas",
     "numpy",
-    "sklearn",      # scikit-learn: models and evaluation metrics
-    "nltk",         # text preprocessing
-    "spacy",        # tokenisation and linguistic features
-    "matplotlib",   # static charts
-    "plotly",       # interactive charts
-    "streamlit",    # dashboard
-    "lime",         # explanations for individual predictions
+    "scipy",
+    "sklearn",
+    "nltk",
+    "duckdb",
+    "pyarrow",
+    "yaml",
 ]
 
 
@@ -64,7 +63,7 @@ def main():
     packages_ok = check_packages()
 
     print("\nChecking spaCy language model:")
-    model_ok = check_spacy_model() if packages_ok else False
+    model_ok = True  # spaCy is no longer a dependency (Phase 1)
 
     if packages_ok and model_ok:
         print("\nAll checks passed. The environment is ready.")

@@ -1,0 +1,222 @@
+{
+  "environment": {
+    "python": "3.13.18",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "nltk_stopwords_stub_used": true
+  },
+  "input_sha256": {
+    "holdout_challenge.csv": "32c4efe4f31a930e6bd529eb97b2f7c799973a1bdbaf4d5a2768b796f14dd701",
+    "holdout_challenge_metadata.csv": "8701f5a8b2004f550794a791e0c77fc27a32b257bed98fc9a4f1d50770c4c688",
+    "holdout_representative.csv": "33a1a558c403606a037e39ce8f26b7e6ff42bb9ed0902df5004d72314c981c8a",
+    "products.csv": "38348de8c77855597e9a5aca810bbd80659130e5f8368f5a7dcfe2041c06de44",
+    "search_term_labels.csv": "c3cc41bab594646ae7410146735181411af4f777b2c93d0120533239d834aca5",
+    "search_terms.csv": "0ab77614fc7b39dff536a54e239f29605b590ddffc78547b57e68104df43901a",
+    "search_terms_clean.csv": "6f4ed529f31873e7d04a33aa2bcd233fd5291c8ea227fc15a10028d41cf589c4"
+  },
+  "reproduction_cv": {
+    "n_rows": 108,
+    "n_duplicate_groups": 100,
+    "rules_macro_f1": {
+      "reproduced": 0.769,
+      "committed": 0.769
+    },
+    "bow_lr_macro_f1": {
+      "reproduced": 0.596,
+      "committed": 0.629
+    },
+    "bow_lr_mcc": {
+      "reproduced": 0.426,
+      "committed": 0.491
+    }
+  },
+  "reproduction_holdout": {
+    "representative": {
+      "n_rows": 54,
+      "label_counts": {
+        "relevant": 27,
+        "uncertain": 16,
+        "unrelated": 11
+      },
+      "rules_macro_f1": {
+        "reproduced": 0.506,
+        "committed": 0.506
+      },
+      "bow_lr_macro_f1": {
+        "reproduced": 0.55,
+        "committed": 0.55
+      }
+    },
+    "challenge": {
+      "n_rows": 36,
+      "label_counts": {
+        "relevant": 12,
+        "unrelated": 12,
+        "uncertain": 12
+      },
+      "rules_macro_f1": {
+        "reproduced": 0.198,
+        "committed": 0.198
+      },
+      "bow_lr_macro_f1": {
+        "reproduced": 0.447,
+        "committed": 0.447
+      }
+    }
+  },
+  "holdout_bootstrap": {
+    "n_resamples": 5000,
+    "unit": "row (each row is a unique query-product pair)",
+    "representative": {
+      "ml_macro_f1_95ci": [
+        0.401,
+        0.686
+      ],
+      "ml_minus_rules": 0.044,
+      "ml_minus_rules_95ci": [
+        -0.109,
+        0.199
+      ],
+      "share_of_resamples_diff_le_0": 0.292
+    },
+    "challenge": {
+      "ml_macro_f1_95ci": [
+        0.284,
+        0.595
+      ],
+      "ml_minus_rules": 0.25,
+      "ml_minus_rules_95ci": [
+        0.099,
+        0.387
+      ],
+      "share_of_resamples_diff_le_0": 0.001
+    }
+  },
+  "fold_assignment_sensitivity": {
+    "n_assignments": 50,
+    "bow_lr_macro_f1_mean": 0.555,
+    "sd": 0.036,
+    "min": 0.471,
+    "p2_5": 0.476,
+    "p97_5": 0.609,
+    "max": 0.616,
+    "share_ge_committed": 0.0
+  },
+  "duplicate_threshold_sensitivity": {
+    "0.80": {
+      "n_groups": 86,
+      "bow_lr_macro_f1": 0.547
+    },
+    "0.85": {
+      "n_groups": 95,
+      "bow_lr_macro_f1": 0.617
+    },
+    "0.88": {
+      "n_groups": 98,
+      "bow_lr_macro_f1": 0.601
+    },
+    "0.90": {
+      "n_groups": 100,
+      "bow_lr_macro_f1": 0.596
+    },
+    "0.92": {
+      "n_groups": 100,
+      "bow_lr_macro_f1": 0.596
+    },
+    "0.95": {
+      "n_groups": 100,
+      "bow_lr_macro_f1": 0.596
+    },
+    "1.00": {
+      "n_groups": 100,
+      "bow_lr_macro_f1": 0.596
+    }
+  },
+  "unseen_product_cv": {
+    "bow_lr_macro_f1": 0.167,
+    "bow_lr_mcc": 0.0,
+    "predicted_label_counts": {
+      "unrelated": 108
+    }
+  },
+  "metric_label_leakage": {
+    "macro_f1_from_ctr_cvr_cpc_only": 0.89,
+    "ctr_range_by_label": {
+      "relevant": [
+        0.03,
+        0.078
+      ],
+      "uncertain": [
+        0.02,
+        0.05
+      ],
+      "unrelated": [
+        0.0,
+        0.018
+      ]
+    }
+  },
+  "numeric_stripping": {
+    "examples": {
+      "ProBlend 900W Blender": "problend w blender",
+      "Glow Vitamin C Serum 30ml": "glow vitamin c serum ml",
+      "gaming chair under 200": "gaming chair under",
+      "hiking boots size 11": "hiking boots size"
+    },
+    "queries_with_digits": 8,
+    "queries_total": 198,
+    "product_titles_with_digits": [
+      "ProBlend 900W Blender",
+      "Glow Vitamin C Serum 30ml"
+    ]
+  },
+  "missing_sales": {
+    "rows_missing_sales": 3,
+    "rows_missing_sales_with_orders_gt_0": 2,
+    "orders_in_those_rows": 4,
+    "detail": [
+      {
+        "search_term": "chair",
+        "clicks": 51,
+        "orders": 3
+      },
+      {
+        "search_term": "air fryer",
+        "clicks": 23,
+        "orders": 0
+      },
+      {
+        "search_term": "apexor gaming chair",
+        "clicks": 31,
+        "orders": 1
+      }
+    ]
+  },
+  "undefined_ratios": {
+    "zero_impression_rows": 1,
+    "their_ctr_cvr_cpc_roas_as_stored": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "documentation": {
+    "readme_exists": false,
+    "referenced_docs": {
+      "docs/experiment_protocol.md": true,
+      "docs/holdout_labeling_guide.md": false,
+      "docs/labelling_rules.md": true
+    },
+    "tests_folder_exists": false
+  },
+  "requirements": {
+    "encoding": "utf-16-le with BOM",
+    "crlf_line_endings": true,
+    "pins_scikit_learn": "1.9.1"
+  },
+  "committed_model_trained_with_scikit_learn": [
+    "1.5.2"
+  ]
+}

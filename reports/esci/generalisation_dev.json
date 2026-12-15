@@ -1,0 +1,71 @@
+{
+  "query_only_lr_macro_f1": {
+    "dev (queries unseen)": 0.3049,
+    "unseen_product_eval (queries seen in its training side)": 0.5107
+  },
+  "unseen_product_eval_pairs_whose_query_is_in_training_side": 1.0,
+  "dev_pairs_with_product_seen_in_train_fit": 954,
+  "dev_pairs_total": 10623,
+  "dev_by_product_novelty": {
+    "keyword": {
+      "product seen in train_fit": {
+        "pairs": 954,
+        "queries": 263,
+        "point": 0.3259,
+        "ci95": [
+          0.2794,
+          0.3714
+        ]
+      },
+      "product unseen in train_fit": {
+        "pairs": 9669,
+        "queries": 522,
+        "point": 0.2808,
+        "ci95": [
+          0.2634,
+          0.2971
+        ]
+      }
+    },
+    "bm25": {
+      "product seen in train_fit": {
+        "pairs": 954,
+        "queries": 263,
+        "point": 0.3029,
+        "ci95": [
+          0.2552,
+          0.346
+        ]
+      },
+      "product unseen in train_fit": {
+        "pairs": 9669,
+        "queries": 522,
+        "point": 0.3123,
+        "ci95": [
+          0.2963,
+          0.3273
+        ]
+      }
+    },
+    "tfidf_lr": {
+      "product seen in train_fit": {
+        "pairs": 954,
+        "queries": 263,
+        "point": 0.388,
+        "ci95": [
+          0.3341,
+          0.4363
+        ]
+      },
+      "product unseen in train_fit": {
+        "pairs": 9669,
+        "queries": 522,
+        "point": 0.3639,
+        "ci95": [
+          0.3399,
+          0.3872
+        ]
+      }
+    }
+  }
+}
