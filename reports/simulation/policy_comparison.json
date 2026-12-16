@@ -1,0 +1,1169 @@
+{
+  "terms": 10623,
+  "config": {
+    "data_config": "configs/esci_us_small_dev.yaml",
+    "calibration_config": "configs/calibration_v1.yaml",
+    "pairs_from": "dev",
+    "seed": 2026,
+    "trials": 200,
+    "history_periods": 4,
+    "eval_periods": 4,
+    "traffic": {
+      "impressions_median_per_week": 20,
+      "impressions_log_sd": 1.5,
+      "seasonality_amplitude": 0.2,
+      "ctr_log_sd": 0.6,
+      "cpc_median": 0.6,
+      "cpc_query_log_sd": 0.5,
+      "price_median": 45.0,
+      "price_log_sd": 0.6,
+      "margin": 0.35
+    },
+    "scenarios": {
+      "aligned": {
+        "ctr": {
+          "E": 0.03,
+          "S": 0.025,
+          "C": 0.015,
+          "I": 0.01
+        },
+        "cvr": {
+          "E": 0.06,
+          "S": 0.03,
+          "C": 0.015,
+          "I": 0.005
+        },
+        "cvr_log_sd": 0.5,
+        "informational_exact_share": 0.0
+      },
+      "weak": {
+        "ctr": {
+          "E": 0.025,
+          "S": 0.022,
+          "C": 0.018,
+          "I": 0.015
+        },
+        "cvr": {
+          "E": 0.03,
+          "S": 0.025,
+          "C": 0.02,
+          "I": 0.015
+        },
+        "cvr_log_sd": 0.8,
+        "informational_exact_share": 0.0
+      },
+      "divergent": {
+        "ctr": {
+          "E": 0.03,
+          "S": 0.028,
+          "C": 0.015,
+          "I": 0.01
+        },
+        "cvr": {
+          "E": 0.03,
+          "S": 0.04,
+          "C": 0.02,
+          "I": 0.007
+        },
+        "cvr_log_sd": 0.6,
+        "informational_exact_share": 0.2,
+        "informational_multiplier": 0.3
+      }
+    },
+    "policies": {
+      "keyword_overlap_threshold": 0.2,
+      "fixed_threshold_p_irrelevant": 0.5,
+      "prior_strength_clicks": 50,
+      "exclude_if_p_unprofitable_above": 0.9,
+      "review_if_p_unprofitable_above": 0.7,
+      "performance_rule_min_clicks": 10,
+      "min_clicks_for_evidence": 5,
+      "protect_if_p_exact_or_substitute_above": 0.5,
+      "growth_if_p_profitable_above": 0.9,
+      "review_budget_share": 0.05,
+      "review_cost_usd": 2.0
+    },
+    "sensitivity": {
+      "trials": 50,
+      "prior_strength_clicks": [
+        10,
+        200
+      ],
+      "cvr_log_sd_multiplier": [
+        0.5,
+        2.0
+      ],
+      "impressions_median_per_week": [
+        5,
+        80
+      ],
+      "review_cost_usd": [
+        0.5,
+        8.0
+      ],
+      "price_median": [
+        30.0,
+        70.0
+      ]
+    }
+  },
+  "leakage_and_realism_checks": {
+    "aligned": {
+      "metrics_only_classifier_macro_f1": 0.3037,
+      "true_rates_classifier_macro_f1_(separability_put_in_by_assumption)": 0.656,
+      "majority_class_macro_f1_reference": 0.1505,
+      "share_of_clicked_terms_in_single_label_ctr_bins": 0.0,
+      "terms_with_zero_clicks_in_history": 0.2931,
+      "valuable_share_by_label": {
+        "C": 0.127,
+        "E": 0.689,
+        "I": 0.009,
+        "S": 0.402
+      }
+    },
+    "weak": {
+      "metrics_only_classifier_macro_f1": 0.24,
+      "true_rates_classifier_macro_f1_(separability_put_in_by_assumption)": 0.3271,
+      "majority_class_macro_f1_reference": 0.1505,
+      "share_of_clicked_terms_in_single_label_ctr_bins": 0.0,
+      "terms_with_zero_clicks_in_history": 0.2848,
+      "valuable_share_by_label": {
+        "C": 0.265,
+        "E": 0.408,
+        "I": 0.192,
+        "S": 0.342
+      }
+    },
+    "divergent": {
+      "metrics_only_classifier_macro_f1": 0.298,
+      "true_rates_classifier_macro_f1_(separability_put_in_by_assumption)": 0.5242,
+      "majority_class_macro_f1_reference": 0.1505,
+      "share_of_clicked_terms_in_single_label_ctr_bins": 0.0,
+      "terms_with_zero_clicks_in_history": 0.2578,
+      "valuable_share_by_label": {
+        "C": 0.241,
+        "E": 0.339,
+        "I": 0.043,
+        "S": 0.532
+      }
+    }
+  },
+  "results": {
+    "aligned": {
+      "policies": {
+        "No exclusion": {
+          "net_utility_mean": 19570.9,
+          "minus_no_exclusion": {
+            "mean": 0.0,
+            "ci95_over_trials": [
+              0.0,
+              0.0
+            ],
+            "share_of_trials_better": 0.0
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 1020.0,
+            "ci95_over_trials": [
+              -1151.2,
+              3011.4
+            ]
+          },
+          "spend_removed": 0.0,
+          "auto_excluded_terms": 0.0,
+          "wrongly_excluded_valuable_terms": 0.0,
+          "contribution_lost_to_wrong_exclusions": 0.0,
+          "auto_excluded_exact_or_substitute": 0.0,
+          "reviewed_terms": 0.0
+        },
+        "Keyword-based exclusion": {
+          "net_utility_mean": 17645.5,
+          "minus_no_exclusion": {
+            "mean": -1925.3,
+            "ci95_over_trials": [
+              -4619.0,
+              428.1
+            ],
+            "share_of_trials_better": 0.045
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": -905.4,
+            "ci95_over_trials": [
+              -4105.1,
+              1588.2
+            ]
+          },
+          "spend_removed": 9301.1,
+          "auto_excluded_terms": 2230.0,
+          "wrongly_excluded_valuable_terms": 775.7,
+          "contribution_lost_to_wrong_exclusions": 5409.7,
+          "auto_excluded_exact_or_substitute": 1387.0,
+          "reviewed_terms": 0.0
+        },
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": {
+          "net_utility_mean": 18550.9,
+          "minus_no_exclusion": {
+            "mean": -1020.0,
+            "ci95_over_trials": [
+              -3011.4,
+              1151.2
+            ],
+            "share_of_trials_better": 0.135
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 0.0,
+            "ci95_over_trials": [
+              0.0,
+              0.0
+            ]
+          },
+          "spend_removed": 6820.3,
+          "auto_excluded_terms": 1716.0,
+          "wrongly_excluded_valuable_terms": 542.6,
+          "contribution_lost_to_wrong_exclusions": 3742.4,
+          "auto_excluded_exact_or_substitute": 971.0,
+          "reviewed_terms": 0.0
+        },
+        "Performance rule (>= 10 clicks, 0 orders)": {
+          "net_utility_mean": 20878.5,
+          "minus_no_exclusion": {
+            "mean": 1307.6,
+            "ci95_over_trials": [
+              -149.8,
+              2991.3
+            ],
+            "share_of_trials_better": 0.965
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 2327.6,
+            "ci95_over_trials": [
+              -84.2,
+              4813.9
+            ]
+          },
+          "spend_removed": 9014.8,
+          "auto_excluded_terms": 728.8,
+          "wrongly_excluded_valuable_terms": 273.5,
+          "contribution_lost_to_wrong_exclusions": 2788.3,
+          "auto_excluded_exact_or_substitute": 587.2,
+          "reviewed_terms": 0.0
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "net_utility_mean": 28110.3,
+          "minus_no_exclusion": {
+            "mean": 8539.5,
+            "ci95_over_trials": [
+              5472.5,
+              12002.8
+            ],
+            "share_of_trials_better": 1.0
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 9559.4,
+            "ci95_over_trials": [
+              6062.2,
+              14138.2
+            ]
+          },
+          "spend_removed": 13742.6,
+          "auto_excluded_terms": 539.3,
+          "wrongly_excluded_valuable_terms": 17.5,
+          "contribution_lost_to_wrong_exclusions": 66.5,
+          "auto_excluded_exact_or_substitute": 462.7,
+          "reviewed_terms": 0.0
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "net_utility_mean": 27990.1,
+          "minus_no_exclusion": {
+            "mean": 8419.3,
+            "ci95_over_trials": [
+              5406.1,
+              12381.0
+            ],
+            "share_of_trials_better": 1.0
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 9439.2,
+            "ci95_over_trials": [
+              5920.5,
+              13864.0
+            ]
+          },
+          "spend_removed": 13512.9,
+          "auto_excluded_terms": 536.4,
+          "wrongly_excluded_valuable_terms": 19.1,
+          "contribution_lost_to_wrong_exclusions": 79.8,
+          "auto_excluded_exact_or_substitute": 452.0,
+          "reviewed_terms": 0.0
+        },
+        "Risk-aware + human review": {
+          "net_utility_mean": 28394.6,
+          "minus_no_exclusion": {
+            "mean": 8823.7,
+            "ci95_over_trials": [
+              5766.9,
+              12465.1
+            ],
+            "share_of_trials_better": 1.0
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 9843.7,
+            "ci95_over_trials": [
+              6151.8,
+              14363.6
+            ]
+          },
+          "spend_removed": 16773.3,
+          "auto_excluded_terms": 116.9,
+          "wrongly_excluded_valuable_terms": 5.3,
+          "contribution_lost_to_wrong_exclusions": 26.3,
+          "auto_excluded_exact_or_substitute": 74.5,
+          "reviewed_terms": 530.1
+        },
+        "Oracle (knows true value; reference only)": {
+          "net_utility_mean": 35486.0,
+          "minus_no_exclusion": {
+            "mean": 15915.1,
+            "ci95_over_trials": [
+              11645.4,
+              20773.8
+            ],
+            "share_of_trials_better": 1.0
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 16935.1,
+            "ci95_over_trials": [
+              12200.5,
+              22432.5
+            ]
+          },
+          "spend_removed": 29486.2,
+          "auto_excluded_terms": 5882.7,
+          "wrongly_excluded_valuable_terms": 0.0,
+          "contribution_lost_to_wrong_exclusions": 0.0,
+          "auto_excluded_exact_or_substitute": 3689.0,
+          "reviewed_terms": 0.0
+        }
+      },
+      "reason_codes_trial0": {
+        "No exclusion": {
+          "keep:no_exclusion_policy": 10623
+        },
+        "Keyword-based exclusion": {
+          "keep:keyword_overlap_ok": 8393,
+          "exclude:low_keyword_overlap": 2230
+        },
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": {
+          "keep:p_irrelevant_low": 8907,
+          "exclude:uncalibrated_p_irrelevant_high": 1716
+        },
+        "Performance rule (>= 10 clicks, 0 orders)": {
+          "keep:rule_not_triggered": 9883,
+          "exclude:clicks_without_orders": 740
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "keep:insufficient_evidence": 7403,
+          "keep:not_confidently_unprofitable": 2690,
+          "exclude:posterior_unprofitable": 530
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "keep:insufficient_evidence": 7403,
+          "keep:not_confidently_unprofitable": 2722,
+          "exclude:posterior_unprofitable": 498
+        },
+        "Risk-aware + human review": {
+          "keep:insufficient_evidence": 7403,
+          "keep:not_confidently_unprofitable": 2277,
+          "keep:review_budget_exhausted": 319,
+          "review:likely_relevant_but_unprofitable": 289,
+          "review:uncertain_profitability": 242,
+          "exclude:posterior_unprofitable": 93
+        },
+        "growth_candidates_trial0": 697
+      },
+      "relevance_prior_minus_pooled_prior": {
+        "mean": -120.2,
+        "ci95_over_trials": [
+          -1137.6,
+          603.1
+        ],
+        "share_of_trials_better": 0.39
+      },
+      "risk_aware_minus_calibrated_cost_sensitive": {
+        "mean": 404.5,
+        "ci95_over_trials": [
+          -464.8,
+          1174.6
+        ],
+        "share_of_trials_better": 0.85
+      }
+    },
+    "weak": {
+      "policies": {
+        "No exclusion": {
+          "net_utility_mean": -197.9,
+          "minus_no_exclusion": {
+            "mean": 0.0,
+            "ci95_over_trials": [
+              0.0,
+              0.0
+            ],
+            "share_of_trials_better": 0.0
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": -777.7,
+            "ci95_over_trials": [
+              -2612.7,
+              1228.3
+            ]
+          },
+          "spend_removed": 0.0,
+          "auto_excluded_terms": 0.0,
+          "wrongly_excluded_valuable_terms": 0.0,
+          "contribution_lost_to_wrong_exclusions": 0.0,
+          "auto_excluded_exact_or_substitute": 0.0,
+          "reviewed_terms": 0.0
+        },
+        "Keyword-based exclusion": {
+          "net_utility_mean": 452.9,
+          "minus_no_exclusion": {
+            "mean": 650.7,
+            "ci95_over_trials": [
+              -1725.8,
+              2745.5
+            ],
+            "share_of_trials_better": 0.765
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": -127.0,
+            "ci95_over_trials": [
+              -2521.1,
+              2198.7
+            ]
+          },
+          "spend_removed": 9036.2,
+          "auto_excluded_terms": 2230.0,
+          "wrongly_excluded_valuable_terms": 710.4,
+          "contribution_lost_to_wrong_exclusions": 3481.1,
+          "auto_excluded_exact_or_substitute": 1387.0,
+          "reviewed_terms": 0.0
+        },
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": {
+          "net_utility_mean": 579.9,
+          "minus_no_exclusion": {
+            "mean": 777.7,
+            "ci95_over_trials": [
+              -1228.3,
+              2612.7
+            ],
+            "share_of_trials_better": 0.815
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 0.0,
+            "ci95_over_trials": [
+              0.0,
+              0.0
+            ]
+          },
+          "spend_removed": 6781.0,
+          "auto_excluded_terms": 1716.0,
+          "wrongly_excluded_valuable_terms": 524.2,
+          "contribution_lost_to_wrong_exclusions": 2386.7,
+          "auto_excluded_exact_or_substitute": 971.0,
+          "reviewed_terms": 0.0
+        },
+        "Performance rule (>= 10 clicks, 0 orders)": {
+          "net_utility_mean": 4253.8,
+          "minus_no_exclusion": {
+            "mean": 4451.7,
+            "ci95_over_trials": [
+              2786.3,
+              6568.1
+            ],
+            "share_of_trials_better": 1.0
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 3674.0,
+            "ci95_over_trials": [
+              1696.3,
+              6314.8
+            ]
+          },
+          "spend_removed": 11156.0,
+          "auto_excluded_terms": 841.7,
+          "wrongly_excluded_valuable_terms": 213.4,
+          "contribution_lost_to_wrong_exclusions": 1718.5,
+          "auto_excluded_exact_or_substitute": 679.9,
+          "reviewed_terms": 0.0
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "net_utility_mean": 11252.8,
+          "minus_no_exclusion": {
+            "mean": 11450.6,
+            "ci95_over_trials": [
+              8168.0,
+              16245.7
+            ],
+            "share_of_trials_better": 1.0
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 10672.9,
+            "ci95_over_trials": [
+              7443.9,
+              15455.5
+            ]
+          },
+          "spend_removed": 16675.5,
+          "auto_excluded_terms": 777.3,
+          "wrongly_excluded_valuable_terms": 25.8,
+          "contribution_lost_to_wrong_exclusions": 89.0,
+          "auto_excluded_exact_or_substitute": 638.1,
+          "reviewed_terms": 0.0
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "net_utility_mean": 11152.4,
+          "minus_no_exclusion": {
+            "mean": 11350.3,
+            "ci95_over_trials": [
+              7480.1,
+              16537.5
+            ],
+            "share_of_trials_better": 1.0
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 10572.6,
+            "ci95_over_trials": [
+              7034.9,
+              15516.7
+            ]
+          },
+          "spend_removed": 16701.9,
+          "auto_excluded_terms": 801.6,
+          "wrongly_excluded_valuable_terms": 33.4,
+          "contribution_lost_to_wrong_exclusions": 114.4,
+          "auto_excluded_exact_or_substitute": 650.8,
+          "reviewed_terms": 0.0
+        },
+        "Risk-aware + human review": {
+          "net_utility_mean": 10921.6,
+          "minus_no_exclusion": {
+            "mean": 11119.5,
+            "ci95_over_trials": [
+              7657.2,
+              15923.0
+            ],
+            "share_of_trials_better": 1.0
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 10341.8,
+            "ci95_over_trials": [
+              7218.3,
+              14720.4
+            ]
+          },
+          "spend_removed": 18567.8,
+          "auto_excluded_terms": 173.2,
+          "wrongly_excluded_valuable_terms": 8.1,
+          "contribution_lost_to_wrong_exclusions": 28.4,
+          "auto_excluded_exact_or_substitute": 100.7,
+          "reviewed_terms": 530.6
+        },
+        "Oracle (knows true value; reference only)": {
+          "net_utility_mean": 19466.6,
+          "minus_no_exclusion": {
+            "mean": 19664.5,
+            "ci95_over_trials": [
+              15073.6,
+              25681.9
+            ],
+            "share_of_trials_better": 1.0
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 18886.8,
+            "ci95_over_trials": [
+              14816.9,
+              24763.9
+            ]
+          },
+          "spend_removed": 32637.7,
+          "auto_excluded_terms": 6895.1,
+          "wrongly_excluded_valuable_terms": 0.0,
+          "contribution_lost_to_wrong_exclusions": 0.0,
+          "auto_excluded_exact_or_substitute": 5099.1,
+          "reviewed_terms": 0.0
+        }
+      },
+      "reason_codes_trial0": {
+        "No exclusion": {
+          "keep:no_exclusion_policy": 10623
+        },
+        "Keyword-based exclusion": {
+          "keep:keyword_overlap_ok": 8393,
+          "exclude:low_keyword_overlap": 2230
+        },
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": {
+          "keep:p_irrelevant_low": 8907,
+          "exclude:uncalibrated_p_irrelevant_high": 1716
+        },
+        "Performance rule (>= 10 clicks, 0 orders)": {
+          "keep:rule_not_triggered": 9936,
+          "exclude:clicks_without_orders": 687
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "keep:insufficient_evidence": 8091,
+          "keep:not_confidently_unprofitable": 1877,
+          "exclude:posterior_unprofitable": 655
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "keep:insufficient_evidence": 8091,
+          "keep:not_confidently_unprofitable": 1854,
+          "exclude:posterior_unprofitable": 678
+        },
+        "Risk-aware + human review": {
+          "keep:insufficient_evidence": 8091,
+          "keep:not_confidently_unprofitable": 1358,
+          "keep:review_budget_exhausted": 507,
+          "review:likely_relevant_but_unprofitable": 330,
+          "review:uncertain_profitability": 201,
+          "exclude:posterior_unprofitable": 136
+        },
+        "growth_candidates_trial0": 188
+      },
+      "relevance_prior_minus_pooled_prior": {
+        "mean": -100.3,
+        "ci95_over_trials": [
+          -1828.2,
+          1014.2
+        ],
+        "share_of_trials_better": 0.49
+      },
+      "risk_aware_minus_calibrated_cost_sensitive": {
+        "mean": -230.8,
+        "ci95_over_trials": [
+          -1487.6,
+          1157.1
+        ],
+        "share_of_trials_better": 0.375
+      }
+    },
+    "divergent": {
+      "policies": {
+        "No exclusion": {
+          "net_utility_mean": -579.1,
+          "minus_no_exclusion": {
+            "mean": 0.0,
+            "ci95_over_trials": [
+              0.0,
+              0.0
+            ],
+            "share_of_trials_better": 0.0
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": -655.1,
+            "ci95_over_trials": [
+              -2389.2,
+              1046.7
+            ]
+          },
+          "spend_removed": 0.0,
+          "auto_excluded_terms": 0.0,
+          "wrongly_excluded_valuable_terms": 0.0,
+          "contribution_lost_to_wrong_exclusions": 0.0,
+          "auto_excluded_exact_or_substitute": 0.0,
+          "reviewed_terms": 0.0
+        },
+        "Keyword-based exclusion": {
+          "net_utility_mean": 109.6,
+          "minus_no_exclusion": {
+            "mean": 688.7,
+            "ci95_over_trials": [
+              -1267.0,
+              2684.2
+            ],
+            "share_of_trials_better": 0.735
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 33.6,
+            "ci95_over_trials": [
+              -2494.5,
+              2345.1
+            ]
+          },
+          "spend_removed": 9906.8,
+          "auto_excluded_terms": 2230.0,
+          "wrongly_excluded_valuable_terms": 657.4,
+          "contribution_lost_to_wrong_exclusions": 3676.5,
+          "auto_excluded_exact_or_substitute": 1387.0,
+          "reviewed_terms": 0.0
+        },
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": {
+          "net_utility_mean": 76.0,
+          "minus_no_exclusion": {
+            "mean": 655.1,
+            "ci95_over_trials": [
+              -1046.7,
+              2389.2
+            ],
+            "share_of_trials_better": 0.78
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 0.0,
+            "ci95_over_trials": [
+              0.0,
+              0.0
+            ]
+          },
+          "spend_removed": 7249.9,
+          "auto_excluded_terms": 1716.0,
+          "wrongly_excluded_valuable_terms": 463.4,
+          "contribution_lost_to_wrong_exclusions": 2646.4,
+          "auto_excluded_exact_or_substitute": 971.0,
+          "reviewed_terms": 0.0
+        },
+        "Performance rule (>= 10 clicks, 0 orders)": {
+          "net_utility_mean": 3803.9,
+          "minus_no_exclusion": {
+            "mean": 4383.0,
+            "ci95_over_trials": [
+              2404.7,
+              6318.9
+            ],
+            "share_of_trials_better": 1.0
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 3728.0,
+            "ci95_over_trials": [
+              1223.0,
+              6323.8
+            ]
+          },
+          "spend_removed": 12241.0,
+          "auto_excluded_terms": 915.5,
+          "wrongly_excluded_valuable_terms": 255.5,
+          "contribution_lost_to_wrong_exclusions": 2192.2,
+          "auto_excluded_exact_or_substitute": 784.0,
+          "reviewed_terms": 0.0
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "net_utility_mean": 12942.9,
+          "minus_no_exclusion": {
+            "mean": 13522.0,
+            "ci95_over_trials": [
+              8672.3,
+              18440.1
+            ],
+            "share_of_trials_better": 1.0
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 12866.9,
+            "ci95_over_trials": [
+              8410.5,
+              18498.7
+            ]
+          },
+          "spend_removed": 20219.0,
+          "auto_excluded_terms": 860.3,
+          "wrongly_excluded_valuable_terms": 24.7,
+          "contribution_lost_to_wrong_exclusions": 92.4,
+          "auto_excluded_exact_or_substitute": 750.2,
+          "reviewed_terms": 0.0
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "net_utility_mean": 12889.4,
+          "minus_no_exclusion": {
+            "mean": 13468.6,
+            "ci95_over_trials": [
+              8655.3,
+              19046.6
+            ],
+            "share_of_trials_better": 1.0
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 12813.5,
+            "ci95_over_trials": [
+              8508.3,
+              18136.8
+            ]
+          },
+          "spend_removed": 20309.3,
+          "auto_excluded_terms": 881.4,
+          "wrongly_excluded_valuable_terms": 32.3,
+          "contribution_lost_to_wrong_exclusions": 118.4,
+          "auto_excluded_exact_or_substitute": 766.1,
+          "reviewed_terms": 0.0
+        },
+        "Risk-aware + human review": {
+          "net_utility_mean": 12257.8,
+          "minus_no_exclusion": {
+            "mean": 12836.9,
+            "ci95_over_trials": [
+              8272.8,
+              17598.3
+            ],
+            "share_of_trials_better": 1.0
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 12181.9,
+            "ci95_over_trials": [
+              7958.6,
+              17055.1
+            ]
+          },
+          "spend_removed": 21785.6,
+          "auto_excluded_terms": 166.1,
+          "wrongly_excluded_valuable_terms": 6.2,
+          "contribution_lost_to_wrong_exclusions": 23.8,
+          "auto_excluded_exact_or_substitute": 111.9,
+          "reviewed_terms": 530.2
+        },
+        "Oracle (knows true value; reference only)": {
+          "net_utility_mean": 21508.1,
+          "minus_no_exclusion": {
+            "mean": 22087.2,
+            "ci95_over_trials": [
+              16057.9,
+              28755.3
+            ],
+            "share_of_trials_better": 1.0
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 21432.1,
+            "ci95_over_trials": [
+              15754.6,
+              28878.8
+            ]
+          },
+          "spend_removed": 37359.4,
+          "auto_excluded_terms": 6925.4,
+          "wrongly_excluded_valuable_terms": 0.0,
+          "contribution_lost_to_wrong_exclusions": 0.0,
+          "auto_excluded_exact_or_substitute": 4831.0,
+          "reviewed_terms": 0.0
+        }
+      },
+      "reason_codes_trial0": {
+        "No exclusion": {
+          "keep:no_exclusion_policy": 10623
+        },
+        "Keyword-based exclusion": {
+          "keep:keyword_overlap_ok": 8393,
+          "exclude:low_keyword_overlap": 2230
+        },
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": {
+          "keep:p_irrelevant_low": 8907,
+          "exclude:uncalibrated_p_irrelevant_high": 1716
+        },
+        "Performance rule (>= 10 clicks, 0 orders)": {
+          "keep:rule_not_triggered": 9659,
+          "exclude:clicks_without_orders": 964
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "keep:insufficient_evidence": 7154,
+          "keep:not_confidently_unprofitable": 2524,
+          "exclude:posterior_unprofitable": 945
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "keep:insufficient_evidence": 7154,
+          "keep:not_confidently_unprofitable": 2604,
+          "exclude:posterior_unprofitable": 865
+        },
+        "Risk-aware + human review": {
+          "keep:insufficient_evidence": 7154,
+          "keep:not_confidently_unprofitable": 2021,
+          "keep:review_budget_exhausted": 782,
+          "review:likely_relevant_but_unprofitable": 354,
+          "review:uncertain_profitability": 177,
+          "exclude:posterior_unprofitable": 135
+        },
+        "growth_candidates_trial0": 471
+      },
+      "relevance_prior_minus_pooled_prior": {
+        "mean": -53.4,
+        "ci95_over_trials": [
+          -1347.0,
+          1054.1
+        ],
+        "share_of_trials_better": 0.5
+      },
+      "risk_aware_minus_calibrated_cost_sensitive": {
+        "mean": -631.6,
+        "ci95_over_trials": [
+          -1883.7,
+          631.2
+        ],
+        "share_of_trials_better": 0.165
+      }
+    }
+  },
+  "sensitivity_mean_net_utility_minus_no_exclusion": {
+    "prior strength 10": {
+      "aligned": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 8805.7,
+        "Bayesian CVR, pooled prior (no relevance model)": 8834.7,
+        "Risk-aware + human review": 8968.5,
+        "Performance rule (>= 10 clicks, 0 orders)": 1379.5,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": -906.8,
+        "Keyword-based exclusion": -2019.9
+      },
+      "weak": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 11352.0,
+        "Bayesian CVR, pooled prior (no relevance model)": 11488.4,
+        "Risk-aware + human review": 10877.5,
+        "Performance rule (>= 10 clicks, 0 orders)": 4494.3,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": 856.4,
+        "Keyword-based exclusion": 464.0
+      },
+      "divergent": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 13611.5,
+        "Bayesian CVR, pooled prior (no relevance model)": 13631.8,
+        "Risk-aware + human review": 12774.7,
+        "Performance rule (>= 10 clicks, 0 orders)": 4328.2,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": 788.4,
+        "Keyword-based exclusion": 585.1
+      }
+    },
+    "prior strength 200": {
+      "aligned": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 8820.0,
+        "Bayesian CVR, pooled prior (no relevance model)": 8922.1,
+        "Risk-aware + human review": 8554.9,
+        "Performance rule (>= 10 clicks, 0 orders)": 1379.5,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": -906.8,
+        "Keyword-based exclusion": -2019.9
+      },
+      "weak": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 11461.4,
+        "Bayesian CVR, pooled prior (no relevance model)": 11626.4,
+        "Risk-aware + human review": 10538.2,
+        "Performance rule (>= 10 clicks, 0 orders)": 4494.3,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": 856.4,
+        "Keyword-based exclusion": 464.0
+      },
+      "divergent": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 13982.5,
+        "Bayesian CVR, pooled prior (no relevance model)": 14061.8,
+        "Risk-aware + human review": 12653.5,
+        "Performance rule (>= 10 clicks, 0 orders)": 4328.2,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": 788.4,
+        "Keyword-based exclusion": 585.1
+      }
+    },
+    "CVR noise x0.5": {
+      "aligned": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 8834.2,
+        "Bayesian CVR, pooled prior (no relevance model)": 8915.1,
+        "Risk-aware + human review": 8785.5,
+        "Performance rule (>= 10 clicks, 0 orders)": 698.2,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": -275.5,
+        "Keyword-based exclusion": -990.7
+      },
+      "weak": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 12433.4,
+        "Bayesian CVR, pooled prior (no relevance model)": 12499.7,
+        "Risk-aware + human review": 11220.8,
+        "Performance rule (>= 10 clicks, 0 orders)": 3571.4,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": 2063.4,
+        "Keyword-based exclusion": 2285.0
+      },
+      "divergent": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 14180.3,
+        "Bayesian CVR, pooled prior (no relevance model)": 14255.7,
+        "Risk-aware + human review": 12884.1,
+        "Performance rule (>= 10 clicks, 0 orders)": 3670.7,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": 1563.9,
+        "Keyword-based exclusion": 1669.4
+      }
+    },
+    "CVR noise x2.0": {
+      "aligned": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 7319.2,
+        "Bayesian CVR, pooled prior (no relevance model)": 7191.4,
+        "Risk-aware + human review": 8484.2,
+        "Performance rule (>= 10 clicks, 0 orders)": 3226.1,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": -4100.4,
+        "Keyword-based exclusion": -7396.9
+      },
+      "weak": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 7098.5,
+        "Bayesian CVR, pooled prior (no relevance model)": 6741.9,
+        "Risk-aware + human review": 8433.3,
+        "Performance rule (>= 10 clicks, 0 orders)": 6935.7,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": -6748.3,
+        "Keyword-based exclusion": -10001.4
+      },
+      "divergent": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 10718.8,
+        "Bayesian CVR, pooled prior (no relevance model)": 10536.3,
+        "Risk-aware + human review": 11964.7,
+        "Performance rule (>= 10 clicks, 0 orders)": 6572.1,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": -3498.2,
+        "Keyword-based exclusion": -5737.3
+      }
+    },
+    "popularity median 5/week": {
+      "aligned": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 1313.3,
+        "Bayesian CVR, pooled prior (no relevance model)": 1318.3,
+        "Risk-aware + human review": 1225.9,
+        "Performance rule (>= 10 clicks, 0 orders)": -46.1,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": -169.8,
+        "Keyword-based exclusion": -429.9
+      },
+      "weak": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 1666.2,
+        "Bayesian CVR, pooled prior (no relevance model)": 1678.2,
+        "Risk-aware + human review": 1529.2,
+        "Performance rule (>= 10 clicks, 0 orders)": 672.7,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": 183.8,
+        "Keyword-based exclusion": 102.0
+      },
+      "divergent": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 2108.1,
+        "Bayesian CVR, pooled prior (no relevance model)": 2157.9,
+        "Risk-aware + human review": 1967.5,
+        "Performance rule (>= 10 clicks, 0 orders)": 691.0,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": 170.6,
+        "Keyword-based exclusion": 106.8
+      }
+    },
+    "popularity median 80/week": {
+      "aligned": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 45769.0,
+        "Bayesian CVR, pooled prior (no relevance model)": 45788.0,
+        "Risk-aware + human review": 43288.1,
+        "Performance rule (>= 10 clicks, 0 orders)": 7952.8,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": -3369.9,
+        "Keyword-based exclusion": -7848.1
+      },
+      "weak": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 58606.1,
+        "Bayesian CVR, pooled prior (no relevance model)": 59004.7,
+        "Risk-aware + human review": 51228.6,
+        "Performance rule (>= 10 clicks, 0 orders)": 15423.8,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": 3035.8,
+        "Keyword-based exclusion": 1767.8
+      },
+      "divergent": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 68674.6,
+        "Bayesian CVR, pooled prior (no relevance model)": 68841.2,
+        "Risk-aware + human review": 59306.9,
+        "Performance rule (>= 10 clicks, 0 orders)": 16034.0,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": 2995.4,
+        "Keyword-based exclusion": 1594.8
+      }
+    },
+    "review cost $0.5": {
+      "aligned": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 8525.5,
+        "Bayesian CVR, pooled prior (no relevance model)": 8607.0,
+        "Risk-aware + human review": 9752.6,
+        "Performance rule (>= 10 clicks, 0 orders)": 1379.5,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": -906.8,
+        "Keyword-based exclusion": -2019.9
+      },
+      "weak": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 11011.1,
+        "Bayesian CVR, pooled prior (no relevance model)": 11149.7,
+        "Risk-aware + human review": 11661.1,
+        "Performance rule (>= 10 clicks, 0 orders)": 4494.3,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": 856.4,
+        "Keyword-based exclusion": 464.0
+      },
+      "divergent": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 13452.0,
+        "Bayesian CVR, pooled prior (no relevance model)": 13491.1,
+        "Risk-aware + human review": 13694.2,
+        "Performance rule (>= 10 clicks, 0 orders)": 4328.2,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": 788.4,
+        "Keyword-based exclusion": 585.1
+      }
+    },
+    "review cost $8.0": {
+      "aligned": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 8525.5,
+        "Bayesian CVR, pooled prior (no relevance model)": 8607.0,
+        "Risk-aware + human review": 5787.5,
+        "Performance rule (>= 10 clicks, 0 orders)": 1379.5,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": -906.8,
+        "Keyword-based exclusion": -2019.9
+      },
+      "weak": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 11011.1,
+        "Bayesian CVR, pooled prior (no relevance model)": 11149.7,
+        "Risk-aware + human review": 7678.6,
+        "Performance rule (>= 10 clicks, 0 orders)": 4494.3,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": 856.4,
+        "Keyword-based exclusion": 464.0
+      },
+      "divergent": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 13452.0,
+        "Bayesian CVR, pooled prior (no relevance model)": 13491.1,
+        "Risk-aware + human review": 9711.7,
+        "Performance rule (>= 10 clicks, 0 orders)": 4328.2,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": 788.4,
+        "Keyword-based exclusion": 585.1
+      }
+    },
+    "price median $30.0": {
+      "aligned": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 14156.1,
+        "Bayesian CVR, pooled prior (no relevance model)": 14270.1,
+        "Risk-aware + human review": 12722.9,
+        "Performance rule (>= 10 clicks, 0 orders)": 3947.7,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": 1677.8,
+        "Keyword-based exclusion": 1809.0
+      },
+      "weak": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 16471.6,
+        "Bayesian CVR, pooled prior (no relevance model)": 16673.3,
+        "Risk-aware + human review": 14188.7,
+        "Performance rule (>= 10 clicks, 0 orders)": 6729.8,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": 2783.2,
+        "Keyword-based exclusion": 3245.9
+      },
+      "divergent": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 20002.8,
+        "Bayesian CVR, pooled prior (no relevance model)": 20123.0,
+        "Risk-aware + human review": 16800.4,
+        "Performance rule (>= 10 clicks, 0 orders)": 6949.7,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": 2984.4,
+        "Keyword-based exclusion": 3722.8
+      }
+    },
+    "price median $70.0": {
+      "aligned": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 4201.2,
+        "Bayesian CVR, pooled prior (no relevance model)": 4198.9,
+        "Risk-aware + human review": 5039.2,
+        "Performance rule (>= 10 clicks, 0 orders)": -2900.7,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": -5214.6,
+        "Keyword-based exclusion": -8401.3
+      },
+      "weak": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 6198.3,
+        "Bayesian CVR, pooled prior (no relevance model)": 6205.4,
+        "Risk-aware + human review": 7193.0,
+        "Performance rule (>= 10 clicks, 0 orders)": 768.5,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": -2355.0,
+        "Keyword-based exclusion": -4172.6
+      },
+      "divergent": {
+        "Calibrated cost-sensitive (Bayesian CVR)": 7597.2,
+        "Bayesian CVR, pooled prior (no relevance model)": 7552.7,
+        "Risk-aware + human review": 8655.4,
+        "Performance rule (>= 10 clicks, 0 orders)": -40.9,
+        "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": -2871.6,
+        "Keyword-based exclusion": -4644.5
+      }
+    }
+  },
+  "runtime_seconds": 132.7,
+  "run": {
+    "git_commit": "764de0b97815a2d57d56c458fffa78391bde3301",
+    "git_dirty": false,
+    "data_fingerprint": "98d31968742f4f5da991761413f680a9f0e6bc599247311a6738fcaf59214c5f",
+    "python": "3.13.18",
+    "scikit_learn": "1.9.1",
+    "hardware": "x86_64, 2 CPU, no GPU used",
+    "utc": "2026-12-16T02:38:58Z"
+  }
+}
