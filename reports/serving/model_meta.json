@@ -1,0 +1,56 @@
+{
+  "model_version": "tfidf_lr_temperature_v1",
+  "model": "TF-IDF + logistic regression",
+  "C": 0.3,
+  "seed": 42,
+  "calibrator": "temperature scaling fitted on calib (Phase 3)",
+  "temperature": 1.2041,
+  "trained_on": "train_fit (83,324 pairs)",
+  "labels": [
+    "E",
+    "S",
+    "C",
+    "I"
+  ],
+  "python": "3.13.18",
+  "scikit_learn": "1.9.1",
+  "file": "artifacts/serving/tfidf_lr_temperature_v1.joblib",
+  "sha256": "3b52d888771ac1ca23603e965c463f1505892ff4b5a0cb2e2b0ab6ae4e0f418c",
+  "size_mb": 3.6,
+  "fit_seconds": 66.7,
+  "reproducibility": {
+    "max_abs_diff_vs_phase1_dev_probabilities": 0.0,
+    "passed": true
+  },
+  "dev_macro_f1_calibrated_argmax": 0.3682,
+  "dev_macro_f1_if_each_product_sent_alone": 0.3461,
+  "latency_cpu_model_only": [
+    {
+      "rows": 1,
+      "repeats": 200,
+      "p50_ms": 7.26,
+      "p95_ms": 8.45
+    },
+    {
+      "rows": 20,
+      "repeats": 100,
+      "p50_ms": 14.45,
+      "p95_ms": 19.16
+    },
+    {
+      "rows": 1000,
+      "repeats": 10,
+      "p50_ms": 373.02,
+      "p95_ms": 437.46
+    }
+  ],
+  "run": {
+    "git_commit": "764de0b97815a2d57d56c458fffa78391bde3301",
+    "git_dirty": true,
+    "data_fingerprint": "98d31968742f4f5da991761413f680a9f0e6bc599247311a6738fcaf59214c5f",
+    "python": "3.13.18",
+    "scikit_learn": "1.9.1",
+    "hardware": "x86_64, 2 CPU, no GPU used",
+    "utc": "2026-12-16T02:48:19Z"
+  }
+}
