@@ -1,0 +1,88 @@
+{
+  "model": "DistilBERT cross-encoder",
+  "eval_set": "dev",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.1384,
+      "dev_macro_f1": 0.4535,
+      "epoch_seconds": 328.9
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.8292,
+      "dev_macro_f1": 0.457,
+      "epoch_seconds": 331.9
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6676,
+      "dev_macro_f1": 0.4635,
+      "epoch_seconds": 336.1
+    }
+  ],
+  "best_epoch": 3,
+  "best_dev_macro_f1": 0.4635,
+  "train_seconds": 1015.4,
+  "train_pairs": 83324,
+  "steps_per_epoch": 2604,
+  "mixed_precision": true,
+  "class_weights": [
+    0.5702,
+    0.7035,
+    5.549,
+    1.5513
+  ],
+  "trained_on_cpu_sample_of_queries": null,
+  "dev_macro_f1_check": 0.4635,
+  "latency": {
+    "single_pair_ms_median": 11.301,
+    "single_pair_ms_p95": 14.118,
+    "batch_1000_ms_per_pair": 1.3501
+  },
+  "model_size_bytes": 268551455,
+  "parameters": 66956548,
+  "run": {
+    "git_commit": "8766a60d1ca90c0f4c83de98a99b92d5a5c9e1b3",
+    "git_dirty": false,
+    "data_fingerprint": "98d31968742f4f5da991761413f680a9f0e6bc599247311a6738fcaf59214c5f",
+    "python": "3.13.18",
+    "scikit_learn": "1.6.1",
+    "hardware": "x86_64, 2 CPU, no GPU used",
+    "utc": "2026-12-15T08:15:05Z",
+    "device": "cuda",
+    "torch": "2.14.1+cu130",
+    "cpu_count": 2,
+    "machine": "x86_64",
+    "gpu": "Tesla T4",
+    "transformers": "5.24.1",
+    "sentence_transformers": "5.7.0",
+    "config": {
+      "data_config": "configs/esci_us_small_dev.yaml",
+      "seed": 42,
+      "bi_encoder": {
+        "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+        "max_seq_length": 128,
+        "encode_batch_size": 256,
+        "C_grid": [
+          0.1,
+          1.0,
+          10.0
+        ]
+      },
+      "cross_encoder": {
+        "model_name": "distilbert/distilbert-base-uncased",
+        "max_length": 128,
+        "epochs": 3,
+        "learning_rate": 3e-05,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.06,
+        "train_batch_size": 32,
+        "eval_batch_size": 128,
+        "class_weighting": "balanced",
+        "fp16": "auto",
+        "max_train_queries_cpu": 600
+      }
+    }
+  }
+}

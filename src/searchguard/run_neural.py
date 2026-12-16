@@ -141,7 +141,11 @@ def main():
     ap.add_argument("--final-eval", action="store_true")
     ap.add_argument("--repeat-reason", default=None)
     ap.add_argument("--device", default="auto")
+    ap.add_argument("--predict-calib", action="store_true",
+                    help="load the saved model and predict the calib split (for Phase 3 calibration); no training")
     a = ap.parse_args()
+    if a.predict_calib and a.final_eval:
+        raise SystemExit("--predict-calib and --final-eval are separate steps")
 
     ncfg = yaml.safe_load(open(a.config))
     cfg = load_config(resolve(ncfg["data_config"]))
@@ -152,6 +156,33 @@ def main():
     info = {**run_info(cfg), **device_info(device), "config": ncfg}
     model_dir = ARTIFACTS / "esci" / "models" / a.model
     print(f"device: {info.get('gpu', device.type)}")
+
+    if a.predict_calib:
+        calib = load_split(cfg, "calib")
+        t0 = time.time()
+        if a.model == "bi_encoder":
+            from searchguard.models.bi_encoder import EmbeddingCache
+
+            mc = ncfg["bi_encoder"]
+            saved = joblib.load(model_dir / "classifier.joblib")
+            cache = EmbeddingCache(saved["encoder"], saved["max_seq_length"], mc["encode_batch_size"], str(device),
+                                   ARTIFACTS / "esci" / "embeddings")
+            qc, pc = cache.encode(calib["query"].tolist()), cache.encode(calib["product_text"].tolist())
+            probs = saved["classifier"].predict_proba(qc, pc)
+            save_predictions("calib", a.model, calib, probs, gains, {"cosine": (qc * pc).sum(1)})
+        else:
+            from searchguard.models import cross_encoder as ce
+
+            mc = ncfg["cross_encoder"]
+            model, tok = ce.load(model_dir, device)
+            probs = ce.predict_proba(model, tok, calib["query"].tolist(), calib["product_text"].tolist(),
+                                     mc["max_length"], mc["eval_batch_size"], device)
+            save_predictions("calib", a.model, calib, probs, gains)
+        res = {"model": a.model, "eval_set": "calib", "pairs": int(len(calib)),
+               "predict_seconds": round(time.time() - t0, 1), "run": info}
+        json.dump(res, open(OUT / f"{a.model}_calib.json", "w"), indent=2)
+        print(json.dumps({k: v for k, v in res.items() if k != "run"}, indent=1))
+        return
 
     if a.model == "bi_encoder":
         from searchguard.models.bi_encoder import BiEncoderClassifier, EmbeddingCache
