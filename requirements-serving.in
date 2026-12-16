@@ -1,5 +1,0 @@
-# API dependencies (Phase 5), on top of requirements.txt. Exact tested versions: requirements-serving.txt
-fastapi
-uvicorn
-httpx
-python-multipart

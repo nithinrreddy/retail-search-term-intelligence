@@ -6,8 +6,8 @@
 FROM python:3.13-slim
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
-COPY requirements.txt requirements-serving.txt ./
-RUN pip install --no-cache-dir -r requirements.txt -r requirements-serving.txt
+COPY requirements/ ./requirements/
+RUN pip install --no-cache-dir -r requirements/base.txt -r requirements/serving.txt
 COPY src/searchguard ./src/searchguard
 COPY configs ./configs
 # run from source so searchguard.paths resolves /app as the project root (configs/ lives there)
