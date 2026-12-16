@@ -1,0 +1,175 @@
+{
+  "tfidf_calib_predictions": "refit (C=0.3); dev predictions reproduced, max gap 0.0",
+  "calib_pairs": 10754,
+  "calib_queries": 523,
+  "models": {
+    "tfidf_lr": {
+      "uncalibrated": {
+        "crossfit": {
+          "ece_top_label": 0.06328115045522682,
+          "ece_classwise": 0.0935097417278378,
+          "brier_multiclass": 0.6779554998109892,
+          "log_loss": 1.232125370722299,
+          "accuracy": 0.444020829458806,
+          "macro_f1": 0.37958277280656433
+        },
+        "params_full_calib": {},
+        "argmax_identical_to_uncalibrated": true
+      },
+      "temperature": {
+        "crossfit": {
+          "ece_top_label": 0.054029299552994875,
+          "ece_classwise": 0.09729574668655817,
+          "brier_multiclass": 0.675582545255986,
+          "log_loss": 1.2282649540791473,
+          "accuracy": 0.444020829458806,
+          "macro_f1": 0.37958277280656433
+        },
+        "params_full_calib": {
+          "T": 1.2041
+        },
+        "argmax_identical_to_uncalibrated": true
+      },
+      "vector": {
+        "crossfit": {
+          "ece_top_label": 0.024514552520608565,
+          "ece_classwise": 0.020992929854660596,
+          "brier_multiclass": 0.6241851136211938,
+          "log_loss": 1.109544929994247,
+          "accuracy": 0.49795424958155105,
+          "macro_f1": 0.322673512304899
+        },
+        "params_full_calib": {
+          "w": [
+            0.68,
+            0.4416,
+            0.8606,
+            0.6808
+          ],
+          "b": [
+            0.6784,
+            0.2078,
+            -0.7819,
+            -0.1043
+          ]
+        }
+      },
+      "review_threshold_temperature": 0.3292143359979551
+    },
+    "bi_encoder": {
+      "uncalibrated": {
+        "crossfit": {
+          "ece_top_label": 0.16274577741916335,
+          "ece_classwise": 0.11895832271144421,
+          "brier_multiclass": 0.7493746926410587,
+          "log_loss": 1.3555188350029088,
+          "accuracy": 0.37660405430537475,
+          "macro_f1": 0.3404420906238222
+        },
+        "params_full_calib": {},
+        "argmax_identical_to_uncalibrated": true
+      },
+      "temperature": {
+        "crossfit": {
+          "ece_top_label": 0.04256953439061315,
+          "ece_classwise": 0.10762317587593562,
+          "brier_multiclass": 0.7001418430282591,
+          "log_loss": 1.2620943208871638,
+          "accuracy": 0.37660405430537475,
+          "macro_f1": 0.3404420906238222
+        },
+        "params_full_calib": {
+          "T": 2.1057
+        },
+        "argmax_identical_to_uncalibrated": true
+      },
+      "vector": {
+        "crossfit": {
+          "ece_top_label": 0.017045075795714206,
+          "ece_classwise": 0.013469029503164013,
+          "brier_multiclass": 0.6335838558148784,
+          "log_loss": 1.1199982242245774,
+          "accuracy": 0.4560163660033476,
+          "macro_f1": 0.31044519713386676
+        },
+        "params_full_calib": {
+          "w": [
+            0.4656,
+            0.4266,
+            0.3293,
+            0.5268
+          ],
+          "b": [
+            0.7958,
+            0.5286,
+            -1.3794,
+            0.055
+          ]
+        }
+      },
+      "review_threshold_temperature": 0.3146635630582063
+    },
+    "cross_encoder": {
+      "uncalibrated": {
+        "crossfit": {
+          "ece_top_label": 0.17436238809520097,
+          "ece_classwise": 0.09481429933806192,
+          "brier_multiclass": 0.6562397788377609,
+          "log_loss": 1.1789822260944045,
+          "accuracy": 0.508647944950716,
+          "macro_f1": 0.45625621964655233
+        },
+        "params_full_calib": {},
+        "argmax_identical_to_uncalibrated": true
+      },
+      "temperature": {
+        "crossfit": {
+          "ece_top_label": 0.026716623297021527,
+          "ece_classwise": 0.05170127533231506,
+          "brier_multiclass": 0.6073851459636451,
+          "log_loss": 1.0716056943639498,
+          "accuracy": 0.508647944950716,
+          "macro_f1": 0.45625621964655233
+        },
+        "params_full_calib": {
+          "T": 1.819
+        },
+        "argmax_identical_to_uncalibrated": true
+      },
+      "vector": {
+        "crossfit": {
+          "ece_top_label": 0.02261162395068559,
+          "ece_classwise": 0.014500907693669232,
+          "brier_multiclass": 0.5868638431380143,
+          "log_loss": 1.0322081978061204,
+          "accuracy": 0.5311511995536544,
+          "macro_f1": 0.4441773082296524
+        },
+        "params_full_calib": {
+          "w": [
+            0.4973,
+            0.4402,
+            0.4821,
+            0.5101
+          ],
+          "b": [
+            0.5141,
+            0.2504,
+            -0.7497,
+            -0.0148
+          ]
+        }
+      },
+      "review_threshold_temperature": 0.381516201929575
+    }
+  },
+  "run": {
+    "git_commit": "c76c62d206bf74841317e4f46e31eb2b1f1a5061",
+    "git_dirty": false,
+    "data_fingerprint": "98d31968742f4f5da991761413f680a9f0e6bc599247311a6738fcaf59214c5f",
+    "python": "3.13.18",
+    "scikit_learn": "1.9.1",
+    "hardware": "x86_64, 2 CPU, no GPU used",
+    "utc": "2026-12-16T01:52:30Z"
+  }
+}

@@ -13,7 +13,7 @@ The scientific rules are in [`docs/experiment_protocol.md`](docs/experiment_prot
 | Phase 1: ESCI download, verification, DuckDB/Parquet ingestion, quality checks, leakage-controlled splits | Done |
 | Phase 1: lexical and classical baselines on ESCI, dev and one locked-test evaluation | Done |
 | Phase 2: sentence-embedding classifier, DistilBERT cross-encoder (Colab T4), dev and one locked-test evaluation | Done |
-| Phase 3: calibration and selective prediction | Not started |
+| Phase 3: calibration, selective prediction, review policy, decision costs (fitted on calib, one locked-test evaluation) | Done |
 | Phase 4: advertising simulator and decision policies | Not started |
 | Phase 5–7: API, monitoring, dashboard, model and dataset cards | Not started |
 
@@ -57,6 +57,13 @@ DistilBERT minus TF-IDF + LR: macro F1 +0.095 [+0.088, +0.101], nDCG +0.012 [+0.
 - A product-disjoint experiment looked very good (macro F1 0.53), but a model that sees *only the query* also scores 0.51 there versus 0.31 on dev. The experiment rewarded memorising queries, so it is reported as a negative finding (`reports/esci/generalisation_dev.md`). On dev pairs whose query **and** product are both unseen, TF-IDF + LR scores 0.364 [0.340, 0.387].
 - The original prototype's headline cross-validation score (0.629) does not reproduce. Over 20 random fold assignments, BoW + LR averages 0.560, and the rules baseline (0.769) beats it on every assignment (`reports/v2/synthetic_repeated_cv.md`).
 
+**Phase 3, calibration** (`reports/esci/calibration/test_locked.md`; calibrators fitted on the calib split only, one locked-test evaluation):
+
+- Temperature scaling (T = 1.82) cut DistilBERT's expected calibration error from 0.175 to 0.026 (paired change −0.149 [−0.150, −0.149]) and its Brier score from 0.653 to 0.604, with every prediction unchanged (verified).
+- Vector scaling calibrates slightly better and raises accuracy, but lowers macro F1 for every model (DistilBERT −0.0099 [−0.0135, −0.0065]); it fails the pre-set non-inferiority rule on macro F1, so it is reported, not adopted.
+- **Miscalibration changes decisions.** Using probabilities to choose keep vs exclude under fixed illustrative costs, uncalibrated DistilBERT costs 292.0 points per 1,000 pairs versus 201.3 for the less accurate but calibrated TF-IDF + LR (+90.6 [+78.5, +102.3]). After temperature scaling, DistilBERT costs 189.2.
+- **Honest limit:** under these costs (excluding an Exact pair costs 10× keeping an Irrelevant one), calibrated models exclude almost nothing, and the best policy is no better than keeping every pair (189.2). A 10% confidence-based review queue catches only about 11% of DistilBERT's errors, because its most confident predictions are not its most accurate. Relevance alone does not justify exclusions here; Phase 4 adds simulated performance evidence.
+
 ## Reproduce
 
 Python 3.13, CPU only. About 30 minutes end to end on 2 CPU cores, mostly the baseline runs.
@@ -97,6 +104,13 @@ python -m searchguard.compare_models --eval dev              # all models, one t
 python -m searchguard.run_neural --model bi_encoder --final-eval
 python -m searchguard.run_neural --model cross_encoder --final-eval
 python -m searchguard.compare_models --eval test_locked
+```
+
+Phase 3 (CPU, about 2 minutes; uses saved predictions only):
+
+```bash
+python -m searchguard.run_calibration --stage calib     # fit and judge on calib only
+python -m searchguard.run_calibration --final-eval      # once, on the locked test split
 ```
 
 Pretrained models: `sentence-transformers/all-MiniLM-L6-v2` and `distilbert/distilbert-base-uncased`, both Apache-2.0

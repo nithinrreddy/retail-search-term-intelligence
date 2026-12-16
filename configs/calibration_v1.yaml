@@ -1,0 +1,28 @@
+# Phase 3: calibration and selective prediction. Written 2026-12-15 BEFORE any calibration result was computed.
+data_config: configs/esci_us_small_dev.yaml
+models: [tfidf_lr, bi_encoder, cross_encoder]   # models with calib predictions
+seed: 42
+
+methods:
+  # Primary: one temperature T > 0 on log-probabilities, fitted by NLL on calib. Cannot change any argmax.
+  temperature: {bounds: [0.05, 20.0]}
+  # Extension, declared now with its reason: class-weighted training (used by every model here) shifts the
+  # predicted class priors; a single temperature cannot remove a per-class bias, a per-class scale + bias can.
+  # It CAN change predictions, so it follows the non-inferiority rule below.
+  vector_scaling: {l2: 1.0e-3}
+
+calib_crossfit_folds: 5          # honest calib-side estimate: fit on 4 query-grouped folds, score the 5th
+ece_bins: 15                     # equal-mass, fixed in protocol §6
+non_inferiority_margin: -0.005   # protocol H3: "accuracy preserved" only if the paired 95% lower bound > -0.005
+bootstrap_resamples: 2000
+
+review:
+  budget: 0.10                   # share of pairs a human may review; threshold set on calib, applied unchanged to test
+
+# Illustrative relevance-level decision costs (NOT advertising money; Phase 4 simulates that).
+# Action per query-product pair: keep showing the ad, or exclude it. Units: cost points.
+costs:
+  keep:    {E: 0.0, S: 0.0, C: 0.5, I: 1.0}   # keeping an irrelevant pair wastes spend
+  exclude: {E: 10.0, S: 3.0, C: 1.0, I: 0.0}  # excluding a relevant pair loses valuable traffic
+  review: 0.3                                 # cost of one human review; reviewer assumed to choose the cheaper action
+  review_sensitivity: [0.15, 0.6]             # review cost re-run at these values
