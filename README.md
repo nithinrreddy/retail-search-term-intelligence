@@ -14,7 +14,7 @@ The scientific rules are in [`docs/experiment_protocol.md`](docs/experiment_prot
 | Phase 1: lexical and classical baselines on ESCI, dev and one locked-test evaluation | Done |
 | Phase 2: sentence-embedding classifier, DistilBERT cross-encoder (Colab T4), dev and one locked-test evaluation | Done |
 | Phase 3: calibration, selective prediction, review policy, decision costs (fitted on calib, one locked-test evaluation) | Done |
-| Phase 4: advertising simulator and decision policies | Not started |
+| Phase 4: advertising simulator and decision policies (synthetic, 200 worlds × 3 scenarios) | Done |
 | Phase 5–7: API, monitoring, dashboard, model and dataset cards | Not started |
 
 ## Data
@@ -64,6 +64,27 @@ DistilBERT minus TF-IDF + LR: macro F1 +0.095 [+0.088, +0.101], nDCG +0.012 [+0.
 - **Miscalibration changes decisions.** Using probabilities to choose keep vs exclude under fixed illustrative costs, uncalibrated DistilBERT costs 292.0 points per 1,000 pairs versus 201.3 for the less accurate but calibrated TF-IDF + LR (+90.6 [+78.5, +102.3]). After temperature scaling, DistilBERT costs 189.2.
 - **Honest limit:** under these costs (excluding an Exact pair costs 10× keeping an Irrelevant one), calibrated models exclude almost nothing, and the best policy is no better than keeping every pair (189.2). A 10% confidence-based review queue catches only about 11% of DistilBERT's errors, because its most confident predictions are not its most accurate. Relevance alone does not justify exclusions here; Phase 4 adds simulated performance evidence.
 
+**Phase 4, simulated advertising decisions** (`reports/simulation/policy_comparison.md`). **Every dollar figure here is simulated; none is a real saving.** This is a separate benchmark from the ESCI results above: the 10,623 ESCI dev pairs act as search terms, the simulator gives each one hidden click and conversion rates, and DistilBERT's dev-split probabilities (temperature-scaled with the calib-fitted calibrator) are the relevance signal. Policies see 4 simulated weeks of history and are scored on the next 4 weeks, which they never see. 200 worlds per scenario, the same worlds for every policy; intervals are the middle 95% of paired per-world differences.
+
+Net simulated utility minus "no exclusion" (mean [95% of worlds]):
+
+| Policy | Aligned scenario | Weak link | Divergent | Valuable terms wrongly excluded (aligned) |
+|---|---|---|---|---:|
+| Keyword-based exclusion | −1,925 [−4,619, +428] | +651 [−1,726, +2,746] | +689 [−1,267, +2,684] | 776 |
+| Fixed-threshold ML (uncalibrated P(I) ≥ 0.5) | −1,020 [−3,011, +1,151] | +778 [−1,228, +2,613] | +655 [−1,047, +2,389] | 543 |
+| Performance rule (≥ 10 clicks, 0 orders) | +1,308 [−150, +2,991] | +4,452 [+2,786, +6,568] | +4,383 [+2,405, +6,319] | 274 |
+| Bayesian CVR, pooled prior (no relevance model) | +8,540 [+5,472, +12,003] | +11,451 [+8,168, +16,246] | +13,522 [+8,672, +18,440] | 18 |
+| Calibrated cost-sensitive (Bayesian CVR, relevance prior) | +8,419 [+5,406, +12,381] | +11,350 [+7,480, +16,538] | +13,469 [+8,655, +19,047] | 19 |
+| Risk-aware + human review (5% review budget) | +8,824 [+5,767, +12,465] | +11,120 [+7,657, +15,923] | +12,837 [+8,273, +17,598] | 5 |
+| Oracle (knows hidden value; reference only) | +15,915 | +19,664 | +22,087 | 0 |
+
+- **Relevance alone does not pay.** Excluding terms because the model or keyword overlap says they look irrelevant is no better than excluding nothing, and it removes hundreds of terms that were worth keeping.
+- **The gain comes from treating performance evidence carefully.** The Bayesian conversion-rate policies beat the model-free "10 clicks, no orders" rule in every scenario and wrongly exclude far fewer valuable terms.
+- **Negative finding: the relevance model adds nothing measurable here.** Giving the Bayesian prior the calibrated relevance probabilities instead of one pooled rate changed utility by −120 [−1,138, +603] (aligned), −100 [−1,828, +1,014] (weak) and −53 [−1,347, +1,054] (divergent). With 4 weeks of history the observed clicks and orders dominate the prior. Across every sensitivity setting (prior strength, noise, popularity, review cost, price) the mean difference stays within ±400 simulated dollars.
+- **Human review buys protection, not money.** The risk-aware policy auto-excludes 74–112 Exact/Substitute terms on average versus 452–766 for the plain cost-sensitive policy, and wrongly excludes 5–8 valuable terms versus 19–33. Its utility relative to that policy: +404 [−465, +1,175] (aligned), −231 [−1,488, +1,157] (weak), −632 [−1,884, +631] (divergent), at $2 per review; at $8 per review it is clearly lower.
+- **Leakage checks.** A classifier given only a term's simulated history reaches macro F1 0.24–0.30 (majority class 0.15), and no clicked term sits in a click-rate band that contains only one label, so simulated metrics carry some relevance information without revealing labels. A test checks that policies receive only observed columns.
+- Simulator assumptions (prices, CPCs, margins) were revised once after a 3-world smoke test showed that almost every term lost money; two baselines were added after the first full run. Both changes and their reasons are in the protocol change log; no policy threshold was tuned on results.
+
 ## Reproduce
 
 Python 3.13, CPU only. About 30 minutes end to end on 2 CPU cores, mostly the baseline runs.
@@ -90,6 +111,12 @@ python -m searchguard.run_baselines --final-eval   # ONE locked-test evaluation;
 `--final-eval` appends to `reports/esci/run_registry.jsonl`. A second run for the same data needs `--repeat-reason "..."`, which is logged.
 
 To use more data, raise `subset.train_query_fraction` in `configs/esci_us_small_dev.yaml` (or copy it to a new config with a new `subset.name`).
+
+## Phase 4 (simulation, CPU, about 2 minutes; needs Phase 2 dev predictions and the Phase 3 calibrator)
+
+```bash
+python -m searchguard.run_simulation
+```
 
 ## Phase 2 (neural models, GPU)
 
@@ -136,4 +163,5 @@ docs/                    audit and experiment protocol
 - The released `test` split is the paper's public and private test combined, so scores are not comparable with public-leaderboard numbers.
 - nDCG uses the paper's gains; the released ranking script uses different S/C gains (shown as a sensitivity column). Scores are computed in Python, not with trec_eval.
 - Near-duplicate queries (same words, different order) are counted, not removed: 17 training queries match a test query this way.
-- Advertising metrics in B0 are generated from the label and must not be used to evaluate decisions (audit F4). Phase 4 replaces the simulator.
+- Advertising metrics in B0 are generated from the label and must not be used to evaluate decisions (audit F4). Phase 4 replaces that simulator.
+- Phase 4 results depend on simulator assumptions chosen by the author, not fitted to real advertising data. They show how policies behave under stated assumptions, not what they would save an advertiser. Stress tests (sudden conversion shifts, new products) were not run.

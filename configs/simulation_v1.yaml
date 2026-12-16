@@ -1,0 +1,63 @@
+# Phase 4: seeded advertising simulator (benchmark B2). Every number here is an ASSUMPTION, not a measurement.
+# Results are "simulated"; they say nothing about real advertising savings.
+data_config: configs/esci_us_small_dev.yaml
+calibration_config: configs/calibration_v1.yaml
+pairs_from: dev          # query-product pairs = search terms; dev keeps test reserved for the relevance benchmark
+seed: 2026
+trials: 200              # independent simulated worlds per scenario (term parameters AND outcomes redrawn)
+history_periods: 4       # weeks the policies observe
+eval_periods: 4          # weeks after the decision, used only for scoring
+
+traffic:
+  impressions_median_per_week: 20     # heavy-tailed popularity: most terms are sparse
+  impressions_log_sd: 1.5
+  seasonality_amplitude: 0.2          # weekly multiplier 1 + A*sin(...)
+  ctr_log_sd: 0.6                     # term-level spread around the class base CTR
+  cpc_median: 0.60                    # USD (simulated); competition varies by query
+  cpc_query_log_sd: 0.5
+  price_median: 45.0                  # product price, USD (simulated)
+  price_log_sd: 0.6
+  margin: 0.35                        # contribution margin on sales
+  # Revised 2026-12-16 after a 3-world smoke test: with cpc 0.80, price 30, margin 0.30 the break-even CVR
+  # (8.9%) exceeded every class's base CVR, so 84-95% of terms lost money, including most Exact ones.
+  # Now ~3.8%. The old price is kept as a sensitivity variant below. Policies were not changed.
+
+# Base CTR / CVR by true ESCI class, plus term-level lognormal noise. Overlapping by design.
+scenarios:
+  aligned:        # relevance and commercial value strongly related
+    ctr: {E: 0.030, S: 0.025, C: 0.015, I: 0.010}
+    cvr: {E: 0.060, S: 0.030, C: 0.015, I: 0.005}
+    cvr_log_sd: 0.5
+    informational_exact_share: 0.0
+  weak:           # weakly related
+    ctr: {E: 0.025, S: 0.022, C: 0.018, I: 0.015}
+    cvr: {E: 0.030, S: 0.025, C: 0.020, I: 0.015}
+    cvr_log_sd: 0.8
+    informational_exact_share: 0.0
+  divergent:      # substitutes convert well; some exact matches are informational and rarely convert
+    ctr: {E: 0.030, S: 0.028, C: 0.015, I: 0.010}
+    cvr: {E: 0.030, S: 0.040, C: 0.020, I: 0.007}
+    cvr_log_sd: 0.6
+    informational_exact_share: 0.2     # these Exact terms get CVR x 0.3
+    informational_multiplier: 0.3
+
+policies:
+  keyword_overlap_threshold: 0.2       # keyword policy: exclude if query-title word overlap is below this
+  fixed_threshold_p_irrelevant: 0.5    # fixed-threshold ML: exclude if uncalibrated P(I) >= 0.5
+  prior_strength_clicks: 50            # Beta prior weight (pseudo-clicks) from calibrated relevance
+  exclude_if_p_unprofitable_above: 0.90
+  review_if_p_unprofitable_above: 0.70
+  performance_rule_min_clicks: 10      # conventional heuristic; set before any run with it, not tuned
+  min_clicks_for_evidence: 5           # below this: "insufficient evidence" (keep)
+  protect_if_p_exact_or_substitute_above: 0.5   # risk-aware policy never auto-excludes these; sends to review
+  growth_if_p_profitable_above: 0.90
+  review_budget_share: 0.05            # of terms; highest-spend candidates first
+  review_cost_usd: 2.0                 # per term reviewed (simulated analyst time)
+
+sensitivity:                           # each varies one assumption, 50 trials, all scenarios
+  trials: 50
+  prior_strength_clicks: [10, 200]
+  cvr_log_sd_multiplier: [0.5, 2.0]
+  impressions_median_per_week: [5, 80]
+  review_cost_usd: [0.5, 8.0]
+  price_median: [30.0, 70.0]          # 30 = the pre-revision price (CPC and margin stay at the revised values)
