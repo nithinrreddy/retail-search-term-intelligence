@@ -1,0 +1,1024 @@
+{
+  "test_pairs": 181701,
+  "test_queries": 8956,
+  "models": {
+    "tfidf_lr": {
+      "uncalibrated": {
+        "point": {
+          "ece_top_label": 0.03355405651414933,
+          "ece_classwise": 0.09162397315097713,
+          "brier_multiclass": 0.6685209586757959,
+          "log_loss": 1.208122418491994,
+          "accuracy": 0.44339877050759213,
+          "macro_f1": 0.36890367274881386
+        },
+        "ci": {
+          "ece": {
+            "point": 0.0336,
+            "ci95": [
+              0.0304,
+              0.0393
+            ]
+          },
+          "brier": {
+            "point": 0.6685,
+            "ci95": [
+              0.6648,
+              0.6721
+            ]
+          },
+          "log_loss": {
+            "point": 1.2081,
+            "ci95": [
+              1.2014,
+              1.2149
+            ]
+          },
+          "accuracy": {
+            "point": 0.4434,
+            "ci95": [
+              0.4384,
+              0.4489
+            ]
+          },
+          "macro_f1": {
+            "point": 0.3689,
+            "ci95": [
+              0.3632,
+              0.375
+            ]
+          }
+        },
+        "params": {},
+        "aurc": 0.5011464638494719
+      },
+      "temperature": {
+        "point": {
+          "ece_top_label": 0.03200460780220866,
+          "ece_classwise": 0.09713245908666582,
+          "brier_multiclass": 0.6669705876680863,
+          "log_loss": 1.2079716154318743,
+          "accuracy": 0.44339877050759213,
+          "macro_f1": 0.36890367274881386
+        },
+        "ci": {
+          "ece": {
+            "point": 0.032,
+            "ci95": [
+              0.0273,
+              0.0372
+            ]
+          },
+          "brier": {
+            "point": 0.667,
+            "ci95": [
+              0.6638,
+              0.67
+            ]
+          },
+          "log_loss": {
+            "point": 1.208,
+            "ci95": [
+              1.2023,
+              1.2136
+            ]
+          },
+          "accuracy": {
+            "point": 0.4434,
+            "ci95": [
+              0.4384,
+              0.4489
+            ]
+          },
+          "macro_f1": {
+            "point": 0.3689,
+            "ci95": [
+              0.3632,
+              0.375
+            ]
+          }
+        },
+        "params": {
+          "T": 1.2041
+        },
+        "aurc": 0.5012511164157101,
+        "argmax_identical_to_uncalibrated": true,
+        "minus_uncalibrated": {
+          "ece": {
+            "point": -0.0016,
+            "ci95": [
+              -0.0091,
+              0.0039
+            ],
+            "ci_excludes_0": false
+          },
+          "brier": {
+            "point": -0.0015,
+            "ci95": [
+              -0.0022,
+              -0.0009
+            ],
+            "ci_excludes_0": true
+          },
+          "log_loss": {
+            "point": -0.0001,
+            "ci95": [
+              -0.0014,
+              0.0011
+            ],
+            "ci_excludes_0": false
+          },
+          "accuracy": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci_excludes_0": false
+          },
+          "macro_f1": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci_excludes_0": false
+          }
+        }
+      },
+      "review_policy": {
+        "threshold_from_calib": 0.3292,
+        "budget": 0.1,
+        "test_review_rate": 0.1074,
+        "accepted_accuracy": 0.4556,
+        "accepted_macro_f1": 0.377,
+        "all_pairs_accuracy": 0.4434,
+        "share_of_errors_sent_to_review": 0.1269
+      },
+      "vector": {
+        "point": {
+          "ece_top_label": 0.020153247558577773,
+          "ece_classwise": 0.012465015779382806,
+          "brier_multiclass": 0.6152625298874235,
+          "log_loss": 1.0917962268952266,
+          "accuracy": 0.5008447944700359,
+          "macro_f1": 0.3167124410734663
+        },
+        "ci": {
+          "ece": {
+            "point": 0.0202,
+            "ci95": [
+              0.0163,
+              0.0248
+            ]
+          },
+          "brier": {
+            "point": 0.6153,
+            "ci95": [
+              0.6122,
+              0.6183
+            ]
+          },
+          "log_loss": {
+            "point": 1.0918,
+            "ci95": [
+              1.0854,
+              1.0982
+            ]
+          },
+          "accuracy": {
+            "point": 0.5008,
+            "ci95": [
+              0.4959,
+              0.5061
+            ]
+          },
+          "macro_f1": {
+            "point": 0.3167,
+            "ci95": [
+              0.3116,
+              0.3224
+            ]
+          }
+        },
+        "params": {
+          "w": [
+            0.68,
+            0.4416,
+            0.8606,
+            0.6808
+          ],
+          "b": [
+            0.6784,
+            0.2078,
+            -0.7819,
+            -0.1043
+          ]
+        },
+        "aurc": 0.4206556071257835,
+        "minus_uncalibrated": {
+          "ece": {
+            "point": -0.0134,
+            "ci95": [
+              -0.0209,
+              -0.0073
+            ],
+            "ci_excludes_0": true
+          },
+          "brier": {
+            "point": -0.0532,
+            "ci95": [
+              -0.0561,
+              -0.0504
+            ],
+            "ci_excludes_0": true
+          },
+          "log_loss": {
+            "point": -0.1163,
+            "ci95": [
+              -0.1221,
+              -0.1105
+            ],
+            "ci_excludes_0": true
+          },
+          "accuracy": {
+            "point": 0.0574,
+            "ci95": [
+              0.0522,
+              0.0626
+            ],
+            "ci_excludes_0": true
+          },
+          "macro_f1": {
+            "point": -0.0522,
+            "ci95": [
+              -0.0587,
+              -0.0458
+            ],
+            "ci_excludes_0": true
+          }
+        },
+        "non_inferiority": {
+          "accuracy": {
+            "lower_bound": 0.0522,
+            "margin": -0.005,
+            "preserved": true
+          },
+          "macro_f1": {
+            "lower_bound": -0.0587,
+            "margin": -0.005,
+            "preserved": false
+          }
+        }
+      }
+    },
+    "bi_encoder": {
+      "uncalibrated": {
+        "point": {
+          "ece_top_label": 0.1444335353971129,
+          "ece_classwise": 0.11646983788071219,
+          "brier_multiclass": 0.7305282006942072,
+          "log_loss": 1.3142031375052639,
+          "accuracy": 0.39590866313338946,
+          "macro_f1": 0.3565721275510612
+        },
+        "ci": {
+          "ece": {
+            "point": 0.1444,
+            "ci95": [
+              0.1397,
+              0.1495
+            ]
+          },
+          "brier": {
+            "point": 0.7305,
+            "ci95": [
+              0.726,
+              0.7354
+            ]
+          },
+          "log_loss": {
+            "point": 1.3142,
+            "ci95": [
+              1.3047,
+              1.3243
+            ]
+          },
+          "accuracy": {
+            "point": 0.3959,
+            "ci95": [
+              0.3912,
+              0.4004
+            ]
+          },
+          "macro_f1": {
+            "point": 0.3566,
+            "ci95": [
+              0.3515,
+              0.3616
+            ]
+          }
+        },
+        "params": {},
+        "aurc": 0.5832358220034702
+      },
+      "temperature": {
+        "point": {
+          "ece_top_label": 0.03577307776418959,
+          "ece_classwise": 0.1091838303116277,
+          "brier_multiclass": 0.6898143929933409,
+          "log_loss": 1.2409589153944343,
+          "accuracy": 0.39590866313338946,
+          "macro_f1": 0.3565721275510612
+        },
+        "ci": {
+          "ece": {
+            "point": 0.0358,
+            "ci95": [
+              0.0327,
+              0.0396
+            ]
+          },
+          "brier": {
+            "point": 0.6898,
+            "ci95": [
+              0.6873,
+              0.6924
+            ]
+          },
+          "log_loss": {
+            "point": 1.241,
+            "ci95": [
+              1.2363,
+              1.2458
+            ]
+          },
+          "accuracy": {
+            "point": 0.3959,
+            "ci95": [
+              0.3912,
+              0.4004
+            ]
+          },
+          "macro_f1": {
+            "point": 0.3566,
+            "ci95": [
+              0.3515,
+              0.3616
+            ]
+          }
+        },
+        "params": {
+          "T": 2.1057
+        },
+        "aurc": 0.5778728931012689,
+        "argmax_identical_to_uncalibrated": true,
+        "minus_uncalibrated": {
+          "ece": {
+            "point": -0.1086,
+            "ci95": [
+              -0.1144,
+              -0.1021
+            ],
+            "ci_excludes_0": true
+          },
+          "brier": {
+            "point": -0.0407,
+            "ci95": [
+              -0.0432,
+              -0.0384
+            ],
+            "ci_excludes_0": true
+          },
+          "log_loss": {
+            "point": -0.0732,
+            "ci95": [
+              -0.0789,
+              -0.0678
+            ],
+            "ci_excludes_0": true
+          },
+          "accuracy": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci_excludes_0": false
+          },
+          "macro_f1": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci_excludes_0": false
+          }
+        }
+      },
+      "review_policy": {
+        "threshold_from_calib": 0.3147,
+        "budget": 0.1,
+        "test_review_rate": 0.0965,
+        "accepted_accuracy": 0.4052,
+        "accepted_macro_f1": 0.3665,
+        "all_pairs_accuracy": 0.3959,
+        "share_of_errors_sent_to_review": 0.1104
+      },
+      "vector": {
+        "point": {
+          "ece_top_label": 0.008446145391620547,
+          "ece_classwise": 0.00860085813571413,
+          "brier_multiclass": 0.6225448726327069,
+          "log_loss": 1.09604334933924,
+          "accuracy": 0.47650810947655764,
+          "macro_f1": 0.31690340677537077
+        },
+        "ci": {
+          "ece": {
+            "point": 0.0084,
+            "ci95": [
+              0.0064,
+              0.0129
+            ]
+          },
+          "brier": {
+            "point": 0.6225,
+            "ci95": [
+              0.6198,
+              0.6253
+            ]
+          },
+          "log_loss": {
+            "point": 1.096,
+            "ci95": [
+              1.0901,
+              1.102
+            ]
+          },
+          "accuracy": {
+            "point": 0.4765,
+            "ci95": [
+              0.4718,
+              0.4811
+            ]
+          },
+          "macro_f1": {
+            "point": 0.3169,
+            "ci95": [
+              0.3122,
+              0.3216
+            ]
+          }
+        },
+        "params": {
+          "w": [
+            0.4656,
+            0.4266,
+            0.3293,
+            0.5268
+          ],
+          "b": [
+            0.7958,
+            0.5286,
+            -1.3794,
+            0.055
+          ]
+        },
+        "aurc": 0.4494910025661754,
+        "minus_uncalibrated": {
+          "ece": {
+            "point": -0.136,
+            "ci95": [
+              -0.1418,
+              -0.128
+            ],
+            "ci_excludes_0": true
+          },
+          "brier": {
+            "point": -0.108,
+            "ci95": [
+              -0.1124,
+              -0.1037
+            ],
+            "ci_excludes_0": true
+          },
+          "log_loss": {
+            "point": -0.2182,
+            "ci95": [
+              -0.2272,
+              -0.2096
+            ],
+            "ci_excludes_0": true
+          },
+          "accuracy": {
+            "point": 0.0806,
+            "ci95": [
+              0.0759,
+              0.0855
+            ],
+            "ci_excludes_0": true
+          },
+          "macro_f1": {
+            "point": -0.0397,
+            "ci95": [
+              -0.0448,
+              -0.0348
+            ],
+            "ci_excludes_0": true
+          }
+        },
+        "non_inferiority": {
+          "accuracy": {
+            "lower_bound": 0.0759,
+            "margin": -0.005,
+            "preserved": true
+          },
+          "macro_f1": {
+            "lower_bound": -0.0448,
+            "margin": -0.005,
+            "preserved": false
+          }
+        }
+      }
+    },
+    "cross_encoder": {
+      "uncalibrated": {
+        "point": {
+          "ece_top_label": 0.17484494167643397,
+          "ece_classwise": 0.09553864319088556,
+          "brier_multiclass": 0.6532577717683423,
+          "log_loss": 1.1837477092217288,
+          "accuracy": 0.5176691377592859,
+          "macro_f1": 0.4637352759535164
+        },
+        "ci": {
+          "ece": {
+            "point": 0.1748,
+            "ci95": [
+              0.1702,
+              0.1795
+            ]
+          },
+          "brier": {
+            "point": 0.6533,
+            "ci95": [
+              0.6471,
+              0.6592
+            ]
+          },
+          "log_loss": {
+            "point": 1.1837,
+            "ci95": [
+              1.1712,
+              1.1959
+            ]
+          },
+          "accuracy": {
+            "point": 0.5177,
+            "ci95": [
+              0.5127,
+              0.5225
+            ]
+          },
+          "macro_f1": {
+            "point": 0.4637,
+            "ci95": [
+              0.4573,
+              0.4703
+            ]
+          }
+        },
+        "params": {},
+        "aurc": 0.4146132282881031
+      },
+      "temperature": {
+        "point": {
+          "ece_top_label": 0.025555133849813283,
+          "ece_classwise": 0.0533349027498116,
+          "brier_multiclass": 0.6038224894318418,
+          "log_loss": 1.0662618200003349,
+          "accuracy": 0.5176691377592859,
+          "macro_f1": 0.4637352759535164
+        },
+        "ci": {
+          "ece": {
+            "point": 0.0256,
+            "ci95": [
+              0.021,
+              0.0301
+            ]
+          },
+          "brier": {
+            "point": 0.6038,
+            "ci95": [
+              0.5997,
+              0.6077
+            ]
+          },
+          "log_loss": {
+            "point": 1.0663,
+            "ci95": [
+              1.059,
+              1.0732
+            ]
+          },
+          "accuracy": {
+            "point": 0.5177,
+            "ci95": [
+              0.5127,
+              0.5225
+            ]
+          },
+          "macro_f1": {
+            "point": 0.4637,
+            "ci95": [
+              0.4573,
+              0.4703
+            ]
+          }
+        },
+        "params": {
+          "T": 1.819
+        },
+        "aurc": 0.4091361558094936,
+        "argmax_identical_to_uncalibrated": true,
+        "minus_uncalibrated": {
+          "ece": {
+            "point": -0.1492,
+            "ci95": [
+              -0.15,
+              -0.1485
+            ],
+            "ci_excludes_0": true
+          },
+          "brier": {
+            "point": -0.0495,
+            "ci95": [
+              -0.0516,
+              -0.0473
+            ],
+            "ci_excludes_0": true
+          },
+          "log_loss": {
+            "point": -0.1174,
+            "ci95": [
+              -0.1231,
+              -0.1116
+            ],
+            "ci_excludes_0": true
+          },
+          "accuracy": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci_excludes_0": false
+          },
+          "macro_f1": {
+            "point": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "ci_excludes_0": false
+          }
+        }
+      },
+      "review_policy": {
+        "threshold_from_calib": 0.3815,
+        "budget": 0.1,
+        "test_review_rate": 0.0792,
+        "accepted_accuracy": 0.5329,
+        "accepted_macro_f1": 0.4797,
+        "all_pairs_accuracy": 0.5177,
+        "share_of_errors_sent_to_review": 0.1082
+      },
+      "vector": {
+        "point": {
+          "ece_top_label": 0.015949372622466342,
+          "ece_classwise": 0.009491322027235849,
+          "brier_multiclass": 0.5806405873729872,
+          "log_loss": 1.0216809364312411,
+          "accuracy": 0.5365848289222404,
+          "macro_f1": 0.4537739592240312
+        },
+        "ci": {
+          "ece": {
+            "point": 0.0159,
+            "ci95": [
+              0.0131,
+              0.0199
+            ]
+          },
+          "brier": {
+            "point": 0.5806,
+            "ci95": [
+              0.5771,
+              0.5841
+            ]
+          },
+          "log_loss": {
+            "point": 1.0217,
+            "ci95": [
+              1.0147,
+              1.0286
+            ]
+          },
+          "accuracy": {
+            "point": 0.5366,
+            "ci95": [
+              0.5319,
+              0.5412
+            ]
+          },
+          "macro_f1": {
+            "point": 0.4538,
+            "ci95": [
+              0.447,
+              0.4604
+            ]
+          }
+        },
+        "params": {
+          "w": [
+            0.4973,
+            0.4402,
+            0.4821,
+            0.5101
+          ],
+          "b": [
+            0.5141,
+            0.2504,
+            -0.7497,
+            -0.0148
+          ]
+        },
+        "aurc": 0.3561825770335553,
+        "minus_uncalibrated": {
+          "ece": {
+            "point": -0.1589,
+            "ci95": [
+              -0.1628,
+              -0.154
+            ],
+            "ci_excludes_0": true
+          },
+          "brier": {
+            "point": -0.0727,
+            "ci95": [
+              -0.076,
+              -0.0693
+            ],
+            "ci_excludes_0": true
+          },
+          "log_loss": {
+            "point": -0.162,
+            "ci95": [
+              -0.1691,
+              -0.1549
+            ],
+            "ci_excludes_0": true
+          },
+          "accuracy": {
+            "point": 0.0189,
+            "ci95": [
+              0.0161,
+              0.0214
+            ],
+            "ci_excludes_0": true
+          },
+          "macro_f1": {
+            "point": -0.0099,
+            "ci95": [
+              -0.0135,
+              -0.0065
+            ],
+            "ci_excludes_0": true
+          }
+        },
+        "non_inferiority": {
+          "accuracy": {
+            "lower_bound": 0.0161,
+            "margin": -0.005,
+            "preserved": true
+          },
+          "macro_f1": {
+            "lower_bound": -0.0135,
+            "margin": -0.005,
+            "preserved": false
+          }
+        }
+      }
+    }
+  },
+  "decisions": {
+    "tfidf_lr": {
+      "argmax (exclude if predicted I)": {
+        "cost_per_1000_pairs": {
+          "point": 1150.09,
+          "ci95": [
+            1108.6944,
+            1191.6225
+          ]
+        },
+        "excluded_share": 0.2388,
+        "review_share": 0.0,
+        "wrongly_excluded_E_or_S_per_1000": 155.06
+      },
+      "expected cost, uncalibrated": {
+        "cost_per_1000_pairs": {
+          "point": 213.0698,
+          "ci95": [
+            204.7197,
+            222.4633
+          ]
+        },
+        "excluded_share": 0.0122,
+        "review_share": 0.0,
+        "wrongly_excluded_E_or_S_per_1000": 4.88
+      },
+      "expected cost, temperature-scaled": {
+        "cost_per_1000_pairs": {
+          "point": 201.3335,
+          "ci95": [
+            194.4537,
+            209.2874
+          ]
+        },
+        "excluded_share": 0.0054,
+        "review_share": 0.0,
+        "wrongly_excluded_E_or_S_per_1000": 2.06
+      },
+      "expected cost, temperature-scaled + review": {
+        "cost_per_1000_pairs": {
+          "point": 213.9317,
+          "ci95": [
+            207.2501,
+            221.5816
+          ]
+        },
+        "excluded_share": 0.0054,
+        "review_share": 0.1074,
+        "wrongly_excluded_E_or_S_per_1000": 2.06,
+        "cost_per_1000_review_sensitivity": {
+          "0.15": 197.82,
+          "0.6": 246.16
+        }
+      }
+    },
+    "bi_encoder": {
+      "argmax (exclude if predicted I)": {
+        "cost_per_1000_pairs": {
+          "point": 1138.1941,
+          "ci95": [
+            1103.7339,
+            1173.579
+          ]
+        },
+        "excluded_share": 0.2364,
+        "review_share": 0.0,
+        "wrongly_excluded_E_or_S_per_1000": 153.71
+      },
+      "expected cost, uncalibrated": {
+        "cost_per_1000_pairs": {
+          "point": 249.0988,
+          "ci95": [
+            239.0824,
+            259.5471
+          ]
+        },
+        "excluded_share": 0.0257,
+        "review_share": 0.0,
+        "wrongly_excluded_E_or_S_per_1000": 11.18
+      },
+      "expected cost, temperature-scaled": {
+        "cost_per_1000_pairs": {
+          "point": 189.6825,
+          "ci95": [
+            184.669,
+            194.7966
+          ]
+        },
+        "excluded_share": 0.0004,
+        "review_share": 0.0,
+        "wrongly_excluded_E_or_S_per_1000": 0.1
+      },
+      "expected cost, temperature-scaled + review": {
+        "cost_per_1000_pairs": {
+          "point": 203.7463,
+          "ci95": [
+            198.9563,
+            208.2387
+          ]
+        },
+        "excluded_share": 0.0004,
+        "review_share": 0.0965,
+        "wrongly_excluded_E_or_S_per_1000": 0.1,
+        "cost_per_1000_review_sensitivity": {
+          "0.15": 189.28,
+          "0.6": 232.69
+        }
+      }
+    },
+    "cross_encoder": {
+      "argmax (exclude if predicted I)": {
+        "cost_per_1000_pairs": {
+          "point": 871.638,
+          "ci95": [
+            838.1052,
+            902.3379
+          ]
+        },
+        "excluded_share": 0.1981,
+        "review_share": 0.0,
+        "wrongly_excluded_E_or_S_per_1000": 114.73
+      },
+      "expected cost, uncalibrated": {
+        "cost_per_1000_pairs": {
+          "point": 291.9797,
+          "ci95": [
+            280.6463,
+            303.5007
+          ]
+        },
+        "excluded_share": 0.0483,
+        "review_share": 0.0,
+        "wrongly_excluded_E_or_S_per_1000": 20.61
+      },
+      "expected cost, temperature-scaled": {
+        "cost_per_1000_pairs": {
+          "point": 189.1872,
+          "ci95": [
+            184.2963,
+            194.0911
+          ]
+        },
+        "excluded_share": 0.0,
+        "review_share": 0.0,
+        "wrongly_excluded_E_or_S_per_1000": 0.0
+      },
+      "expected cost, temperature-scaled + review": {
+        "cost_per_1000_pairs": {
+          "point": 195.2004,
+          "ci95": [
+            190.5369,
+            199.8681
+          ]
+        },
+        "excluded_share": 0.0,
+        "review_share": 0.0792,
+        "wrongly_excluded_E_or_S_per_1000": 0.0,
+        "cost_per_1000_review_sensitivity": {
+          "0.15": 183.33,
+          "0.6": 218.95
+        }
+      }
+    },
+    "reference: keep everything": {
+      "cost_per_1000_pairs": {
+        "point": 189.2147,
+        "ci95": [
+          184.3718,
+          194.1233
+        ]
+      }
+    }
+  },
+  "decision_comparisons": {
+    "DistilBERT: temperature-scaled minus uncalibrated (expected-cost rule)": {
+      "point": -102.7925,
+      "ci95": [
+        -113.6073,
+        -92.7606
+      ],
+      "ci_excludes_0": true
+    },
+    "DistilBERT uncalibrated minus TF-IDF + LR temperature-scaled (expected-cost rule)": {
+      "point": 90.6462,
+      "ci95": [
+        78.4828,
+        102.2656
+      ],
+      "ci_excludes_0": true
+    },
+    "DistilBERT temperature-scaled minus TF-IDF + LR temperature-scaled (expected-cost rule)": {
+      "point": -12.1463,
+      "ci95": [
+        -18.2564,
+        -7.0442
+      ],
+      "ci_excludes_0": true
+    }
+  },
+  "run": {
+    "git_commit": "c76c62d206bf74841317e4f46e31eb2b1f1a5061",
+    "git_dirty": false,
+    "data_fingerprint": "98d31968742f4f5da991761413f680a9f0e6bc599247311a6738fcaf59214c5f",
+    "python": "3.13.18",
+    "scikit_learn": "1.9.1",
+    "hardware": "x86_64, 2 CPU, no GPU used",
+    "utc": "2026-12-16T01:52:39Z"
+  }
+}
