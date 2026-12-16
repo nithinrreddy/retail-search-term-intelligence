@@ -13,10 +13,19 @@ jobs:
       - name: Install locked dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r requirements.txt -r requirements-serving.txt
           pip install -e . --no-deps
       - name: Unit tests and historical-benchmark reproduction
         # ESCI data tests skip themselves when the 1.1 GB dataset is not present.
         run: python -m pytest -q
       - name: Phase 0 audit runs offline-safe
         run: python audit/phase0_audit.py
+  docker:
+    # Builds the API image and checks it starts far enough to import the app (no model file in CI).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t searchguard-api .
+      - name: App imports inside the image
+        run: docker run --rm searchguard-api python -c "import searchguard.serving.app as a; print('ok', a.API_VERSION)"

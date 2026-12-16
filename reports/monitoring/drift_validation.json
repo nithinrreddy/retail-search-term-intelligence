@@ -1,0 +1,131 @@
+{
+  "no_shift": {
+    "expected": "no alerts",
+    "rows": 10754,
+    "input_psi": {
+      "query_tokens": 0.0443,
+      "product_text_chars": 0.0046,
+      "keyword_overlap": 0.0364
+    },
+    "prediction_psi": {
+      "predicted_class": 0.0092,
+      "confidence": 0.0145,
+      "p_irrelevant": 0.0078
+    },
+    "predicted_class_share": {
+      "E": 0.3786,
+      "S": 0.298,
+      "C": 0.0764,
+      "I": 0.247
+    },
+    "mean_confidence": 0.4377,
+    "alerts": [],
+    "performance": {
+      "macro_f1": 0.3796,
+      "macro_f1_change_vs_reference": 0.0114,
+      "ece": 0.0513,
+      "ece_change_vs_reference": 0.0241
+    }
+  },
+  "products_shuffled": {
+    "expected": "keyword_overlap and prediction alerts",
+    "rows": 10754,
+    "input_psi": {
+      "query_tokens": 0.0443,
+      "product_text_chars": 0.0046,
+      "keyword_overlap": 0.478
+    },
+    "prediction_psi": {
+      "predicted_class": 0.1878,
+      "confidence": 0.0442,
+      "p_irrelevant": 0.2724
+    },
+    "predicted_class_share": {
+      "E": 0.2405,
+      "S": 0.2902,
+      "C": 0.0624,
+      "I": 0.4069
+    },
+    "mean_confidence": 0.454,
+    "alerts": [
+      "keyword_overlap:major",
+      "p_irrelevant:major",
+      "predicted_class:moderate"
+    ]
+  },
+  "long_queries_only": {
+    "expected": "query_tokens alert",
+    "rows": 1754,
+    "input_psi": {
+      "query_tokens": 7.5629,
+      "product_text_chars": 0.0267,
+      "keyword_overlap": 0.2255
+    },
+    "prediction_psi": {
+      "predicted_class": 0.2723,
+      "confidence": 0.207,
+      "p_irrelevant": 0.1291
+    },
+    "predicted_class_share": {
+      "E": 0.2987,
+      "S": 0.3917,
+      "C": 0.0086,
+      "I": 0.301
+    },
+    "mean_confidence": 0.4863,
+    "alerts": [
+      "confidence:moderate",
+      "keyword_overlap:moderate",
+      "p_irrelevant:moderate",
+      "predicted_class:major",
+      "query_tokens:major"
+    ],
+    "performance": {
+      "macro_f1": 0.3989,
+      "macro_f1_change_vs_reference": 0.0307,
+      "ece": 0.0723,
+      "ece_change_vs_reference": 0.0452
+    }
+  },
+  "bullets_missing": {
+    "expected": "product_text_chars alert",
+    "rows": 10754,
+    "input_psi": {
+      "query_tokens": 0.0443,
+      "product_text_chars": 6.2189,
+      "keyword_overlap": 0.0364
+    },
+    "prediction_psi": {
+      "predicted_class": 0.0177,
+      "confidence": 0.0164,
+      "p_irrelevant": 0.0192
+    },
+    "predicted_class_share": {
+      "E": 0.3503,
+      "S": 0.2917,
+      "C": 0.0901,
+      "I": 0.2679
+    },
+    "mean_confidence": 0.4368,
+    "alerts": [
+      "product_text_chars:major"
+    ],
+    "performance": {
+      "macro_f1": 0.3736,
+      "macro_f1_change_vs_reference": 0.0055,
+      "ece": 0.0523,
+      "ece_change_vs_reference": 0.0251
+    }
+  },
+  "reference": {
+    "split": "dev",
+    "rows": 10623,
+    "model_version": "tfidf_lr_temperature_v1",
+    "predicted_class_share": {
+      "E": 0.4147,
+      "S": 0.2592,
+      "I": 0.2436,
+      "C": 0.0825
+    }
+  }
+}

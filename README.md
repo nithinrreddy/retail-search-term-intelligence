@@ -1,8 +1,17 @@
 # SearchGuard: Retail Search-Term Relevance and Risk-Aware Ad Decisions
 
-Work in progress. This repository grows from a small synthetic prototype (`retail-search-term-intelligence`) into a system that predicts how relevant a shopper's query is to an advertised product, then (in later phases) uses calibrated probabilities and simulated ad metrics to recommend whether a search term should be kept, excluded, reviewed or grown.
+This repository grew from a small synthetic prototype (`retail-search-term-intelligence`) into a system that predicts how relevant a shopper's query is to an advertised product, trained and tested on Amazon's human-labelled ESCI dataset. It then uses calibrated probabilities and the term's own click and order history to recommend whether a search term should be kept, excluded or sent to human review. The decision part is evaluated **only in a simulator**; it has not been used on a real advertising account.
 
-The scientific rules are in [`docs/experiment_protocol.md`](docs/experiment_protocol.md); the audit of the original prototype is in [`docs/phase0_audit.md`](docs/phase0_audit.md).
+**In one paragraph.** A fine-tuned DistilBERT cross-encoder is the best relevance model (locked-test macro F1 0.464 vs 0.369 for TF-IDF + LR), and temperature scaling fixes its overconfident probabilities. In simulation, Bayesian conversion-rate policies beat keyword and fixed-threshold exclusion in all three scenarios and wrongly exclude far fewer valuable terms. An ablation shows the relevance model adds no measurable utility on top of the performance data; its role is protecting likely-relevant terms by sending them to review. Details: [`docs/evaluation_summary.md`](docs/evaluation_summary.md).
+
+| Document | What it covers |
+|---|---|
+| [`docs/evaluation_summary.md`](docs/evaluation_summary.md) | Research question, hypotheses H1–H4, negative findings |
+| [`docs/model_card.md`](docs/model_card.md) | Research and served models: training, metrics, intended use, limitations |
+| [`docs/dataset_card.md`](docs/dataset_card.md) | ESCI subset, splits, leakage controls, synthetic benchmarks |
+| [`docs/experiment_protocol.md`](docs/experiment_protocol.md) | Pre-registered rules and the change log |
+| [`docs/phase0_audit.md`](docs/phase0_audit.md) | Audit of the original prototype |
+| [`docs/resume_bullets.md`](docs/resume_bullets.md) | Resume bullets, each traced to a report |
 
 ## Status
 
@@ -15,7 +24,9 @@ The scientific rules are in [`docs/experiment_protocol.md`](docs/experiment_prot
 | Phase 2: sentence-embedding classifier, DistilBERT cross-encoder (Colab T4), dev and one locked-test evaluation | Done |
 | Phase 3: calibration, selective prediction, review policy, decision costs (fitted on calib, one locked-test evaluation) | Done |
 | Phase 4: advertising simulator and decision policies (synthetic, 200 worlds × 3 scenarios) | Done |
-| Phase 5–7: API, monitoring, dashboard, model and dataset cards | Not started |
+| Phase 5: FastAPI service, Dockerfile, drift monitoring validated on simulated shifts | Done (Docker image built only by the CI job) |
+| Phase 6: dashboard | Not built (future work) |
+| Phase 7: model card, dataset card, evaluation summary, resume bullets | Done |
 
 ## Data
 
@@ -85,6 +96,14 @@ Net simulated utility minus "no exclusion" (mean [95% of worlds]):
 - **Leakage checks.** A classifier given only a term's simulated history reaches macro F1 0.24–0.30 (majority class 0.15), and no clicked term sits in a click-rate band that contains only one label, so simulated metrics carry some relevance information without revealing labels. A test checks that policies receive only observed columns.
 - Simulator assumptions (prices, CPCs, margins) were revised once after a 3-world smoke test showed that almost every term lost money; two baselines were added after the first full run. Both changes and their reasons are in the protocol change log; no policy threshold was tuned on results.
 
+**Phase 5, API and monitoring** (`reports/serving/model_meta.json`, `reports/monitoring/drift_validation.md`):
+
+- The API serves TF-IDF + LR with the Phase 3 temperature calibrator, because it runs on a CPU; DistilBERT needs its Colab-trained weights and a GPU-sized image (future work). The served file is rebuilt from the committed pipeline and reproduces the Phase 1 dev probabilities exactly (largest difference 0.0); dev macro F1 0.368.
+- Measured CPU latency, model only, on this project's 2-core cloud workspace: 7.3 ms median for one product, 14.4 ms for 20 products of one query, 373 ms for 1,000 rows.
+- Products should be sent together with the other candidates for the same query: some features rank a product against them. Sent one at a time, the same dev pairs score macro F1 0.346 instead of 0.368.
+- `/decide_batch` applies the Phase 4 risk-aware policy to an uploaded CSV of search terms with their own clicks, orders, CPC and price. Relevance alone never returns "exclude". Every exclusion is an exact-match negative for one query and product, and terms that are likely Exact or Substitute go to human review instead. These rules have only been evaluated in simulation.
+- The drift monitor was checked against four deliberate changes to the calib split. It raised no alert when nothing changed. It flagged shuffled products (keyword-overlap PSI 0.48), long-query-only traffic (query-length PSI 7.6) and missing product bullets (product-text PSI 6.2). Drift is not the same as damage: the long-query and missing-bullet scenarios moved macro F1 by only +0.031 and +0.005, so an alert means "look", not "the model is failing".
+
 ## Reproduce
 
 Python 3.13, CPU only. About 30 minutes end to end on 2 CPU cores, mostly the baseline runs.
@@ -118,6 +137,19 @@ To use more data, raise `subset.train_query_fraction` in `configs/esci_us_small_
 python -m searchguard.run_simulation
 ```
 
+## Phase 5 (API, CPU)
+
+```bash
+pip install -r requirements-serving.txt
+python -m searchguard.serving.export_model          # builds artifacts/serving/tfidf_lr_temperature_v1.joblib (about 2 min)
+python -m searchguard.monitoring.run_monitoring     # drift-monitor validation
+uvicorn searchguard.serving.app:app --port 8000     # interactive docs at http://localhost:8000/docs
+
+# or with Docker (the model file is mounted, not baked into the image)
+docker build -t searchguard-api .
+docker run -p 8000:8000 -v "$(pwd)/artifacts/serving:/app/artifacts/serving:ro" searchguard-api
+```
+
 ## Phase 2 (neural models, GPU)
 
 Training runs on a GPU through `notebooks/phase2_colab.ipynb` (Google Colab, free T4). Locally, with a GPU and
@@ -147,7 +179,9 @@ according to their Hugging Face model cards.
 
 ```
 configs/                 experiment configs (seeds, fractions, gains)
-src/searchguard/         new package: esci/ (download, ingest, quality, splits, data), models/, evaluation/
+src/searchguard/         new package: esci/ (download, ingest, quality, splits, data), models/, evaluation/,
+                         calibration/, simulation/ (Phase 4), serving/ (API), monitoring/ (drift)
+Dockerfile               API image (model file mounted at run time)
 src/*.py                 original prototype scripts (kept; modeling.py still rewrites reports/ and models/ if run)
 audit/phase0_audit.py    read-only audit of the original prototype
 tests/                   pytest suite (ESCI data tests skip when the data is absent)
@@ -164,4 +198,6 @@ docs/                    audit and experiment protocol
 - nDCG uses the paper's gains; the released ranking script uses different S/C gains (shown as a sensitivity column). Scores are computed in Python, not with trec_eval.
 - Near-duplicate queries (same words, different order) are counted, not removed: 17 training queries match a test query this way.
 - Advertising metrics in B0 are generated from the label and must not be used to evaluate decisions (audit F4). Phase 4 replaces that simulator.
+- The served model file is not committed (it is rebuilt from ESCI, which needs the 1.1 GB download). The Docker image was built by GitHub CI, not on the author's machine; the same lock files and commands were tested in a clean Python environment.
+- The served model is the CPU baseline (dev macro F1 0.368), not DistilBERT (0.464). Hand-made examples show obvious mistakes, for example a single "USB C cable" product labelled Irrelevant for the query "usb c cable".
 - Phase 4 results depend on simulator assumptions chosen by the author, not fitted to real advertising data. They show how policies behave under stated assumptions, not what they would save an advertiser. Stress tests (sudden conversion shifts, new products) were not run.
