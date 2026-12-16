@@ -1,0 +1,64 @@
+{
+  "model": "Sentence embeddings + LR",
+  "eval_set": "dev",
+  "C_grid_dev_macro_f1": {
+    "0.1": 0.3657870146229984,
+    "1.0": 0.3667862584373597,
+    "10.0": 0.36714583954618396
+  },
+  "C": 10.0,
+  "dev_macro_f1": 0.3671,
+  "encode_seconds_train_and_dev": 121.2,
+  "classifier_fit_seconds": 166.4,
+  "train_pairs": 83324,
+  "latency": {
+    "single_pair_ms_median": 11.98,
+    "single_pair_ms_p95": 14.941,
+    "batch_1000_ms_per_pair": 2.0421
+  },
+  "classifier_size_bytes": 87652,
+  "encoder_parameters": 22713216,
+  "run": {
+    "git_commit": "8766a60d1ca90c0f4c83de98a99b92d5a5c9e1b3",
+    "git_dirty": false,
+    "data_fingerprint": "98d31968742f4f5da991761413f680a9f0e6bc599247311a6738fcaf59214c5f",
+    "python": "3.13.18",
+    "scikit_learn": "1.6.1",
+    "hardware": "x86_64, 2 CPU, no GPU used",
+    "utc": "2026-12-15T08:00:39Z",
+    "device": "cuda",
+    "torch": "2.14.1+cu130",
+    "cpu_count": 2,
+    "machine": "x86_64",
+    "gpu": "Tesla T4",
+    "transformers": "5.24.1",
+    "sentence_transformers": "5.7.0",
+    "config": {
+      "data_config": "configs/esci_us_small_dev.yaml",
+      "seed": 42,
+      "bi_encoder": {
+        "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+        "max_seq_length": 128,
+        "encode_batch_size": 256,
+        "C_grid": [
+          0.1,
+          1.0,
+          10.0
+        ]
+      },
+      "cross_encoder": {
+        "model_name": "distilbert/distilbert-base-uncased",
+        "max_length": 128,
+        "epochs": 3,
+        "learning_rate": 3e-05,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.06,
+        "train_batch_size": 32,
+        "eval_batch_size": 128,
+        "class_weighting": "balanced",
+        "fp16": "auto",
+        "max_train_queries_cpu": 600
+      }
+    }
+  }
+}
