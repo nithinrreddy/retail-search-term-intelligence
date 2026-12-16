@@ -1,203 +1,104 @@
 # SearchGuard: Retail Search-Term Relevance and Risk-Aware Ad Decisions
 
-This repository grew from a small synthetic prototype (`retail-search-term-intelligence`) into a system that predicts how relevant a shopper's query is to an advertised product, trained and tested on Amazon's human-labelled ESCI dataset. It then uses calibrated probabilities and the term's own click and order history to recommend whether a search term should be kept, excluded or sent to human review. The decision part is evaluated **only in a simulator**; it has not been used on a real advertising account.
+When you run shopping ads, your ad shows up for search terms you never chose. Some of them bring buyers; others burn money. The usual fix is to block bad terms as "negative keywords". Block the wrong one, though, and you lose sales you never knew you had.
 
-**In one paragraph.** A fine-tuned DistilBERT cross-encoder is the best relevance model (locked-test macro F1 0.464 vs 0.369 for TF-IDF + LR), and temperature scaling fixes its overconfident probabilities. In simulation, Bayesian conversion-rate policies beat keyword and fixed-threshold exclusion in all three scenarios and wrongly exclude far fewer valuable terms. An ablation shows the relevance model adds no measurable utility on top of the performance data; its role is protecting likely-relevant terms by sending them to review. Details: [`docs/evaluation_summary.md`](docs/evaluation_summary.md).
+SearchGuard asks a simple question: **can a model that understands what a shopper means help decide which search terms to block, without throwing away good traffic?**
 
-| Document | What it covers |
-|---|---|
-| [`docs/evaluation_summary.md`](docs/evaluation_summary.md) | Research question, hypotheses H1–H4, negative findings |
-| [`docs/model_card.md`](docs/model_card.md) | Research and served models: training, metrics, intended use, limitations |
-| [`docs/dataset_card.md`](docs/dataset_card.md) | ESCI subset, splits, leakage controls, synthetic benchmarks |
-| [`docs/experiment_protocol.md`](docs/experiment_protocol.md) | Pre-registered rules and the change log |
-| [`docs/phase0_audit.md`](docs/phase0_audit.md) | Audit of the original prototype |
-| [`docs/resume_bullets.md`](docs/resume_bullets.md) | Resume bullets, each traced to a report |
+It has two parts:
 
-## Status
+1. **Relevance.** Given a search query and a product, predict whether the product is an Exact match, a Substitute, a Complement or Irrelevant. Models are trained and tested on Amazon's [ESCI dataset](https://github.com/amazon-science/esci-data), which has real human labels.
+2. **Decisions.** Combine that relevance with each term's own clicks and orders to recommend: keep it, block it, or send it to a person to review. This part is tested **only in a simulator**. It has never been used on a real ad account, and no real savings are claimed.
 
-| Part | Status |
-|---|---|
-| Phase 0: audit of the original prototype, experiment protocol | Done |
-| Original synthetic benchmark (B0), preserved and re-evaluated with repeated randomised grouped CV | Done |
-| Phase 1: ESCI download, verification, DuckDB/Parquet ingestion, quality checks, leakage-controlled splits | Done |
-| Phase 1: lexical and classical baselines on ESCI, dev and one locked-test evaluation | Done |
-| Phase 2: sentence-embedding classifier, DistilBERT cross-encoder (Colab T4), dev and one locked-test evaluation | Done |
-| Phase 3: calibration, selective prediction, review policy, decision costs (fitted on calib, one locked-test evaluation) | Done |
-| Phase 4: advertising simulator and decision policies (synthetic, 200 worlds × 3 scenarios) | Done |
-| Phase 5: FastAPI service, Dockerfile, drift monitoring validated on simulated shifts | Done (Docker image built only by the CI job) |
-| Phase 6: dashboard | Not built (future work) |
-| Phase 7: model card, dataset card, evaluation summary, resume bullets | Done |
+The project started as a small synthetic prototype. [Phase 0](docs/phase0_audit.md) audited that prototype honestly; its headline score did not reproduce, so everything was rebuilt from there.
 
-## Data
+## What I found
 
-- **B0, synthetic (historical).** `data/*.csv`: 6 fictional products, 108 labelled query-product pairs and two hand-labelled holdouts (54 and 36 pairs). Frozen; a test checks its hashes. Its labels (relevant / uncertain / unrelated) are not mapped onto ESCI.
-- **B1, ESCI.** [Amazon Shopping Queries Dataset](https://github.com/amazon-science/esci-data) (Reddy et al., 2022, arXiv:2206.06588), Apache-2.0, pinned to commit `7916cdf`. Not committed to git (1.1 GB); downloaded and hash-verified by the commands below. Current subset: English, small (Task 1) version.
+**1. Fine-tuned DistilBERT is clearly the best relevance model.** On the locked ESCI test set (181,701 query–product pairs, evaluated once per model):
 
-ESCI development subset `us_small_dev` (all counts generated in `data/processed/esci/us_small_dev/manifest.json`):
+| Model | Macro F1 [95% CI] | nDCG |
+|---|---|---|
+| Keyword overlap | 0.282 [0.278, 0.287] | 0.811 |
+| BM25 | 0.310 [0.306, 0.315] | 0.818 |
+| TF-IDF + logistic regression | 0.369 [0.363, 0.375] | 0.835 |
+| Sentence embeddings (MiniLM) + LR | 0.357 [0.351, 0.362] | 0.810 |
+| **DistilBERT cross-encoder** | **0.464 [0.457, 0.470]** | **0.847** |
 
-| Split | Pairs | Queries | Built from |
-|---|---:|---:|---|
-| train_fit | 83,324 | 4,176 | 25% of eligible official-train query texts |
-| dev | 10,623 | 522 | same sample, disjoint by normalised query text |
-| calib | 10,754 | 523 | same sample, disjoint by normalised query text |
-| test (locked) | 181,701 | 8,956 | complete official test split, untouched |
-| removed from training side (exact normalised duplicates of test queries) | 168 | 6 | official train |
+It beats TF-IDF by +0.095 macro F1 [+0.088, +0.101], and the gain holds for products never seen in training. Surprisingly, off-the-shelf sentence embeddings did *worse* than plain TF-IDF.
 
-## Results so far
+**2. The best model was also the most overconfident, and that was fixable.** DistilBERT's calibration error was 0.175, the worst of any model. One number, temperature scaling (fitted on a separate split), brought it down to 0.026 without changing a single prediction. This matters because overconfident probabilities lead to bad block/keep decisions.
 
-All numbers below are copied from reports generated by the commands in this README; intervals are 95% query-grouped bootstrap (2,000 resamples). One seed. Probabilities are uncalibrated.
+**3. Relevance alone is not a good reason to block a term.** In the simulator (200 random worlds × 3 scenarios), blocking terms just because they *look* irrelevant was no better than blocking nothing, and it removed hundreds of terms that were actually profitable.
 
-**ESCI locked test** (`reports/esci/comparison_test_locked.md`, 181,701 pairs, 8,956 queries, each model evaluated once):
+**4. What works is reading the performance data carefully.** A Bayesian estimate of each term's conversion rate (how sure are we this term loses money?) beat the simpler policies on average in every scenario. Simulated gain over blocking nothing: +8,419 to +13,522 per world on average, versus +1,308 to +4,452 for the common "10 clicks, no orders" rule.
 
-| Model | Macro F1 | nDCG (full list, E 1.0 / S 0.1 / C 0.01 / I 0) | ECE (uncalibrated) |
-|---|---|---|---:|
-| Majority class | 0.152 [0.151, 0.154] | 0.755 [0.752, 0.759] (arbitrary order) | 0.016 |
-| Keyword overlap | 0.282 [0.278, 0.287] | 0.811 [0.808, 0.814] | 0.055 |
-| BM25 | 0.310 [0.306, 0.315] | 0.818 [0.815, 0.821] | 0.082 |
-| TF-IDF + logistic regression | 0.369 [0.363, 0.375] | 0.835 [0.832, 0.838] | 0.034 |
-| Sentence embeddings (MiniLM) + LR | 0.357 [0.351, 0.362] | 0.810 [0.807, 0.813] | 0.144 |
-| DistilBERT cross-encoder | **0.464 [0.457, 0.470]** | **0.847 [0.844, 0.850]** | 0.175 |
+**5. Honest negative result: the relevance model added nothing measurable to the money.** A version of the Bayesian policy that ignores relevance scored the same. Where relevance *did* help was protection: with a human-review step for likely-relevant terms, wrongly blocked profitable terms fell from about 19–33 to 5–8 per world.
 
-DistilBERT minus TF-IDF + LR: macro F1 +0.095 [+0.088, +0.101], nDCG +0.012 [+0.009, +0.015].
+Every number above comes from a generated report. The full write-up, with all intervals, is in [`docs/evaluation_summary.md`](docs/evaluation_summary.md).
 
-**Findings worth knowing**
-- The cross-encoder's gain is largest on the hard classes: Complement precision 0.11 to 0.29 and Substitute recall 0.37 to 0.51 versus TF-IDF + LR (locked test).
-- Classification improved far more than ranking: +0.095 macro F1 but only +0.012 nDCG.
-- Frozen sentence embeddings did **not** beat TF-IDF + LR (macro F1 −0.012 [−0.019, −0.007]): general-purpose similarity misses ESCI's distinctions.
-- The most accurate model has the least reliable probabilities (DistilBERT ECE 0.175 vs 0.034 for TF-IDF + LR; its Brier score 0.653 is barely better than the majority class's 0.655). Class-weighted training is the likely cause; Phase 3 calibrates on the calib split.
-- A product-disjoint experiment looked very good (macro F1 0.53), but a model that sees *only the query* also scores 0.51 there versus 0.31 on dev. The experiment rewarded memorising queries, so it is reported as a negative finding (`reports/esci/generalisation_dev.md`). On dev pairs whose query **and** product are both unseen, TF-IDF + LR scores 0.364 [0.340, 0.387].
-- The original prototype's headline cross-validation score (0.629) does not reproduce. Over 20 random fold assignments, BoW + LR averages 0.560, and the rules baseline (0.769) beats it on every assignment (`reports/v2/synthetic_repeated_cv.md`).
+## What's built
 
-**Phase 3, calibration** (`reports/esci/calibration/test_locked.md`; calibrators fitted on the calib split only, one locked-test evaluation):
+- **Data pipeline:** download pinned to a source commit and checked with SHA-256, DuckDB + Parquet ingestion, data-quality checks, and splits that keep the same query out of both train and test.
+- **Models:** keyword overlap, BM25, TF-IDF + LR, sentence embeddings, DistilBERT (trained on a free Colab T4), plus calibration.
+- **Simulator and policies:** a seeded ad simulator, with checks that no policy can see the hidden answers.
+- **API:** FastAPI with single, batch-CSV and decision endpoints, plus reason codes and model versions. It is packaged with Docker and runs the TF-IDF model, because that model needs only a CPU (about 7 ms per product).
+- **Monitoring:** drift checks (PSI), tested on four deliberate data shifts.
+- **CI:** 57 tests. GitHub Actions runs 41 of them (the rest need the 1.1 GB dataset or PyTorch) and builds the Docker image.
+- **Not built:** a dashboard. That's future work.
 
-- Temperature scaling (T = 1.82) cut DistilBERT's expected calibration error from 0.175 to 0.026 (paired change −0.149 [−0.150, −0.149]) and its Brier score from 0.653 to 0.604, with every prediction unchanged (verified).
-- Vector scaling calibrates slightly better and raises accuracy, but lowers macro F1 for every model (DistilBERT −0.0099 [−0.0135, −0.0065]); it fails the pre-set non-inferiority rule on macro F1, so it is reported, not adopted.
-- **Miscalibration changes decisions.** Using probabilities to choose keep vs exclude under fixed illustrative costs, uncalibrated DistilBERT costs 292.0 points per 1,000 pairs versus 201.3 for the less accurate but calibrated TF-IDF + LR (+90.6 [+78.5, +102.3]). After temperature scaling, DistilBERT costs 189.2.
-- **Honest limit:** under these costs (excluding an Exact pair costs 10× keeping an Irrelevant one), calibrated models exclude almost nothing, and the best policy is no better than keeping every pair (189.2). A 10% confidence-based review queue catches only about 11% of DistilBERT's errors, because its most confident predictions are not its most accurate. Relevance alone does not justify exclusions here; Phase 4 adds simulated performance evidence.
+## Run it
 
-**Phase 4, simulated advertising decisions** (`reports/simulation/policy_comparison.md`). **Every dollar figure here is simulated; none is a real saving.** This is a separate benchmark from the ESCI results above: the 10,623 ESCI dev pairs act as search terms, the simulator gives each one hidden click and conversion rates, and DistilBERT's dev-split probabilities (temperature-scaled with the calib-fitted calibrator) are the relevance signal. Policies see 4 simulated weeks of history and are scored on the next 4 weeks, which they never see. 200 worlds per scenario, the same worlds for every policy; intervals are the middle 95% of paired per-world differences.
-
-Net simulated utility minus "no exclusion" (mean [95% of worlds]):
-
-| Policy | Aligned scenario | Weak link | Divergent | Valuable terms wrongly excluded (aligned) |
-|---|---|---|---|---:|
-| Keyword-based exclusion | −1,925 [−4,619, +428] | +651 [−1,726, +2,746] | +689 [−1,267, +2,684] | 776 |
-| Fixed-threshold ML (uncalibrated P(I) ≥ 0.5) | −1,020 [−3,011, +1,151] | +778 [−1,228, +2,613] | +655 [−1,047, +2,389] | 543 |
-| Performance rule (≥ 10 clicks, 0 orders) | +1,308 [−150, +2,991] | +4,452 [+2,786, +6,568] | +4,383 [+2,405, +6,319] | 274 |
-| Bayesian CVR, pooled prior (no relevance model) | +8,540 [+5,472, +12,003] | +11,451 [+8,168, +16,246] | +13,522 [+8,672, +18,440] | 18 |
-| Calibrated cost-sensitive (Bayesian CVR, relevance prior) | +8,419 [+5,406, +12,381] | +11,350 [+7,480, +16,538] | +13,469 [+8,655, +19,047] | 19 |
-| Risk-aware + human review (5% review budget) | +8,824 [+5,767, +12,465] | +11,120 [+7,657, +15,923] | +12,837 [+8,273, +17,598] | 5 |
-| Oracle (knows hidden value; reference only) | +15,915 | +19,664 | +22,087 | 0 |
-
-- **Relevance alone does not pay.** Excluding terms because the model or keyword overlap says they look irrelevant is no better than excluding nothing, and it removes hundreds of terms that were worth keeping.
-- **The gain comes from treating performance evidence carefully.** The Bayesian conversion-rate policies beat the model-free "10 clicks, no orders" rule in every scenario and wrongly exclude far fewer valuable terms.
-- **Negative finding: the relevance model adds nothing measurable here.** Giving the Bayesian prior the calibrated relevance probabilities instead of one pooled rate changed utility by −120 [−1,138, +603] (aligned), −100 [−1,828, +1,014] (weak) and −53 [−1,347, +1,054] (divergent). With 4 weeks of history the observed clicks and orders dominate the prior. Across every sensitivity setting (prior strength, noise, popularity, review cost, price) the mean difference stays within ±400 simulated dollars.
-- **Human review buys protection, not money.** The risk-aware policy auto-excludes 74–112 Exact/Substitute terms on average versus 452–766 for the plain cost-sensitive policy, and wrongly excludes 5–8 valuable terms versus 19–33. Its utility relative to that policy: +404 [−465, +1,175] (aligned), −231 [−1,488, +1,157] (weak), −632 [−1,884, +631] (divergent), at $2 per review; at $8 per review it is clearly lower.
-- **Leakage checks.** A classifier given only a term's simulated history reaches macro F1 0.24–0.30 (majority class 0.15), and no clicked term sits in a click-rate band that contains only one label, so simulated metrics carry some relevance information without revealing labels. A test checks that policies receive only observed columns.
-- Simulator assumptions (prices, CPCs, margins) were revised once after a 3-world smoke test showed that almost every term lost money; two baselines were added after the first full run. Both changes and their reasons are in the protocol change log; no policy threshold was tuned on results.
-
-**Phase 5, API and monitoring** (`reports/serving/model_meta.json`, `reports/monitoring/drift_validation.md`):
-
-- The API serves TF-IDF + LR with the Phase 3 temperature calibrator, because it runs on a CPU; DistilBERT needs its Colab-trained weights and a GPU-sized image (future work). The served file is rebuilt from the committed pipeline and reproduces the Phase 1 dev probabilities exactly (largest difference 0.0); dev macro F1 0.368.
-- Measured CPU latency, model only, on this project's 2-core cloud workspace: 7.3 ms median for one product, 14.4 ms for 20 products of one query, 373 ms for 1,000 rows.
-- Products should be sent together with the other candidates for the same query: some features rank a product against them. Sent one at a time, the same dev pairs score macro F1 0.346 instead of 0.368.
-- `/decide_batch` applies the Phase 4 risk-aware policy to an uploaded CSV of search terms with their own clicks, orders, CPC and price. Relevance alone never returns "exclude". Every exclusion is an exact-match negative for one query and product, and terms that are likely Exact or Substitute go to human review instead. These rules have only been evaluated in simulation.
-- The drift monitor was checked against four deliberate changes to the calib split. It raised no alert when nothing changed. It flagged shuffled products (keyword-overlap PSI 0.48), long-query-only traffic (query-length PSI 7.6) and missing product bullets (product-text PSI 6.2). Drift is not the same as damage: the long-query and missing-bullet scenarios moved macro F1 by only +0.031 and +0.005, so an alert means "look", not "the model is failing".
-
-## Reproduce
-
-Python 3.13, CPU only. About 30 minutes end to end on 2 CPU cores, mostly the baseline runs.
+Python 3.13. Everything except DistilBERT training runs on a laptop CPU.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt && pip install -e . --no-deps
+pip install -r requirements/base.txt && pip install -e . --no-deps
 
-# Historical benchmark (seconds)
-python audit/phase0_audit.py                       # reproduces the Phase 0 audit numbers
-python -m searchguard.synthetic_repeated_cv        # reports/v2/
-
-# ESCI (1.1 GB download, verified by SHA-256; re-running skips finished steps)
+# Data (1.1 GB download; re-running skips finished steps)
 python -m searchguard.esci.download
-python -m searchguard.esci.ingest                  # data/processed/esci/us_small_dev/ + manifest
-python -m pytest -q                                # unit, legacy-reproduction and split-integrity tests
+python -m searchguard.esci.ingest
+python -m pytest -q
+python audit/phase0_audit.py                      # re-checks the original prototype
 
-# Baselines
-python -m searchguard.run_baselines                # dev + unseen-product reports, picks C on dev
-python -m searchguard.analysis_generalisation      # query-overlap diagnostic, dev sliced by product novelty
-python -m searchguard.run_baselines --final-eval   # ONE locked-test evaluation; refuses to repeat silently
-```
+# Relevance models (dev first; --final-eval touches the locked test set once)
+python -m searchguard.run_baselines
+python -m searchguard.run_baselines --final-eval
+python -m searchguard.run_calibration --stage calib
+python -m searchguard.run_calibration --final-eval
 
-`--final-eval` appends to `reports/esci/run_registry.jsonl`. A second run for the same data needs `--repeat-reason "..."`, which is logged.
-
-To use more data, raise `subset.train_query_fraction` in `configs/esci_us_small_dev.yaml` (or copy it to a new config with a new `subset.name`).
-
-## Phase 4 (simulation, CPU, about 2 minutes; needs Phase 2 dev predictions and the Phase 3 calibrator)
-
-```bash
+# Simulation
 python -m searchguard.run_simulation
+
+# API
+pip install -r requirements/serving.txt
+python -m searchguard.serving.export_model        # builds the model file (about 2 min)
+uvicorn searchguard.serving.app:app --port 8000   # docs at http://localhost:8000/docs
+# or: docker build -t searchguard-api . && docker run -p 8000:8000 -v "$(pwd)/artifacts/serving:/app/artifacts/serving:ro" searchguard-api
 ```
 
-## Phase 5 (API, CPU)
+DistilBERT and the sentence-embedding model are trained with `notebooks/phase2_colab.ipynb` on Google Colab (`requirements/neural.in`). `--final-eval` logs to `reports/esci/run_registry.jsonl` and refuses to run twice without a written reason, so the test set can't be quietly reused.
 
-```bash
-pip install -r requirements-serving.txt
-python -m searchguard.serving.export_model          # builds artifacts/serving/tfidf_lr_temperature_v1.joblib (about 2 min)
-python -m searchguard.monitoring.run_monitoring     # drift-monitor validation
-uvicorn searchguard.serving.app:app --port 8000     # interactive docs at http://localhost:8000/docs
-
-# or with Docker (the model file is mounted, not baked into the image)
-docker build -t searchguard-api .
-docker run -p 8000:8000 -v "$(pwd)/artifacts/serving:/app/artifacts/serving:ro" searchguard-api
-```
-
-## Phase 2 (neural models, GPU)
-
-Training runs on a GPU through `notebooks/phase2_colab.ipynb` (Google Colab, free T4). Locally, with a GPU and
-`pip install -r requirements-neural.in`:
-
-```bash
-python -m searchguard.run_neural --model bi_encoder          # dev: trains, picks C on dev
-python -m searchguard.run_neural --model cross_encoder       # dev: fine-tunes DistilBERT, keeps best epoch on dev
-python -m searchguard.compare_models --eval dev              # all models, one table, paired intervals
-# after reviewing dev results, once:
-python -m searchguard.run_neural --model bi_encoder --final-eval
-python -m searchguard.run_neural --model cross_encoder --final-eval
-python -m searchguard.compare_models --eval test_locked
-```
-
-Phase 3 (CPU, about 2 minutes; uses saved predictions only):
-
-```bash
-python -m searchguard.run_calibration --stage calib     # fit and judge on calib only
-python -m searchguard.run_calibration --final-eval      # once, on the locked test split
-```
-
-Pretrained models: `sentence-transformers/all-MiniLM-L6-v2` and `distilbert/distilbert-base-uncased`, both Apache-2.0
-according to their Hugging Face model cards.
-
-## Repository layout
+## Repository map
 
 ```
-configs/                 experiment configs (seeds, fractions, gains)
-src/searchguard/         new package: esci/ (download, ingest, quality, splits, data), models/, evaluation/,
-                         calibration/, simulation/ (Phase 4), serving/ (API), monitoring/ (drift)
-Dockerfile               API image (model file mounted at run time)
-src/*.py                 original prototype scripts (kept; modeling.py still rewrites reports/ and models/ if run)
-audit/phase0_audit.py    read-only audit of the original prototype
-tests/                   pytest suite (ESCI data tests skip when the data is absent)
-reports/                 original reports (historical, unchanged), phase0/, v2/ (synthetic), esci/ (ESCI)
-legacy/                  original UTF-16 requirements file
-docs/                    audit and experiment protocol
+src/searchguard/   the project: esci/ (data), models/, evaluation/, calibration/, simulation/, serving/ (API), monitoring/
+configs/           every setting and seed
+reports/           every generated result (esci/, simulation/, serving/, monitoring/; phase0/ and v2/ for the prototype)
+docs/              evaluation summary, model card, dataset card, experiment protocol, audit, resume bullets
+tests/             pytest suite
+notebooks/         Colab notebooks for GPU training
+requirements/      base.txt (core), serving.txt (API), neural.in (GPU training); .in = direct deps, .txt = exact versions
+src/*.py, data/    the original prototype, kept as a historical benchmark (modeling.py overwrites reports/ if run)
+legacy/            the original requirements file, as received
 ```
 
-## Known limitations
+## Limitations
 
-- Development uses 25% of the English small-version training queries and one seed.
-- Neural models: one seed; DistilBERT was still improving at epoch 3 of a pre-set 3. Their locked-test run records `git_dirty: true` because the Colab notebook applied the `--predict-calib` update before it was on GitHub; the applied file is identical to the committed `src/searchguard/run_neural.py`.
-- The released `test` split is the paper's public and private test combined, so scores are not comparable with public-leaderboard numbers.
-- nDCG uses the paper's gains; the released ranking script uses different S/C gains (shown as a sensitivity column). Scores are computed in Python, not with trec_eval.
-- Near-duplicate queries (same words, different order) are counted, not removed: 17 training queries match a test query this way.
-- Advertising metrics in B0 are generated from the label and must not be used to evaluate decisions (audit F4). Phase 4 replaces that simulator.
-- The served model file is not committed (it is rebuilt from ESCI, which needs the 1.1 GB download). The Docker image was built by GitHub CI, not on the author's machine; the same lock files and commands were tested in a clean Python environment.
-- The served model is the CPU baseline (dev macro F1 0.368), not DistilBERT (0.464). Hand-made examples show obvious mistakes, for example a single "USB C cable" product labelled Irrelevant for the query "usb c cable".
-- Phase 4 results depend on simulator assumptions chosen by the author, not fitted to real advertising data. They show how policies behave under stated assumptions, not what they would save an advertiser. Stress tests (sudden conversion shifts, new products) were not run.
+- Development used 25% of the English training queries and a single training seed.
+- The simulator's prices, costs and conversion rates are my assumptions, not real ad data. Results show how policies behave under those assumptions, not what anyone would save.
+- The API runs TF-IDF (dev macro F1 0.368), not DistilBERT (0.464). It makes obvious mistakes, and it works best when all candidate products for a query are sent together.
+- ESCI's released test split combines the paper's public and private tests, so scores can't be compared with leaderboard numbers.
+- More detail: [model card](docs/model_card.md), [dataset card](docs/dataset_card.md), and the [experiment protocol](docs/experiment_protocol.md), which logs every rule and every change made after seeing results.
+
+## Credits
+
+Data: Amazon Shopping Queries Dataset (Reddy et al., 2022, arXiv:2206.06588), Apache-2.0. Pretrained models: `distilbert/distilbert-base-uncased` and `sentence-transformers/all-MiniLM-L6-v2`, both Apache-2.0.

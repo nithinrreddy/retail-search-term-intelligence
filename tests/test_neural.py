@@ -1,7 +1,7 @@
 """Neural-model plumbing tests with tiny randomly initialised models (no downloads).
 
 Skipped when torch / transformers / sentence-transformers are not installed
-(the CI job installs only requirements.txt).
+(the CI job does not install requirements/neural.in).
 """
 
 import numpy as np

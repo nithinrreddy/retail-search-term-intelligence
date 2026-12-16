@@ -261,7 +261,7 @@ def main() -> dict:
         "referenced_docs": {r: (ROOT / r).exists() for r in referenced},
         "tests_folder_exists": (ROOT / "tests").exists(),
     }
-    req = (ROOT / "requirements.txt").read_bytes()
+    req = (ROOT / "legacy" / "requirements_original_utf16.txt").read_bytes()  # the file as originally received
     R["requirements"] = {
         "encoding": "utf-16-le with BOM" if req[:2] == b"\xff\xfe" else "utf-8 or other",
         "crlf_line_endings": b"\r\n" in req or b"\r\x00\n\x00" in req,

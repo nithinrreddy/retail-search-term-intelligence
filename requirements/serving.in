@@ -1,0 +1,5 @@
+# API dependencies (Phase 5), on top of base.txt. Exact tested versions: serving.txt
+fastapi
+uvicorn
+httpx
+python-multipart

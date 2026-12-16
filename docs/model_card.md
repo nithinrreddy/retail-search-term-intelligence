@@ -47,6 +47,9 @@ Intervals are query-grouped bootstrap (2,000 resamples).
 - The served model scores a product partly against the other candidates sent for the same query; single-product requests score lower (dev macro F1 0.346 vs 0.368).
 - Before calibration, DistilBERT's confidence was much higher than its accuracy. Use only the calibrated probabilities.
 - The released test split combines the paper's public and private tests, so scores are not comparable with leaderboard numbers.
+- DistilBERT was still improving at epoch 3 of a pre-set 3 epochs.
+- The neural locked-test runs record `git_dirty: true`: the Colab notebook applied the `--predict-calib` update before it was on GitHub. The applied file is identical to the committed `src/searchguard/run_neural.py`.
+- nDCG uses the paper's gains (E 1.0, S 0.1, C 0.01, I 0); the released ranking script swaps S and C, shown as a sensitivity column in the reports. Scores are computed in Python, not with trec_eval.
 
 ## Citation
 
