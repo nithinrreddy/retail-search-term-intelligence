@@ -40,9 +40,10 @@ Every number above comes from a generated report. The full write-up, with all in
 - **Data pipeline:** download pinned to a source commit and checked with SHA-256, DuckDB + Parquet ingestion, data-quality checks, and splits that keep the same query out of both train and test.
 - **Models:** keyword overlap, BM25, TF-IDF + LR, sentence embeddings, DistilBERT (trained on a free Colab T4), plus calibration.
 - **Simulator and policies:** a seeded ad simulator, with checks that no policy can see the hidden answers.
-- **API:** FastAPI with single, batch-CSV and decision endpoints, plus reason codes and model versions. It is packaged with Docker and runs the TF-IDF model, because that model needs only a CPU (about 7 ms per product).
+- **Interactive demo:** open the app in a browser, type a search and a product, move the click and order sliders, and see keep / block / review with the reasons and numbers behind it. A switch at the top lets the viewer compare the DistilBERT and TF-IDF models on the same inputs. How to present it: [`docs/demo_script.md`](docs/demo_script.md).
+- **API:** FastAPI with single, batch-CSV and decision endpoints, plus reason codes and model versions. Every endpoint takes a `model` choice (`distilbert` or `tfidf`); by default it uses DistilBERT on a CPU when the checkpoint folder is present, and otherwise TF-IDF (about 7 ms per product). The Docker image uses TF-IDF.
 - **Monitoring:** drift checks (PSI), tested on four deliberate data shifts.
-- **CI:** 57 tests. GitHub Actions runs 41 of them (the rest need the 1.1 GB dataset or PyTorch) and builds the Docker image.
+- **CI:** 59 tests. GitHub Actions runs 43 of them (the rest need the 1.1 GB dataset or PyTorch) and builds the Docker image.
 - **Not built:** a dashboard. That's future work.
 
 ## Run it
@@ -71,7 +72,7 @@ python -m searchguard.run_simulation
 # API
 pip install -r requirements/serving.txt
 python -m searchguard.serving.export_model        # builds the model file (about 2 min)
-uvicorn searchguard.serving.app:app --port 8000   # docs at http://localhost:8000/docs
+uvicorn searchguard.serving.app:app --port 8000   # demo at http://localhost:8000, API docs at /docs
 # or: docker build -t searchguard-api . && docker run -p 8000:8000 -v "$(pwd)/artifacts/serving:/app/artifacts/serving:ro" searchguard-api
 ```
 
@@ -86,7 +87,7 @@ reports/           every generated result (esci/, simulation/, serving/, monitor
 docs/              evaluation summary, model card, dataset card, experiment protocol, audit, resume bullets
 tests/             pytest suite
 notebooks/         Colab notebooks for GPU training
-requirements/      base.txt (core), serving.txt (API), neural.in (GPU training); .in = direct deps, .txt = exact versions
+requirements/      base.txt (core), serving.txt (API), distilbert.in (serve DistilBERT), neural.in (GPU training)
 src/*.py, data/    the original prototype, kept as a historical benchmark (modeling.py overwrites reports/ if run)
 legacy/            the original requirements file, as received
 ```
@@ -95,7 +96,7 @@ legacy/            the original requirements file, as received
 
 - Development used 25% of the English training queries and a single training seed.
 - The simulator's prices, costs and conversion rates are my assumptions, not real ad data. Results show how policies behave under those assumptions, not what anyone would save.
-- The API runs TF-IDF (dev macro F1 0.368), not DistilBERT (0.464). It makes obvious mistakes, and it works best when all candidate products for a query are sent together.
+- The DistilBERT checkpoint (268 MB) is not in git; without it the API falls back to TF-IDF (dev macro F1 0.368), which makes obvious mistakes. Either model works best when all candidate products for a query are sent together. DistilBERT's CPU speed was not measured.
 - ESCI's released test split combines the paper's public and private tests, so scores can't be compared with leaderboard numbers.
 - More detail: [model card](docs/model_card.md), [dataset card](docs/dataset_card.md), and the [experiment protocol](docs/experiment_protocol.md), which logs every rule and every change made after seeing results.
 

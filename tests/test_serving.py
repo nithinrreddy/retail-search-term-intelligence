@@ -47,7 +47,8 @@ def model_path(tmp_path_factory):
 @pytest.fixture()
 def client(model_path, monkeypatch):
     monkeypatch.setenv("SEARCHGUARD_MODEL", str(model_path))
-    monkeypatch.setattr(app_module, "_model", None)
+    monkeypatch.setenv("SEARCHGUARD_BACKEND", "tfidf")
+    monkeypatch.setattr(app_module, "_models", {})
     return TestClient(app_module.app)
 
 
@@ -133,3 +134,98 @@ def test_monitor_flags_shuffled_products(model_path):
     assert same["alerts"] == [] and same["performance"]["macro_f1_change_vs_reference"] == 0
     shifted = report(ref, sm.predict(ref), kw(ref), cur, sm.predict(cur), kw(cur), False)
     assert any(a.startswith("keyword_overlap") for a in shifted["alerts"])
+
+
+def test_demo_page_served(client):
+    r = client.get("/")
+    assert r.status_code == 200 and "text/html" in r.headers["content-type"]
+    assert "SearchGuard" in r.text and "/decide" in r.text and "simulator" in r.text
+
+
+def decide(client, **kw):
+    body = {"query": "wireless mouse", "product": {"title": "Wireless Optical Mouse"},
+            "other_products": [{"title": "Garlic Press Steel"}], "clicks": 100, "orders": 0, "cpc": 0.6, "price": 45}
+    body.update(kw)
+    return client.post("/decide", json=body)
+
+
+def test_decide_rules(client):
+    early = decide(client, clicks=3).json()
+    assert early["action"] == "keep" and early["reason"] == "keep:insufficient_evidence"
+    good = decide(client, clicks=120, orders=10).json()
+    assert good["action"] == "keep" and good["economics"]["p_unprofitable"] < 0.7
+    bad = decide(client).json()
+    assert bad["economics"]["p_unprofitable"] > 0.9
+    assert bad["action"] == ("human_review" if bad["relevance"]["protected"] else "exclude_exact_match_negative")
+    assert bad["economics"]["breakeven_cvr"] == round(0.6 / (0.35 * 45), 4)
+    assert decide(client, orders=200).status_code == 422
+
+
+@pytest.fixture(scope="module")
+def tiny_classifier_dir(tmp_path_factory):
+    """A tiny, randomly initialised 4-class DistilBERT saved like the Phase 2 checkpoint (no downloads)."""
+    torch = pytest.importorskip("torch")
+    tr = pytest.importorskip("transformers")
+    d = tmp_path_factory.mktemp("tiny_ce")
+    (d / "vocab.txt").write_text("\n".join(["[PAD]", "[UNK]", "[CLS]", "[SEP]", "[MASK]", "red", "onion", "croutons"]))
+    tok = tr.BertTokenizerFast.from_pretrained(str(d))
+    tok.save_pretrained(d)
+    torch.manual_seed(0)
+    cfg = tr.DistilBertConfig(vocab_size=8, dim=16, n_layers=1, n_heads=2, hidden_dim=32, max_position_embeddings=64,
+                              num_labels=4, id2label=dict(enumerate("ESCI")), label2id={l: i for i, l in enumerate("ESCI")})
+    tr.DistilBertForSequenceClassification(cfg).save_pretrained(d)
+    return d
+
+
+def test_distilbert_backend(tiny_classifier_dir, monkeypatch):
+    monkeypatch.setenv("SEARCHGUARD_BACKEND", "distilbert")
+    monkeypatch.setenv("SEARCHGUARD_DISTILBERT_DIR", str(tiny_classifier_dir))
+    monkeypatch.setattr(app_module, "_models", {})
+    c = TestClient(app_module.app)
+    h = c.get("/health").json()
+    assert h["model_version"] == "distilbert_temperature_v1" and h["model_name"].startswith("DistilBERT")
+    r = c.post("/predict", json={"query": "red onion", "products": [{"title": "red onion"}, {"title": "croutons"}]}).json()
+    assert len(r["results"]) == 2 and all(abs(sum(x["probabilities"].values()) - 1) < 1e-3 for x in r["results"])
+    d = c.post("/decide", json={"query": "red onion", "product": {"title": "croutons"}, "clicks": 3, "orders": 0,
+                                "cpc": 0.3, "price": 4.49}).json()
+    assert d["action"] == "keep" and d["reason"] == "keep:insufficient_evidence"
+
+
+def test_user_can_choose_model(tiny_classifier_dir, model_path, monkeypatch):
+    monkeypatch.setenv("SEARCHGUARD_BACKEND", "auto")
+    monkeypatch.setenv("SEARCHGUARD_DISTILBERT_DIR", str(tiny_classifier_dir))
+    monkeypatch.setenv("SEARCHGUARD_MODEL", str(model_path))
+    monkeypatch.setattr(app_module, "_models", {})
+    c = TestClient(app_module.app)
+    h = c.get("/health").json()
+    assert h["available_models"] == ["distilbert", "tfidf"] and h["default_model"] == "distilbert"
+    body = {"query": "red onion", "products": [{"title": "red onion"}, {"title": "croutons"}]}
+    assert c.post("/predict", json=body).json()["model_version"] == "distilbert_temperature_v1"
+    assert c.post("/predict", json={**body, "model": "tfidf"}).json()["model_version"] == "toy"
+    d = {"query": "red onion", "product": {"title": "croutons"}, "clicks": 3, "orders": 0, "cpc": 0.3, "price": 4.49}
+    assert c.post("/decide", json={**d, "model": "tfidf"}).json()["model_version"] == "toy"
+    assert c.post("/decide", json={**d, "model": "distilbert"}).json()["model_version"] == "distilbert_temperature_v1"
+    assert c.post("/predict", json={**body, "model": "gpt"}).status_code == 422
+    csv = "query,product_title\nred onion,croutons\n"
+    r = c.post("/predict_batch?model=tfidf", files={"file": ("in.csv", csv, "text/csv")})
+    assert r.status_code == 200 and "toy" in r.text
+    ms = c.get("/models").json()
+    assert [m["key"] for m in ms] == ["distilbert", "tfidf"] and ms[0]["default"]
+
+
+def test_unavailable_model_is_a_clear_error(model_path, monkeypatch, tmp_path):
+    monkeypatch.setenv("SEARCHGUARD_BACKEND", "auto")
+    monkeypatch.setenv("SEARCHGUARD_DISTILBERT_DIR", str(tmp_path / "missing"))
+    monkeypatch.setenv("SEARCHGUARD_MODEL", str(model_path))
+    monkeypatch.setattr(app_module, "_models", {})
+    c = TestClient(app_module.app)
+    assert c.get("/health").json()["available_models"] == ["tfidf"]
+    r = c.post("/predict", json={"model": "distilbert", "query": "x", "products": [{"title": "y"}]})
+    assert r.status_code == 503 and "not available" in r.json()["detail"]
+
+
+def test_auto_backend_falls_back_to_tfidf(model_path, monkeypatch, tmp_path):
+    from searchguard.serving.model import load_served
+    monkeypatch.setenv("SEARCHGUARD_DISTILBERT_DIR", str(tmp_path / "missing"))
+    monkeypatch.setenv("SEARCHGUARD_MODEL", str(model_path))
+    assert load_served("auto").meta["model_version"] == "toy"

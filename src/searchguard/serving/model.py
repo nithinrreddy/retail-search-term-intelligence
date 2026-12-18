@@ -1,8 +1,9 @@
-"""The served relevance model: TF-IDF + LR (Phase 1) with the temperature calibrator (Phase 3).
+"""The served relevance models, both with their Phase 3 temperature calibrators.
 
-Why this model and not DistilBERT: DistilBERT's weights live in the author's Google Drive and need a GPU
-to train; TF-IDF + LR runs on a laptop CPU and is the best CPU model measured (locked-test macro F1 0.369,
-DistilBERT 0.464). Swapping in DistilBERT is future work.
+- DistilBERT cross-encoder (Phase 2): the most accurate model (locked-test macro F1 0.464). Needs the
+  fine-tuned checkpoint folder (trained on Colab, not in git) and torch; runs on CPU for a handful of products.
+- TF-IDF + LR (Phase 1): locked-test macro F1 0.369; needs only scikit-learn and a 3.6 MB file.
+configs/serving.yaml picks one (default: DistilBERT when its folder is present).
 
 Inputs follow the ESCI ingestion exactly (same product_text recipe), because the features depend on it.
 Some features compare a product with the other candidates for the same query (BM25 rank and gap), so a
@@ -20,7 +21,9 @@ import numpy as np
 import pandas as pd
 
 from searchguard.evaluation.metrics import LABELS
-from searchguard.paths import ARTIFACTS
+import yaml
+
+from searchguard.paths import ARTIFACTS, CONFIGS, REPORTS, resolve
 
 DEFAULT_MODEL_PATH = ARTIFACTS / "serving" / "tfidf_lr_temperature_v1.joblib"
 MAX_BULLET_CHARS = 500  # configs/esci_us_small_dev.yaml product_text.max_bullet_chars
@@ -88,3 +91,109 @@ def relevance_reason(cal: np.ndarray) -> np.ndarray:
                      ["relevance:likely_exact_or_substitute_protect",
                       "relevance:likely_irrelevant_needs_performance_evidence"],
                      default="relevance:uncertain")
+
+
+def _test_macro_f1(key: str) -> float | None:
+    """Locked-test macro F1 from the committed report (None where reports are absent, e.g. in Docker)."""
+    try:
+        import json
+        c = json.load(open(REPORTS / "esci" / "comparison_test_locked.json"))
+        return round(float(c["models"][key]["classification"]["macro_f1"]), 3)
+    except (OSError, KeyError, ValueError):
+        return None
+
+
+class DistilBertServed:
+    """Same interface as ServedModel.predict, backed by the fine-tuned DistilBERT checkpoint."""
+
+    def __init__(self, model_dir: Path | str, temperature: float, max_length: int, batch_size: int):
+        import torch
+
+        from searchguard.calibration.methods import TemperatureScaling
+        from searchguard.models import cross_encoder
+
+        if not (Path(model_dir) / "config.json").exists():
+            raise FileNotFoundError(f"no DistilBERT checkpoint (config.json) in {model_dir}")
+        self._ce, self._torch = cross_encoder, torch
+        self.device = torch.device("cpu")
+        torch.set_num_threads(max(1, torch.get_num_threads()))
+        self.model, self.tok = cross_encoder.load(str(model_dir), self.device)
+        self.calibrator = TemperatureScaling()
+        self.calibrator.T = float(temperature)
+        self.max_length, self.batch_size = max_length, batch_size
+        weights = next((Path(model_dir) / f for f in ["model.safetensors", "pytorch_model.bin"]
+                        if (Path(model_dir) / f).exists()), None)
+        self.meta = {"model_version": "distilbert_temperature_v1",
+                     "model_name": "DistilBERT cross-encoder (fine-tuned on ESCI)",
+                     "temperature": round(float(temperature), 4),
+                     "test_macro_f1": _test_macro_f1("cross_encoder"),
+                     "sha256": sha256(weights) if weights else "unknown"}
+
+    def predict(self, df: pd.DataFrame) -> pd.DataFrame:
+        with self._torch.inference_mode():
+            raw = self._ce.predict_proba(self.model, self.tok, df["query"].tolist(), df["product_text"].tolist(),
+                                         self.max_length, self.batch_size, self.device)
+        cal = self.calibrator.transform(raw)
+        out = pd.DataFrame({**{f"p_{l}": raw[:, i] for i, l in enumerate(LABELS)},
+                            **{f"pcal_{l}": cal[:, i] for i, l in enumerate(LABELS)}}, index=df.index)
+        out["label"] = np.array(LABELS)[cal.argmax(1)]
+        out["confidence"] = cal.max(1)
+        out["relevance_reason"] = relevance_reason(cal)
+        return out
+
+
+BACKENDS = ("distilbert", "tfidf")
+
+
+def _settings():
+    import os
+
+    cfg = yaml.safe_load(open(CONFIGS / "serving.yaml"))
+    d = cfg["distilbert"]
+    return {"default": os.environ.get("SEARCHGUARD_BACKEND", cfg["backend"]),
+            "tfidf_path": Path(os.environ.get("SEARCHGUARD_MODEL", str(resolve(cfg["tfidf"]["path"])))),
+            "distilbert_dir": Path(os.environ.get("SEARCHGUARD_DISTILBERT_DIR", str(resolve(d["dir"])))),
+            "distilbert": d}
+
+
+def available_backends() -> list[str]:
+    """Models that can be loaded here, best first (checked without loading them)."""
+    st, out = _settings(), []
+    if (st["distilbert_dir"] / "config.json").exists():
+        try:
+            import torch  # noqa: F401
+            import transformers  # noqa: F401
+            out.append("distilbert")
+        except ImportError:
+            pass
+    if st["tfidf_path"].exists():
+        out.append("tfidf")
+    return out
+
+
+def default_backend() -> str:
+    """configs/serving.yaml (or env SEARCHGUARD_BACKEND): auto = the best available model."""
+    want = _settings()["default"]
+    if want != "auto":
+        return want
+    avail = available_backends()
+    return avail[0] if avail else "tfidf"
+
+
+def load_served(backend: str | None = None):
+    """Load one model: distilbert | tfidf | auto (env SEARCHGUARD_MODEL overrides the TF-IDF file,
+    SEARCHGUARD_DISTILBERT_DIR the DistilBERT folder)."""
+    st = _settings()
+    backend = backend or st["default"]
+    if backend == "auto":
+        avail = available_backends()
+        backend = avail[0] if avail else "tfidf"
+    if backend == "distilbert":
+        d = st["distilbert"]
+        return DistilBertServed(st["distilbert_dir"], d["temperature"], d["max_length"], d["batch_size"])
+    if backend != "tfidf":
+        raise ValueError(f"unknown model {backend!r}; choose one of {BACKENDS}")
+    m = ServedModel.load(st["tfidf_path"])
+    m.meta.setdefault("model_name", "TF-IDF + logistic regression")
+    m.meta.setdefault("test_macro_f1", _test_macro_f1("tfidf_lr"))
+    return m

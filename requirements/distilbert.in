@@ -1,0 +1,4 @@
+# Extra dependencies to serve the DistilBERT model on a CPU (on top of base.txt and serving.txt).
+# Install the CPU build of torch first:  pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch
+transformers

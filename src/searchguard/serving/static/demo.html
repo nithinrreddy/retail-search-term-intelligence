@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SearchGuard demo</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --ink: #1d1d1b; --muted: #6b6a66; --line: #e4e2dc;
+    --accent: #2b59c3; --keep: #1f7a4d; --keep-bg: #e5f3ec; --block: #b3261e; --block-bg: #fbe9e7;
+    --review: #9a6200; --review-bg: #fdf2dc;
+    --E: #1f7a4d; --S: #2b59c3; --C: #8a5cc2; --I: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  header { max-width: 1120px; margin: 0 auto; padding: 28px 20px 8px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .switch { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 3px; gap: 3px; margin-top: 14px; vertical-align: middle; }
+  .switch button { border: 0; background: transparent; border-radius: 7px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; text-align: left; line-height: 1.25; }
+  .switch button small { display: block; font-size: 11.5px; color: var(--muted); }
+  .switch button.on { background: var(--accent); color: #fff; }
+  .switch button.on small { color: #dfe7fb; }
+  .switch button:disabled { cursor: not-allowed; opacity: .45; }
+  .switchlabel { font-size: 13px; color: var(--muted); margin-right: 8px; vertical-align: middle; }
+  header p { margin: 0; color: var(--muted); max-width: 760px; }
+  main { max-width: 1120px; margin: 0 auto; padding: 16px 20px 40px; display: grid; grid-template-columns: 420px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .card + .card { margin-top: 16px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+  label { display: block; font-weight: 600; font-size: 13px; margin: 12px 0 4px; }
+  label .hint { font-weight: 400; color: var(--muted); }
+  input[type=text], textarea, input[type=number] { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff; }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  textarea { min-height: 92px; resize: vertical; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+  .examples button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .examples button:hover { border-color: var(--accent); color: var(--accent); }
+  .scenario { margin: 12px 0 0; padding: 10px 12px; background: #f1f4fb; border-radius: 8px; font-size: 14px; }
+  .scenario:empty { display: none; }
+  .examples button.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .slider { display: grid; grid-template-columns: 1fr 84px; gap: 10px; align-items: center; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .verdict { border-radius: 12px; padding: 20px 22px; border: 1px solid transparent; }
+  .verdict .tag { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .verdict .big { font-size: 24px; font-weight: 700; margin: 4px 0 6px; }
+  .verdict p { margin: 0; }
+  .v-keep { background: var(--keep-bg); color: var(--keep); border-color: #c4e3d3; }
+  .v-block { background: var(--block-bg); color: var(--block); border-color: #f1c7c2; }
+  .v-review { background: var(--review-bg); color: var(--review); border-color: #f0dca9; }
+  .v-keep p, .v-block p, .v-review p { color: var(--ink); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+  @media (max-width: 600px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: #faf9f6; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .stat .k { font-size: 12px; color: var(--muted); }
+  .stat .val { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .gauge { margin-top: 16px; }
+  .plain { margin: 0 0 4px; font-size: 15px; }
+  details.money { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+  details.money summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+  .gauge .track { position: relative; height: 12px; border-radius: 6px; background: linear-gradient(90deg, #cfe9db 0 70%, #f6e2b3 70% 90%, #f3c9c4 90% 100%); border: 1px solid var(--line); }
+  .gauge .pin { position: absolute; top: -5px; width: 4px; height: 20px; background: var(--ink); border-radius: 2px; transform: translateX(-2px); transition: left .3s; }
+  .gauge .scale { display: flex; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .gauge .scale span { text-align: center; }
+  .product { padding: 12px 0; border-top: 1px solid var(--line); }
+  .product:first-of-type { border-top: 0; }
+  .product .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .product .title { font-weight: 600; }
+  .product .yours { font-size: 11px; font-weight: 700; color: var(--accent); background: #e8eefb; border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+  .pill { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px; color: #fff; white-space: nowrap; }
+  .bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin-top: 8px; background: var(--line); }
+  .bar span { display: block; height: 100%; transition: width .3s; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: 0; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .error { color: var(--block); font-weight: 600; }
+  footer { max-width: 1120px; margin: 0 auto; padding: 0 20px 32px; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--accent); }
+  details summary { cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SearchGuard</h1>
+  <p>A shopper typed a search and saw your ad. Should you keep paying for that search term, block it, or have a person look at it? Change any input and the answer updates as you type.</p>
+  <div><span class="switchlabel">Relevance model</span><div class="switch" id="switch"></div></div>
+</header>
+
+<main>
+  <section>
+    <div class="card">
+      <h2>Demo scenarios</h2>
+      <p class="muted" style="margin:0 0 8px">1. Pick what the shopper searched:</p>
+      <div class="examples" id="searches"></div>
+      <p class="muted" style="margin:14px 0 8px">2. Pick a situation:</p>
+      <div class="examples" id="examples"></div>
+      <p id="scenario" class="scenario"></p>
+    </div>
+
+    <div class="card">
+      <h2>1 · The search</h2>
+      <label for="query">What the shopper searched</label>
+      <input type="text" id="query">
+      <label for="product">Your advertised product</label>
+      <input type="text" id="product">
+      <label for="others">Other products shown for this search <span class="hint">(one per line, optional; helps the model compare)</span></label>
+      <textarea id="others"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>2 · What happened</h2>
+      <p class="muted" style="margin:0">Drag these to see how the answer changes as evidence builds up: a few clicks prove nothing, many clicks with no sales do.</p>
+      <label>Clicks <span class="hint">shoppers who clicked your ad after this search</span></label>
+      <div class="slider"><input type="range" id="clicks_r" min="0" max="300"><input type="number" id="clicks" min="0"></div>
+      <label>Orders <span class="hint">how many of them bought</span></label>
+      <div class="slider"><input type="range" id="orders_r" min="0" max="40"><input type="number" id="orders" min="0"></div>
+      <details class="money">
+      <summary>Money settings <span class="hint">(already filled in for each scenario)</span></summary>
+      <div class="row">
+        <div><label for="cpc">Cost per click ($) <span class="hint">what you pay each time someone clicks</span></label><input type="number" id="cpc" step="0.05" min="0.01"></div>
+        <div><label for="price">Product price ($) <span class="hint">what the shopper pays</span></label><input type="number" id="price" step="0.5" min="0.5"></div>
+      </div>
+      <div class="row">
+        <div><label for="margin">Profit margin (%) <span class="hint">of the price you keep after costs</span></label><input type="number" id="margin" step="5" min="5" max="100"></div>
+        <div><label for="cvr">Usual conversion rate (%) <span class="hint">share of clicks that normally buy</span></label><input type="number" id="cvr" step="1" min="0.1" max="50"></div>
+      </div>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div id="verdict" class="verdict v-keep"><div class="tag">Loading…</div><p>Starting the models.</p></div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>Is this search worth paying for?</h2>
+      <p class="plain" id="plain">…</p>
+      <div class="stats">
+        <div class="stat"><div class="k">Spent on clicks</div><div class="val" id="s_spend">–</div></div>
+        <div class="stat"><div class="k">Profit so far</div><div class="val" id="s_profit">–</div></div>
+        <div class="stat"><div class="k">Needed to break even</div><div class="val" id="s_breakeven">–</div></div>
+        <div class="stat"><div class="k">This search, so far</div><div class="val" id="s_est">–</div></div>
+      </div>
+      <div class="gauge">
+        <div class="muted">How likely this search is losing money: <b id="s_p">–</b></div>
+        <div class="track"><div class="pin" id="pin" style="left:0"></div></div>
+        <div class="scale"><span style="width:70%">keep</span><span style="width:20%">check</span><span style="width:10%">block</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Does the product match the search?</h2>
+      <div id="products"><p class="muted">…</p></div>
+      <div class="legend">
+        <span><i style="background:var(--E)"></i>Exact match</span>
+        <span><i style="background:var(--S)"></i>Substitute</span>
+        <span><i style="background:var(--C)"></i>Complement (goes with it)</span>
+        <span><i style="background:var(--I)"></i>Irrelevant</span>
+      </div>
+      <p class="muted" style="margin:10px 0 0">The label is the model's most likely answer out of four. If "exact match" plus "substitute" together reach 50% or more, the term is never blocked automatically: a person reviews it instead.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><span id="modelnote"></span> The keep / block / review rules were tested in a simulator, not on a real ad account. · <a href="https://github.com/nithinrreddy/retail-search-term-intelligence">Source code and results</a></p>
+</footer>
+
+<script>
+let SEARCHES = {}, SEARCH = null, SITUATION = null;
+const SITUATIONS = ["Proven winner", "Too early to tell", "Relevant but not selling", "Wasting money"];
+const LABEL = {E: "Exact match", S: "Substitute", C: "Complement", I: "Irrelevant"};
+const $ = id => document.getElementById(id);
+const fields = ["query", "product", "others", "clicks", "orders", "cpc", "price", "margin", "cvr"];
+
+function story(sr, sit, v) {
+  const q = `"${sr.query}"`;
+  switch (sit) {
+    case "Proven winner": return `Your ${sr.ad.short} ad shows for ${q}: ${v.clicks} clicks, ${v.orders} sales. Right product, and it sells often enough to pay for its clicks. Expected answer: keep.`;
+    case "Too early to tell": return `Same ${sr.ad.short} ad, but only ${v.clicks} clicks and no sales yet. That proves nothing either way. Expected answer: keep for now.`;
+    case "Relevant but not selling": return `Right product for the search, but ${v.clicks} clicks and no sales. It's probably losing money, but blocking a relevant search could lose future sales (maybe the price or the listing is the problem). Expected answer: a person checks.`;
+    case "Wasting money": return `Your ${sr.wrong.short} ad is showing for ${q}. ${sr.wrong.why} ${v.clicks} clicks, no sales. Expected answer: block this search for that ad.`;
+  }
+}
+
+function load(searchName, sit) {
+  SEARCH = searchName; SITUATION = sit;
+  const sr = SEARCHES[searchName], v = sr.situations[sit], waste = sit === "Wasting money";
+  const ad = waste ? sr.wrong : sr.ad, rest = waste ? [sr.ad.title, ...sr.others] : [sr.wrong.title, ...sr.others];
+  $("query").value = sr.query; $("product").value = ad.title; $("others").value = rest.join("\n");
+  $("clicks").value = v.clicks; $("orders").value = v.orders;
+  $("cpc").value = sr.cpc; $("price").value = ad.price; $("margin").value = sr.margin; $("cvr").value = sr.cvr;
+  $("scenario").innerHTML = `<b>${esc(sr.intro)}</b> ` + esc(story(sr, sit, v));
+  document.querySelectorAll("#searches button").forEach(b => b.classList.toggle("active", b.dataset.s === searchName));
+  document.querySelectorAll("#examples button").forEach(b => b.classList.toggle("active", b.dataset.ex === sit));
+  syncSliders(); run();
+}
+
+function syncSliders() {
+  $("clicks_r").value = $("clicks").value;
+  $("orders_r").max = Math.max(40, +$("clicks").value);
+  $("orders_r").value = $("orders").value;
+}
+
+const pct = x => x > 0.995 ? ">99%" : x > 0 && x < 0.005 ? "<1%" : (x * 100).toFixed(x < 0.1 ? 1 : 0) + "%";
+const money = x => (x < 0 ? "−$" : "$") + Math.abs(x).toFixed(2);
+
+function explain(d) {
+  const e = d.economics, r = d.relevance, q = $("query").value;
+  const need = Math.max(1, Math.floor(1 / Math.max(e.breakeven_cvr, 1e-6)));
+  const c = $("clicks").value;
+  switch (d.reason) {
+    case "keep:insufficient_evidence":
+      return ["keep", "Keep it for now",
+        `Only ${c} click${c == 1 ? "" : "s"} so far. That's too few to judge, so the ad keeps running.`];
+    case "keep:not_confidently_unprofitable":
+      return ["keep", "Keep it",
+        `It's selling often enough to pay for its clicks (it needs about 1 sale in ${need} clicks).`];
+    case "review:uncertain_profitability":
+      return ["review", "Ask a person to check",
+        `It might be losing money, but there isn't enough evidence to block it automatically.`];
+    case "review:likely_relevant_but_unprofitable":
+      return ["review", "Ask a person to check",
+        `It's very likely losing money, but the product <b>is</b> what the shopper searched for. Blocking it could lose future sales (maybe the price or the listing is the problem), so a person decides.`];
+    case "exclude:posterior_unprofitable":
+      return ["block", "Block this search",
+        `It's very likely losing money, and the product <b>isn't</b> what the shopper searched for. Stop showing this ad when someone searches "${esc(q)}".`];
+    default:
+      return ["review", d.action, d.reason];
+  }
+}
+
+let timer, seq = 0;
+function schedule() { clearTimeout(timer); timer = setTimeout(run, 350); }
+
+async function run() {
+  const my = ++seq;
+  const query = $("query").value.trim(), product = $("product").value.trim();
+  const others = $("others").value.split("\n").map(s => s.trim()).filter(Boolean);
+  const clicks = Math.max(0, parseInt($("clicks").value || 0)), orders = Math.max(0, parseInt($("orders").value || 0));
+  const v = $("verdict");
+  if (!query || !product) { v.className = "verdict v-review"; v.innerHTML = `<div class="tag">Waiting</div><p>Type a search and a product.</p>`; return; }
+  if (orders > clicks) { v.className = "verdict v-review"; v.innerHTML = `<div class="tag">Check the numbers</div><p class="error">Orders can't be more than clicks.</p>`; return; }
+  const body = {query, product: {title: product}, other_products: others.map(t => ({title: t})),
+    clicks, orders, cpc: +$("cpc").value || 0.01, price: +$("price").value || 1,
+    margin: (+$("margin").value || 35) / 100, account_cvr: (+$("cvr").value || 10) / 100, model: MODEL};
+  try {
+    const [dr, pr] = await Promise.all([
+      fetch("/decide", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)}),
+      fetch("/predict", {method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({model: MODEL, query, products: [product, ...others].map(t => ({title: t}))})}),
+    ]);
+    if (my !== seq) return;
+    if (!dr.ok || !pr.ok) throw new Error((await (dr.ok ? pr : dr).json()).detail || "request failed");
+    const d = await dr.json(), p = await pr.json();
+    const [kind, head, text] = explain(d);
+    v.className = "verdict v-" + kind;
+    v.innerHTML = `<div class="tag">${{keep: "Keep", block: "Block", review: "Review"}[kind]}</div><div class="big">${head}</div><p>${text}</p>`;
+    const e = d.economics;
+    $("s_spend").textContent = money(e.spend);
+    $("s_profit").textContent = money(e.contribution);
+    $("s_profit").style.color = e.contribution < 0 ? "var(--block)" : "var(--keep)";
+    const need = Math.max(1, Math.floor(1 / Math.max(e.breakeven_cvr, 1e-6)));
+    const c = +$("clicks").value || 0, o = +$("orders").value || 0;
+    const perSale = (+$("price").value || 0) * (+$("margin").value || 0) / 100;
+    $("s_breakeven").textContent = e.breakeven_cvr >= 1 ? "never" : `1 sale in ${need} clicks`;
+    $("s_est").textContent = c === 0 ? "no clicks yet" : `${o} sale${o === 1 ? "" : "s"} in ${c} clicks`;
+    $("plain").innerHTML = `Each click costs <b>${money(+$("cpc").value || 0)}</b> and each sale earns <b>${money(perSale)}</b> profit. `
+      + (e.breakeven_cvr >= 1 ? "Even if every click bought, it couldn't pay for itself." : `So at least <b>1 in ${need}</b> clicks must buy for this search to pay for itself.`);
+    const early = (+$("clicks").value || 0) < d.thresholds.min_clicks;
+    $("s_p").textContent = early ? `not enough clicks yet to judge (needs at least ${d.thresholds.min_clicks})` : pct(e.p_unprofitable);
+    $("pin").style.display = early ? "none" : "block";
+    $("pin").style.left = (e.p_unprofitable * 100) + "%";
+    const names = [product, ...others];
+    const rows = p.results.map((r, i) => ({...r, name: names[i], yours: i === 0}));
+    $("products").innerHTML = rows.map(r => `
+      <div class="product">
+        <div class="top">
+          <div class="title">${esc(r.name)}${r.yours ? '<span class="yours">YOUR AD</span>' : ""}</div>
+          <span class="pill" style="background:var(--${r.label})">${LABEL[r.label]}</span>
+        </div>
+        <div class="bar">${["E", "S", "C", "I"].map(l => `<span title="${LABEL[l]} ${pct(r.probabilities[l])}" style="width:${r.probabilities[l] * 100}%;background:var(--${l})"></span>`).join("")}</div>
+        <div class="muted" style="font-size:12px;margin-top:4px">${["E", "S", "C", "I"].map(l => `${LABEL[l]} ${pct(r.probabilities[l])}`).join(" · ")}</div>
+      </div>`).join("");
+  } catch (err) {
+    if (my !== seq) return;
+    v.className = "verdict v-review";
+    v.innerHTML = `<div class="tag">Something went wrong</div><p class="error">${esc(String(err.message || err))}</p>`;
+  }
+}
+
+function esc(s) { return s.replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c])); }
+
+let MODEL = null, MODELS = [];
+const DESC = {distilbert: "best accuracy", tfidf: "fast and lightweight"};
+const SHORT = {distilbert: "DistilBERT", tfidf: "TF-IDF"};
+
+function setModel(key, rerun = true) {
+  MODEL = key;
+  document.querySelectorAll("#switch button").forEach(b => b.classList.toggle("on", b.dataset.m === key));
+  const m = MODELS.find(x => x.key === key), best = MODELS.find(x => x.key === "distilbert"), base = MODELS.find(x => x.key === "tfidf");
+  const f = x => (x && x.test_macro_f1 != null ? x.test_macro_f1.toFixed(3) : "n/a");
+  $("modelnote").innerHTML = key === "distilbert"
+    ? `Relevance model: <b>fine-tuned DistilBERT</b>, the most accurate of the six models tested (macro F1 ${f(m)} on Amazon's ESCI test set, versus ${f(base)} for TF-IDF).`
+    : `Relevance model: <b>TF-IDF + logistic regression</b>, a fast, lightweight baseline (macro F1 ${f(m)} on Amazon's ESCI test set${best && best.available !== false ? `, versus ${f(best)} for DistilBERT` : ""}). It can mislabel unusual products.`;
+  if (rerun) run();
+}
+
+async function init() {
+  SEARCHES = (await (await fetch("/scenarios")).json()).searches;
+  $("searches").innerHTML = Object.keys(SEARCHES).map(n => `<button type="button" data-s="${esc(n)}">"${esc(n)}"</button>`).join("");
+  $("examples").innerHTML = SITUATIONS.map(n => `<button type="button" data-ex="${n}">${n}</button>`).join("");
+  MODELS = await (await fetch("/models")).json();
+  $("switch").innerHTML = MODELS.map(m => `<button type="button" data-m="${m.key}" ${m.available === false ? 'disabled title="Not installed on this computer"' : ""}>${SHORT[m.key]}<small>${m.available === false ? "not installed here" : `${DESC[m.key]} · F1 ${m.test_macro_f1 != null ? m.test_macro_f1.toFixed(3) : "n/a"}`}</small></button>`).join("");
+  $("switch").addEventListener("click", e => { const b = e.target.closest("button"); if (b && !b.disabled) setModel(b.dataset.m); });
+  const def = MODELS.find(m => m.default) || MODELS.find(m => m.available !== false);
+  setModel(def.key, false);
+  load(Object.keys(SEARCHES)[0], SITUATIONS[0]);
+}
+$("searches").addEventListener("click", e => { const b = e.target.closest("button"); if (b) load(b.dataset.s, SITUATION || SITUATIONS[0]); });
+$("examples").addEventListener("click", e => { const b = e.target.closest("button"); if (b) load(SEARCH, b.dataset.ex); });
+function edited() {
+  if (!SITUATION) return;
+  SITUATION = null;
+  document.querySelectorAll("#examples button").forEach(b => b.classList.remove("active"));
+  $("scenario").innerHTML = "You changed the numbers, so the answer on the right is recalculated from what you typed.";
+}
+for (const f of fields) $(f).addEventListener("input", () => { edited(); if (f === "clicks" || f === "orders") syncSliders(); schedule(); });
+$("clicks_r").addEventListener("input", () => { edited(); $("clicks").value = $("clicks_r").value; syncSliders(); schedule(); });
+$("orders_r").addEventListener("input", () => { edited(); $("orders").value = $("orders_r").value; schedule(); });
+init();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Model card
 
-Two models matter in this project. The **research model** (DistilBERT cross-encoder) gives the best measured relevance. The **served model** (TF-IDF + logistic regression) is the one the API runs, because it needs only a CPU. All metrics are from `reports/esci/comparison_test_locked.md` (one locked-test evaluation each) and `reports/esci/calibration/test_locked.md`.
+Two models matter in this project. The **DistilBERT cross-encoder** gives the best measured relevance, and the API and demo serve it on a CPU when its checkpoint folder is present. **TF-IDF + logistic regression** is the fallback: it needs only scikit-learn and a 3.6 MB file, and it is what the Docker image runs. All metrics are from `reports/esci/comparison_test_locked.md` (one locked-test evaluation each) and `reports/esci/calibration/test_locked.md`.
 
 ## Task
 
@@ -8,7 +8,7 @@ Given a shopper's search query and a product (title, brand, color, up to 500 cha
 
 ## Models
 
-| | DistilBERT cross-encoder (research) | TF-IDF + LR (served) |
+| | DistilBERT cross-encoder (served when present) | TF-IDF + LR (fallback, Docker) |
 |---|---|---|
 | Base | `distilbert/distilbert-base-uncased` (Apache-2.0), fine-tuned as a 4-class pair classifier | scikit-learn; features listed in `src/searchguard/models/tfidf_lr.py` |
 | Training data | `train_fit`: 83,324 pairs, 4,176 queries (25% of the English small-version ESCI training queries) | same |
@@ -44,7 +44,8 @@ Intervals are query-grouped bootstrap (2,000 resamples).
 - Complement is hard: F1 0.334 (DistilBERT) and 0.142 (TF-IDF). Complement products are often misread as irrelevant, which matters because accessories can be valuable traffic.
 - One training seed. Seed-to-seed variation is not measured.
 - Trained on 25% of the training queries; scores on the full data may differ.
-- The served model scores a product partly against the other candidates sent for the same query; single-product requests score lower (dev macro F1 0.346 vs 0.368).
+- The TF-IDF model scores a product partly against the other candidates sent for the same query; single-product requests score lower (dev macro F1 0.346 vs 0.368).
+- DistilBERT's CPU latency in the API was not measured.
 - Before calibration, DistilBERT's confidence was much higher than its accuracy. Use only the calibrated probabilities.
 - The released test split combines the paper's public and private tests, so scores are not comparable with leaderboard numbers.
 - DistilBERT was still improving at epoch 3 of a pre-set 3 epochs.
