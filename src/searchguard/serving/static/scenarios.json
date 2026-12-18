@@ -1,0 +1,224 @@
+{
+  "searches": {
+    "devil helmet": {
+      "intro": "A sports-gear store advertises on Amazon.",
+      "query": "devil helmet",
+      "cpc": 1.5,
+      "margin": 35,
+      "cvr": 3,
+      "ad": {
+        "title": "Bell Qualifier DLX MIPS Devil May Care Street Helmet-2XL",
+        "short": "Bell helmet",
+        "price": 249.95
+      },
+      "wrong": {
+        "title": "Venum \"Challenger\" Mouthguard, Red Devil",
+        "short": "\"Red Devil\" mouthguard",
+        "price": 24.99,
+        "why": "The word \"devil\" matches, but a mouthguard isn't a helmet."
+      },
+      "others": [
+        "Bell Qualifier DLX MIPS Devil May Care Street Helmet-XL",
+        "Schutt NCAA Arizona State Sun Devils Mini Authentic XP Football Helmet"
+      ],
+      "situations": {
+        "Proven winner": {
+          "clicks": 120,
+          "orders": 6,
+          "expected": "keep"
+        },
+        "Too early to tell": {
+          "clicks": 3,
+          "orders": 0,
+          "expected": "keep"
+        },
+        "Relevant but not selling": {
+          "clicks": 200,
+          "orders": 0,
+          "expected": "human_review"
+        },
+        "Wasting money": {
+          "clicks": 90,
+          "orders": 0,
+          "expected": "exclude_exact_match_negative"
+        }
+      }
+    },
+    "camo hat for toddler boy": {
+      "intro": "A kids' clothing store advertises on Amazon.",
+      "query": "camo hat for toddler boy",
+      "cpc": 0.6,
+      "margin": 35,
+      "cvr": 3,
+      "ad": {
+        "title": "Fox Racing Kids' Big Boys' Youth Flex 45 Flexfit HAT, Camo, One Size",
+        "short": "Fox Racing camo hat",
+        "price": 24.95
+      },
+      "wrong": {
+        "title": "John Deere Boys' 53080407BK00, Black, One Size",
+        "short": "black John Deere cap",
+        "price": 19.99,
+        "why": "It's a boys' cap, but it's plain black, not camo."
+      },
+      "others": [
+        "John Deere Boys' Bucket Hat, Camo, Toddler",
+        "John Deere unisex-child Baseball Cap, Camo, Youth US"
+      ],
+      "situations": {
+        "Proven winner": {
+          "clicks": 120,
+          "orders": 18,
+          "expected": "keep"
+        },
+        "Too early to tell": {
+          "clicks": 3,
+          "orders": 0,
+          "expected": "keep"
+        },
+        "Relevant but not selling": {
+          "clicks": 90,
+          "orders": 0,
+          "expected": "human_review"
+        },
+        "Wasting money": {
+          "clicks": 90,
+          "orders": 0,
+          "expected": "exclude_exact_match_negative"
+        }
+      }
+    },
+    "cacao beans": {
+      "intro": "A food and cooking shop advertises on Amazon.",
+      "query": "cacao beans",
+      "cpc": 0.5,
+      "margin": 35,
+      "cvr": 3,
+      "ad": {
+        "title": "Yupik Organic Raw Cacao Beans, 2.2lb, Non-GMO, Vegan, Gluten-Free",
+        "short": "Yupik cacao beans",
+        "price": 29.99
+      },
+      "wrong": {
+        "title": "Brad Makes Chocolate: Part 2",
+        "short": "\"Brad Makes Chocolate\" video",
+        "price": 3.99,
+        "why": "It's a chocolate-making video, not cacao beans."
+      },
+      "others": [
+        "Hawaiian 10 Cacao Theobroma Cocoa Seeds Beans",
+        "3 lbs BOLIVIA ABC ORGANIC WALIKEEWA RAW CACAO/COCOA BEANS"
+      ],
+      "situations": {
+        "Proven winner": {
+          "clicks": 120,
+          "orders": 13,
+          "expected": "keep"
+        },
+        "Too early to tell": {
+          "clicks": 3,
+          "orders": 0,
+          "expected": "keep"
+        },
+        "Relevant but not selling": {
+          "clicks": 90,
+          "orders": 0,
+          "expected": "human_review"
+        },
+        "Wasting money": {
+          "clicks": 90,
+          "orders": 0,
+          "expected": "exclude_exact_match_negative"
+        }
+      }
+    },
+    "the prose reader 11th edition": {
+      "intro": "A bookstore advertises on Amazon.",
+      "query": "the prose reader 11th edition",
+      "cpc": 0.8,
+      "margin": 35,
+      "cvr": 3,
+      "ad": {
+        "title": "The Prose Reader: Essays for Thinking, Reading, and Writing (11th Edition)",
+        "short": "Prose Reader textbook",
+        "price": 79.99
+      },
+      "wrong": {
+        "title": "The Wolf in the Whale",
+        "short": "\"The Wolf in the Whale\" novel",
+        "price": 17.99,
+        "why": "It's a book, but not the textbook the shopper wants."
+      },
+      "others": [
+        "Red War (Mitch Rapp Book 17)",
+        "Kill Shot: An American Assassin Thriller"
+      ],
+      "situations": {
+        "Proven winner": {
+          "clicks": 120,
+          "orders": 9,
+          "expected": "keep"
+        },
+        "Too early to tell": {
+          "clicks": 3,
+          "orders": 0,
+          "expected": "keep"
+        },
+        "Relevant but not selling": {
+          "clicks": 90,
+          "orders": 0,
+          "expected": "human_review"
+        },
+        "Wasting money": {
+          "clicks": 90,
+          "orders": 0,
+          "expected": "exclude_exact_match_negative"
+        }
+      }
+    },
+    "jeep hoodies for men": {
+      "intro": "A men's clothing store advertises on Amazon.",
+      "query": "jeep hoodies for men",
+      "cpc": 0.7,
+      "margin": 35,
+      "cvr": 3,
+      "ad": {
+        "title": "Detroit Shirt Company Mens Jeep Text Triblend Hooded T-Shirt - Grey (XL)",
+        "short": "Jeep hooded shirt",
+        "price": 29.99
+      },
+      "wrong": {
+        "title": "Dion Wear American Warrior Flag Skull Mens T-Shirt, Red, Large",
+        "short": "skull T-shirt",
+        "price": 19.99,
+        "why": "It's a men's top, but it has nothing to do with Jeep."
+      },
+      "others": [
+        "Jeep with Sleeve Print Hoodie Pullover Hoodie Cars Unisex Sweatshirt White",
+        "Jeep Hoodie Motocross Wrangler Cherokee Cars Jeep Beer Pullover Sweatshirt Red"
+      ],
+      "situations": {
+        "Proven winner": {
+          "clicks": 120,
+          "orders": 17,
+          "expected": "keep"
+        },
+        "Too early to tell": {
+          "clicks": 3,
+          "orders": 0,
+          "expected": "keep"
+        },
+        "Relevant but not selling": {
+          "clicks": 90,
+          "orders": 0,
+          "expected": "human_review"
+        },
+        "Wasting money": {
+          "clicks": 90,
+          "orders": 0,
+          "expected": "exclude_exact_match_negative"
+        }
+      }
+    }
+  }
+}

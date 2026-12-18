@@ -13,7 +13,7 @@ Every number below comes from a generated report in this repository (source in b
 
 ## Machine Learning Engineer
 
-- Built a FastAPI relevance and decision-support service (single, batch-CSV and decision endpoints, with input validation, reason codes and model versioning), plus a Dockerfile and 57 automated tests (41 run in GitHub Actions CI, which has no copy of the 1.1 GB dataset). *[tests/, .github/workflows/ci.yml]*
+- Built a FastAPI relevance and decision-support service with an interactive browser demo (single, batch-CSV and decision endpoints, with input validation, reason codes and model versioning), plus a Dockerfile and 59 automated tests (43 run in GitHub Actions CI, which has no copy of the 1.1 GB dataset). *[tests/, .github/workflows/ci.yml]*
 - Measured CPU inference at 7.3 ms median for one query–product pair and 14.5 ms for a 20-product query. The served model reproduces the training pipeline's probabilities exactly. *[serving/model_meta.json]*
 - Built PSI-based drift monitoring and validated it on four deliberate shifts: no false alarm on unshifted data, and every injected shift detected. *[monitoring/drift_validation.md]*
 - Enforced one-shot evaluation of a locked test set through a run registry and a code-level lock on the test split. *[run_registry.jsonl, esci/data.py]*
