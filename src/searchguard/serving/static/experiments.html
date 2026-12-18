@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SearchGuard: Experiments & Results</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #fff; --ink: #191919; --muted: #666; --line: #e4e2dc; --grid: #e7e7e7; --axis: #c2c2c2;
+    --s1: #257de0; --s1-strong: #1757ac; --s1-soft: #9dc8f7; --accent: #2b59c3;
+    --real: #e5f3ec; --real-ink: #1f7a4d; --sim: #fdf2dc; --sim-ink: #9a6200;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 48px; }
+  nav { display: flex; gap: 18px; font-size: 14px; margin-bottom: 10px; }
+  nav a { color: var(--accent); text-decoration: none; } nav a:hover { text-decoration: underline; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 34px 0 6px; }
+  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+  p.lead { color: var(--muted); margin: 0 0 14px; max-width: 820px; }
+  .prov { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0 6px; }
+  @media (max-width: 800px) { .prov { grid-template-columns: 1fr; } .two { grid-template-columns: 1fr !important; } }
+  .prov div { border-radius: 12px; padding: 14px 16px; font-size: 14px; }
+  .prov .real { background: var(--real); border: 1px solid #c4e3d3; } .prov .real b { color: var(--real-ink); }
+  .prov .sim { background: var(--sim); border: 1px solid #f0dca9; } .prov .sim b { color: var(--sim-ink); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; vertical-align: 3px; margin-left: 8px; }
+  .tag.real { background: var(--real); color: var(--real-ink); } .tag.sim { background: var(--sim); color: var(--sim-ink); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-top: 14px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .two .card { margin-top: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--grid); text-align: right; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+  th:first-child, td:first-child { text-align: left; }
+  tr.hl td { font-weight: 650; background: #f3f7fd; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; padding: 3px; gap: 3px; background: #fff; margin-bottom: 12px; }
+  .seg button { border: 0; background: transparent; border-radius: 6px; padding: 5px 12px; font: inherit; font-size: 13.5px; cursor: pointer; }
+  .seg button.on { background: var(--accent); color: #fff; }
+  /* bar chart */
+  .bars { position: relative; }
+  .brow { display: grid; grid-template-columns: 300px 1fr 130px; align-items: center; gap: 10px; height: 30px; }
+  .brow .name { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brow .val { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .brow.hl .name, .brow.hl .val { font-weight: 700; color: var(--ink); }
+  .plot { position: relative; height: 100%; }
+  .plot .grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--grid); }
+  .plot .zero { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--axis); }
+  .plot .bar { position: absolute; top: 8px; height: 14px; background: var(--s1); border-radius: 0 4px 4px 0; }
+  .plot .bar.neg { border-radius: 4px 0 0 4px; }
+  .plot .bar.strong { background: var(--s1-strong); }
+  .plot .bar.ref { background: var(--s1-soft); }
+  .plot .wh { position: absolute; top: 14px; height: 2px; background: #666; }
+  .plot .wh::before, .plot .wh::after { content: ""; position: absolute; top: -4px; width: 2px; height: 10px; background: #666; }
+  .plot .wh::before { left: 0; } .plot .wh::after { right: 0; }
+  .plot .hit { position: absolute; inset: 0; cursor: default; }
+  .axis { display: grid; grid-template-columns: 300px 1fr 130px; gap: 10px; }
+  .axis .ticks { position: relative; height: 18px; font-size: 11.5px; color: var(--muted); }
+  .axis .ticks span { position: absolute; transform: translateX(-50%); }
+  #tip { position: fixed; pointer-events: none; background: #191919; color: #fff; font-size: 12.5px; padding: 7px 10px; border-radius: 6px; max-width: 320px; display: none; z-index: 10; line-height: 1.4; }
+  /* heatmap */
+  table.cm td { text-align: center; color: var(--ink); }
+  table.cm td.dark { color: #fff; }
+  ul.find { margin: 6px 0 0; padding-left: 20px; } ul.find li { margin: 6px 0; }
+  .neg-find { color: #9a3b12; font-weight: 600; }
+  footer { margin-top: 36px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--accent); }
+  .err { color: #b3261e; font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="tip"></div>
+<div class="wrap">
+  <nav><a href="/">← Interactive demo</a><a href="https://github.com/nithinrreddy/retail-search-term-intelligence">Source code</a></nav>
+  <h1>Experiments & Results</h1>
+  <p class="lead">Two separate kinds of evidence, never mixed: how well the models judge relevance on real, human-labelled Amazon data, and how decision policies behave in a simulator whose money figures are made up.</p>
+  <div class="prov">
+    <div class="real"><b>Part A · Real data.</b> Amazon's ESCI dataset: real searches, real products, human relevance labels. Each model was scored once on a locked test set of <span id="nPairs">…</span> pairs that was never used for tuning.</div>
+    <div class="sim"><b>Part B · Simulated.</b> Clicks, orders, prices and costs are generated by a simulator from stated assumptions. Dollar figures show how policies compare under those assumptions; <b>they are not real advertising savings.</b></div>
+  </div>
+  <div id="err"></div>
+
+  <h2>Part A · Does the model understand relevance? <span class="tag real">Real data</span></h2>
+  <p class="lead">Macro F1 averages the F1 score of the four classes equally, so the rare Complement class counts as much as Exact. Bars show the score; whiskers show the 95% bootstrap interval.</p>
+  <div class="card">
+    <h3>Macro F1 on the locked test set</h3>
+    <div class="bars" id="modelBars"></div>
+    <p class="muted" id="modelNote"></p>
+  </div>
+  <div class="card">
+    <h3>All models (table view)</h3>
+    <table id="modelTable"></table>
+  </div>
+
+  <div class="two" style="margin-top:14px">
+    <div class="card">
+      <h3>Per class</h3>
+      <div class="seg" id="pcSeg"></div>
+      <table id="pcTable"></table>
+      <p class="muted">Precision: of the pairs the model put in this class, how many truly belong. Recall: of the pairs truly in this class, how many the model found.</p>
+    </div>
+    <div class="card">
+      <h3>Confusion matrix (share of each human label)</h3>
+      <div class="seg" id="cmSeg"></div>
+      <table class="cm" id="cmTable"></table>
+      <p class="muted">Rows are the human label, columns the prediction; each row sums to 100%. The diagonal is "right". Darker = larger share.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Calibration: are the probabilities honest?</h3>
+    <table id="calTable"></table>
+    <p class="muted">ECE is the average gap between how confident the model says it is and how often it is right (lower is better). Temperature scaling divides the scores by one number fitted on a separate split; it changes confidence but never the predicted class. The always-guess-the-commonest-class baseline has the lowest uncalibrated ECE of all and is useless: honest probabilities are necessary, not sufficient.</p>
+  </div>
+
+  <h2>Part B · Which blocking policy works? <span class="tag sim">Simulated</span></h2>
+  <p class="lead" id="simLead"></p>
+  <div class="seg" id="scSeg"></div>
+  <p class="muted" id="scDesc" style="margin-top:-4px"></p>
+  <div class="card">
+    <h3>Simulated profit compared with never blocking (mean, middle 95% of worlds)</h3>
+    <div class="bars" id="polBars"></div>
+    <p class="muted">Each world: every policy sees the same 4 weeks of history and is scored on the next 4 weeks, which it never saw. Differences are paired: both policies face the same world.</p>
+  </div>
+  <div class="card">
+    <h3>All requested metrics (mean [middle 95% of worlds])</h3>
+    <table id="polTable"></table>
+    <p class="muted"><b>Wasted spend:</b> money spent on kept terms that truly lose money. <b>Profitable sales missed:</b> orders from profitable terms that the policy blocked. <b>Wrong-block rate:</b> share of blocks that hit a profitable term (read it with the number of blocks). Absolute intervals overlap because worlds differ in size; compare policies with the paired chart above.</p>
+  </div>
+  <div class="card">
+    <h3>What this shows, including what did not work</h3>
+    <ul class="find" id="findings"></ul>
+  </div>
+  <div class="card">
+    <h3>Threshold sensitivity (one threshold changed at a time, 50 worlds)</h3>
+    <div class="seg" id="thSeg"></div>
+    <table id="thTable"></table>
+    <p class="muted">Each cell: profit compared with never blocking [middle 95% of worlds], then profitable terms wrongly blocked, then reviews. The thresholds were fixed before the first simulation run; this table shows what changing them would do, and none was re-tuned after seeing it.</p>
+  </div>
+
+  <footer>
+    Full reports in the repository: <code>reports/results_summary.md</code> (real data), <code>reports/simulation/policy_comparison.md</code> (simulation), <code>docs/decision_policy.md</code> (maths and thresholds), <code>docs/demo_examples.md</code> (how demo examples were chosen).
+  </footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const NAMES = {E: "Exact", S: "Substitute", C: "Complement", I: "Irrelevant"};
+const SCEN = {aligned: "Aligned: relevant products also convert better (the link the project hopes for).",
+              weak: "Weak link: relevance barely changes conversion rates.",
+              divergent: "Divergent: 20% of exact matches are browsing searches that rarely buy, so relevance and profit partly disagree."};
+let D = null;
+const tip = $("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+function hideTip() { tip.style.display = "none"; }
+const f3 = x => x.toFixed(3), money = x => (x < 0 ? "−$" : "$") + Math.abs(Math.round(x)).toLocaleString("en-US");
+const signed = x => (x < 0 ? "−" : "+") + "$" + Math.abs(Math.round(x)).toLocaleString("en-US");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+
+function seg(id, options, onPick, initial) {
+  $(id).innerHTML = options.map(([k, label]) => `<button type="button" data-k="${k}">${label}</button>`).join("");
+  const set = k => { [...$(id).children].forEach(b => b.classList.toggle("on", b.dataset.k === k)); onPick(k); };
+  $(id).onclick = e => { const b = e.target.closest("button"); if (b) set(b.dataset.k); };
+  set(initial);
+}
+
+// Horizontal bars with interval whiskers. rows: {name, v, lo, hi, cls, tip}
+function bars(el, rows, lo, hi, ticks, fmt) {
+  const x = v => ((v - lo) / (hi - lo)) * 100;
+  const z = x(Math.max(lo, Math.min(0, hi)));
+  let h = rows.map((r, i) => {
+    const a = x(Math.min(r.v, 0 > lo ? 0 : lo)), b = x(Math.max(r.v, 0 > lo ? 0 : lo));
+    const left = r.v >= 0 || lo >= 0 ? (lo >= 0 ? 0 : z) : x(r.v), width = lo >= 0 ? x(r.v) : Math.abs(x(r.v) - z);
+    return `<div class="brow ${r.cls === "strong" ? "hl" : ""}"><div class="name" title="${esc(r.name)}">${esc(r.name)}</div>
+      <div class="plot">${ticks.map(t => `<div class="grid" style="left:${x(t)}%"></div>`).join("")}${lo < 0 ? `<div class="zero" style="left:${z}%"></div>` : ""}
+        <div class="bar ${r.cls || ""} ${r.v < 0 ? "neg" : ""}" style="left:${left}%;width:${Math.max(width, 0.4)}%"></div>
+        ${r.lo != null ? `<div class="wh" style="left:${x(r.lo)}%;width:${x(r.hi) - x(r.lo)}%"></div>` : ""}
+        <div class="hit" data-i="${i}"></div></div>
+      <div class="val">${fmt(r.v)}</div></div>`;
+  }).join("");
+  h += `<div class="axis"><div></div><div class="ticks">${ticks.map(t => `<span style="left:${x(t)}%">${fmt(t)}</span>`).join("")}</div><div></div></div>`;
+  el.innerHTML = h;
+  el.querySelectorAll(".hit").forEach(hb => {
+    hb.onmousemove = e => showTip(e, rows[+hb.dataset.i].tip); hb.onmouseleave = hideTip;
+  });
+}
+
+function partA() {
+  const E = D.esci;
+  $("nPairs").textContent = E.test_pairs.toLocaleString("en-US");
+  const ms = [...E.models].sort((a, b) => a.macro_f1.point - b.macro_f1.point);
+  bars($("modelBars"), ms.map(m => ({name: m.name, v: m.macro_f1.point, lo: m.macro_f1.ci95[0], hi: m.macro_f1.ci95[1],
+      cls: m.key === "cross_encoder" ? "strong" : "",
+      tip: `<b>${esc(m.name)}</b><br>Macro F1 ${f3(m.macro_f1.point)} [${f3(m.macro_f1.ci95[0])}, ${f3(m.macro_f1.ci95[1])}]<br>Accuracy ${f3(m.accuracy)} · nDCG ${f3(m.ndcg.point)}`})),
+    0, 0.5, [0, 0.1, 0.2, 0.3, 0.4, 0.5], v => v.toFixed(v === 0 ? 0 : (v * 10 % 1 === 0 ? 1 : 3)));
+  const d = E.paired["cross_encoder minus tfidf_lr"].macro_f1;
+  $("modelNote").innerHTML = `DistilBERT minus TF-IDF + LR, paired over the same test queries: <b>${d.point >= 0 ? "+" : ""}${d.point.toFixed(3)}</b> [${d.ci95[0].toFixed(3)}, ${d.ci95[1].toFixed(3)}]. Off-the-shelf sentence embeddings scored below plain TF-IDF.`;
+  $("modelTable").innerHTML = `<tr><th>Model</th><th>Macro F1 [95% CI]</th><th>Accuracy</th><th>nDCG</th><th>Brier</th><th>ECE</th></tr>` +
+    [...E.models].sort((a, b) => b.macro_f1.point - a.macro_f1.point).map(m => `<tr class="${m.key === "cross_encoder" ? "hl" : ""}"><td>${esc(m.name)}</td><td>${f3(m.macro_f1.point)} [${f3(m.macro_f1.ci95[0])}, ${f3(m.macro_f1.ci95[1])}]</td><td>${f3(m.accuracy)}</td><td>${f3(m.ndcg.point)}</td><td>${f3(m.brier)}</td><td>${f3(m.ece)}</td></tr>`).join("") +
+    `<tr><td colspan="6" class="muted" style="text-align:left">Brier and ECE here are before calibration; see the calibration table below.</td></tr>`;
+  const MK = [["cross_encoder", "DistilBERT"], ["tfidf_lr", "TF-IDF + LR"]];
+  seg("pcSeg", MK, k => {
+    $("pcTable").innerHTML = `<tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th><th>Test pairs</th></tr>` +
+      E.per_class[k].map(c => `<tr><td>${c.name}</td><td>${f3(c.precision)}</td><td>${f3(c.recall)}</td><td>${f3(c.f1)}</td><td>${c.support.toLocaleString("en-US")}</td></tr>`).join("");
+  }, "cross_encoder");
+  const ramp = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac"];
+  seg("cmSeg", MK, k => {
+    const cm = E.confusion[k], L = ["E", "S", "C", "I"];
+    $("cmTable").innerHTML = `<tr><th>Human ↓ / Predicted →</th>${L.map(l => `<th style="text-align:center">${NAMES[l]}</th>`).join("")}</tr>` +
+      cm.row_share.map((row, i) => `<tr><td><b>${NAMES[L[i]]}</b> <span class="muted">(${cm.counts[i].reduce((a, b) => a + b, 0).toLocaleString("en-US")})</span></td>` +
+        row.map((v, j) => { const s = Math.min(5, Math.floor(v / 0.12)); return `<td class="${s >= 3 ? "dark" : ""}" style="background:${ramp[s]}${i === j ? ";font-weight:700" : ""}" title="${cm.counts[i][j].toLocaleString("en-US")} pairs">${(v * 100).toFixed(1)}%</td>`; }).join("") + "</tr>").join("");
+  }, "cross_encoder");
+  $("calTable").innerHTML = `<tr><th>Model</th><th>Temperature T</th><th>ECE before → after</th><th>Change in ECE [95% CI]</th><th>Brier before → after</th><th>Predictions changed?</th></tr>` +
+    E.calibration.map(c => `<tr class="${c.key === "cross_encoder" ? "hl" : ""}"><td>${esc(c.name)}</td><td>${f3(c.temperature)}</td><td>${f3(c.ece_before.point)} → ${f3(c.ece_after.point)}</td><td>${c.ece_change.point >= 0 ? "+" : ""}${f3(c.ece_change.point)} [${f3(c.ece_change.ci95[0])}, ${f3(c.ece_change.ci95[1])}]</td><td>${f3(c.brier_before.point)} → ${f3(c.brier_after.point)}</td><td>${c.predictions_unchanged ? "No (verified)" : "Yes"}</td></tr>`).join("");
+}
+
+function partB() {
+  const S = D.simulation;
+  $("simLead").innerHTML = `${S.terms.toLocaleString("en-US")} search terms (real ESCI dev pairs) get made-up traffic, prices and conversion rates in ${S.worlds} random worlds per scenario. Policies see ${S.history_weeks} weeks of history and are scored on the next ${S.scoring_weeks}. The simulated reviewer costs $${S.review_cost.toFixed(2)} per term, can check at most ${Math.round(S.review_budget_share * 100)}% of terms, and is assumed to always be right (a best case).`;
+  seg("scSeg", [["aligned", "Aligned"], ["weak", "Weak link"], ["divergent", "Divergent"]], sc => {
+    $("scDesc").textContent = SCEN[sc];
+    const rows = S.scenarios[sc];
+    const vals = rows.flatMap(r => [r.minus_never_block.mean, ...(r.minus_never_block.ci95_over_trials || [])]);
+    const lo = Math.min(0, Math.floor(Math.min(...vals) / 5000) * 5000), hi = Math.ceil(Math.max(...vals) / 5000) * 5000;
+    const ticks = []; for (let t = lo; t <= hi; t += 5000) ticks.push(t);
+    bars($("polBars"), rows.filter(r => r.family !== "1").map(r => ({name: r.label, v: r.minus_never_block.mean,
+        lo: r.minus_never_block.ci95_over_trials[0], hi: r.minus_never_block.ci95_over_trials[1],
+        cls: r.key === "Risk-aware + human review" ? "strong" : r.family === "ref" ? "ref" : "",
+        tip: `<b>${esc(r.label)}</b><br>Profit vs never blocking: ${signed(r.minus_never_block.mean)}<br>Middle 95% of worlds: ${signed(r.minus_never_block.ci95_over_trials[0])} to ${signed(r.minus_never_block.ci95_over_trials[1])}<br>Better than never blocking in ${Math.round(r.minus_never_block.share_of_trials_better * 100)}% of worlds`})),
+      lo, hi, ticks, v => signed(v));
+    const ab = (a, k, f) => a[k].mean == null ? "n/a (no blocks)" : `${f(a[k].mean)} <span class="muted">[${f(a[k].ci95_over_trials[0])}, ${f(a[k].ci95_over_trials[1])}]</span>`;
+    const pct = v => (v * 100).toFixed(1) + "%", n0 = v => Math.round(v).toLocaleString("en-US"), n1 = v => v.toFixed(1);
+    $("polTable").innerHTML = `<tr><th>Policy</th><th>Type</th><th>Simulated profit</th><th>Wasted spend</th><th>Profitable sales missed</th><th>Wrong-block rate</th><th>Blocks</th><th>Reviews</th></tr>` +
+      rows.map(r => { const a = r.absolute; return `<tr class="${r.key === "Risk-aware + human review" ? "hl" : ""}"><td>${esc(r.label)}</td><td>${{"1": "never block", "2": "relevance only", "3": "financial only", "4": "combined", "ref": "reference"}[r.family]}</td><td>${ab(a, "net_utility", money)}</td><td>${ab(a, "wasted_spend", money)}</td><td>${ab(a, "missed_profitable_orders", n1)}</td><td>${ab(a, "incorrect_block_rate", pct)}</td><td>${n0(a.auto_excluded_terms.mean)}</td><td>${n0(a.reviewed_terms.mean)}</td></tr>`; }).join("");
+    const g = k => rows.find(r => r.key === k), rp = S.relevance_prior_minus_pooled_prior[sc];
+    const sg = g("Risk-aware + human review"), fin = g("Bayesian CVR, pooled prior (no relevance model)"), relc = g("Relevance-only (calibrated P(I) >= 0.5)"), perf = g("Performance rule (>= 10 clicks, 0 orders)");
+    $("findings").innerHTML = [
+      `<span class="neg-find">Relevance alone does not pay.</span> Blocking terms that the calibrated model thinks are irrelevant changed profit by ${signed(relc.minus_never_block.mean)} [${signed(relc.minus_never_block.ci95_over_trials[0])}, ${signed(relc.minus_never_block.ci95_over_trials[1])}] versus never blocking, and missed ${n1(relc.absolute.missed_profitable_orders.mean)} profitable sales per world.`,
+      `Careful statistics on the term's own clicks and orders do pay: the Bayesian financial-only policy gained ${signed(fin.minus_never_block.mean)}, against ${signed(perf.minus_never_block.mean)} for the common "10 clicks, no orders" rule.`,
+      `<span class="neg-find">The relevance model adds no measurable profit</span> on top of that: giving the Bayesian prior the model's relevance changed profit by ${signed(rp.mean)} [${signed(rp.ci95_over_trials[0])}, ${signed(rp.ci95_over_trials[1])}].`,
+      `Where relevance does help is <b>protection</b>: SearchGuard sends likely-relevant losing terms to a person instead of blocking them. Profitable sales missed fall from ${n1(fin.absolute.missed_profitable_orders.mean)} to ${n1(sg.absolute.missed_profitable_orders.mean)} per world, at the cost of about ${n0(sg.absolute.reviewed_terms.mean)} reviews.`,
+      `<span class="neg-find">Best-case assumption:</span> the simulated reviewer never makes a mistake, so the review policy's wasted-spend and missed-sales numbers are optimistic.`
+    ].map(x => `<li>${x}</li>`).join("");
+    renderThresholds(sc);
+  }, "aligned");
+}
+
+let TH_POLICY = "Risk-aware + human review", TH_SC = "aligned";
+function renderThresholds(sc) {
+  if (sc) TH_SC = sc;
+  const T = D.simulation.threshold_sensitivity;
+  $("thTable").innerHTML = `<tr><th>Setting</th>${Object.keys(T["baseline (config values)"]).map(s => `<th>${s}</th>`).join("")}</tr>` +
+    Object.entries(T).map(([name, d]) => `<tr class="${name.startsWith("baseline") ? "hl" : ""}"><td>${esc(name)}</td>` +
+      Object.values(d).map(v => { const p = v[TH_POLICY]; return `<td>${signed(p.minus_no_exclusion)} <span class="muted">[${signed(p.ci95[0])}, ${signed(p.ci95[1])}]</span><br><span class="muted">${p.wrongly_excluded_valuable_terms.toFixed(1)} wrong · ${Math.round(p.reviewed_terms)} reviews</span></td>`; }).join("") + "</tr>").join("");
+}
+
+(async () => {
+  try {
+    const r = await fetch("/experiments/data");
+    if (!r.ok) throw new Error((await r.json()).detail);
+    D = await r.json();
+    partA(); partB();
+    seg("thSeg", [["Risk-aware + human review", "SearchGuard (with review)"], ["Calibrated cost-sensitive (Bayesian CVR)", "Combined, no review"], ["Bayesian CVR, pooled prior (no relevance model)", "Financial only (Bayesian)"]],
+        k => { TH_POLICY = k; renderThresholds(); }, TH_POLICY);
+  } catch (e) { $("err").innerHTML = `<p class="err">Could not load results: ${esc(e.message)}</p>`; }
+})();
+</script>
+</body>
+</html>

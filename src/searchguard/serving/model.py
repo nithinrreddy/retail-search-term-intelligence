@@ -94,12 +94,12 @@ def relevance_reason(cal: np.ndarray) -> np.ndarray:
 
 
 def _test_macro_f1(key: str) -> float | None:
-    """Locked-test macro F1 from the committed report (None where reports are absent, e.g. in Docker)."""
+    """Locked-test macro F1 from the committed results summary (shipped in Docker and the Space too)."""
     try:
         import json
-        c = json.load(open(REPORTS / "esci" / "comparison_test_locked.json"))
-        return round(float(c["models"][key]["classification"]["macro_f1"]), 3)
-    except (OSError, KeyError, ValueError):
+        r = json.load(open(REPORTS / "results_summary.json"))
+        return round(float(next(m["macro_f1"]["point"] for m in r["models"] if m["key"] == key)), 3)
+    except (OSError, StopIteration, KeyError, ValueError):
         return None
 
 
@@ -112,12 +112,22 @@ class DistilBertServed:
         from searchguard.calibration.methods import TemperatureScaling
         from searchguard.models import cross_encoder
 
-        if not (Path(model_dir) / "config.json").exists():
-            raise FileNotFoundError(f"no DistilBERT checkpoint (config.json) in {model_dir}")
+        d = Path(model_dir)
+        missing = [f for f in ["config.json", "tokenizer_config.json"] if not (d / f).exists()]
+        if not any((d / f).exists() for f in ["model.safetensors", "pytorch_model.bin"]):
+            missing.append("model.safetensors")
+        if not any((d / f).exists() for f in ["tokenizer.json", "vocab.txt"]):
+            missing.append("tokenizer.json")
+        if missing:
+            raise FileNotFoundError(f"DistilBERT checkpoint in {d} is missing: {', '.join(missing)}")
         self._ce, self._torch = cross_encoder, torch
         self.device = torch.device("cpu")
         torch.set_num_threads(max(1, torch.get_num_threads()))
         self.model, self.tok = cross_encoder.load(str(model_dir), self.device)
+        # Self-test: the uncased model was trained on lowercased text. If the tokenizer stopped lowercasing
+        # (e.g. a tokenizer built from vocab_file under transformers 5), every capitalised word would become [UNK].
+        if self.tok("Red Onions")["input_ids"] != self.tok("red onions")["input_ids"]:
+            raise RuntimeError("tokenizer does not lowercase input; the uncased DistilBERT checkpoint would be fed wrong tokens")
         self.calibrator = TemperatureScaling()
         self.calibrator.T = float(temperature)
         self.max_length, self.batch_size = max_length, batch_size

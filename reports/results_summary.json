@@ -1,0 +1,554 @@
+{
+  "source": [
+    "reports/esci/comparison_test_locked.json",
+    "reports/esci/calibration/test_locked.json"
+  ],
+  "test_pairs": 181701,
+  "test_queries": 8956,
+  "bootstrap": {
+    "unit": "query",
+    "resamples": 2000
+  },
+  "models": [
+    {
+      "key": "majority",
+      "name": "Majority class",
+      "macro_f1": {
+        "point": 0.1525,
+        "ci95": [
+          0.1511,
+          0.1538
+        ]
+      },
+      "accuracy": 0.4387,
+      "ndcg": {
+        "point": 0.7551,
+        "ci95": [
+          0.7516,
+          0.7586
+        ]
+      },
+      "brier": 0.6554,
+      "ece": 0.0159
+    },
+    {
+      "key": "keyword",
+      "name": "Keyword overlap",
+      "macro_f1": {
+        "point": 0.2824,
+        "ci95": [
+          0.2782,
+          0.2868
+        ]
+      },
+      "accuracy": 0.3425,
+      "ndcg": {
+        "point": 0.8112,
+        "ci95": [
+          0.808,
+          0.8144
+        ]
+      },
+      "brier": 0.7314,
+      "ece": 0.0548
+    },
+    {
+      "key": "bm25",
+      "name": "BM25",
+      "macro_f1": {
+        "point": 0.3105,
+        "ci95": [
+          0.3064,
+          0.3147
+        ]
+      },
+      "accuracy": 0.4074,
+      "ndcg": {
+        "point": 0.8181,
+        "ci95": [
+          0.8149,
+          0.8213
+        ]
+      },
+      "brier": 0.7276,
+      "ece": 0.082
+    },
+    {
+      "key": "tfidf_lr",
+      "name": "TF-IDF + LR",
+      "macro_f1": {
+        "point": 0.3689,
+        "ci95": [
+          0.3632,
+          0.375
+        ]
+      },
+      "accuracy": 0.4434,
+      "ndcg": {
+        "point": 0.835,
+        "ci95": [
+          0.8318,
+          0.8381
+        ]
+      },
+      "brier": 0.6685,
+      "ece": 0.0335
+    },
+    {
+      "key": "bi_encoder",
+      "name": "Sentence embeddings + LR",
+      "macro_f1": {
+        "point": 0.3566,
+        "ci95": [
+          0.3515,
+          0.3616
+        ]
+      },
+      "accuracy": 0.3959,
+      "ndcg": {
+        "point": 0.81,
+        "ci95": [
+          0.8068,
+          0.8132
+        ]
+      },
+      "brier": 0.7305,
+      "ece": 0.1444
+    },
+    {
+      "key": "cross_encoder",
+      "name": "DistilBERT cross-encoder",
+      "macro_f1": {
+        "point": 0.4637,
+        "ci95": [
+          0.4573,
+          0.4703
+        ]
+      },
+      "accuracy": 0.5177,
+      "ndcg": {
+        "point": 0.847,
+        "ci95": [
+          0.8439,
+          0.85
+        ]
+      },
+      "brier": 0.6533,
+      "ece": 0.1748
+    }
+  ],
+  "per_class": {
+    "tfidf_lr": [
+      {
+        "label": "E",
+        "name": "Exact",
+        "precision": 0.5629,
+        "recall": 0.5192,
+        "f1": 0.5402,
+        "support": 79708
+      },
+      {
+        "label": "S",
+        "name": "Substitute",
+        "precision": 0.4797,
+        "recall": 0.3737,
+        "f1": 0.4201,
+        "support": 63563
+      },
+      {
+        "label": "C",
+        "name": "Complement",
+        "precision": 0.1085,
+        "recall": 0.2045,
+        "f1": 0.1417,
+        "support": 8099
+      },
+      {
+        "label": "I",
+        "name": "Irrelevant",
+        "precision": 0.3174,
+        "recall": 0.454,
+        "f1": 0.3736,
+        "support": 30331
+      }
+    ],
+    "cross_encoder": [
+      {
+        "label": "E",
+        "name": "Exact",
+        "precision": 0.6168,
+        "recall": 0.5561,
+        "f1": 0.5848,
+        "support": 79708
+      },
+      {
+        "label": "S",
+        "name": "Substitute",
+        "precision": 0.518,
+        "recall": 0.5131,
+        "f1": 0.5155,
+        "support": 63563
+      },
+      {
+        "label": "C",
+        "name": "Complement",
+        "precision": 0.2909,
+        "recall": 0.3912,
+        "f1": 0.3336,
+        "support": 8099
+      },
+      {
+        "label": "I",
+        "name": "Irrelevant",
+        "precision": 0.3878,
+        "recall": 0.4602,
+        "f1": 0.4209,
+        "support": 30331
+      }
+    ]
+  },
+  "confusion": {
+    "tfidf_lr": {
+      "counts": [
+        [
+          41384,
+          16790,
+          6803,
+          14731
+        ],
+        [
+          21441,
+          23756,
+          4923,
+          13443
+        ],
+        [
+          3173,
+          1824,
+          1656,
+          1446
+        ],
+        [
+          7525,
+          7151,
+          1885,
+          13770
+        ]
+      ],
+      "row_share": [
+        [
+          0.5192,
+          0.2106,
+          0.0853,
+          0.1848
+        ],
+        [
+          0.3373,
+          0.3737,
+          0.0775,
+          0.2115
+        ],
+        [
+          0.3918,
+          0.2252,
+          0.2045,
+          0.1785
+        ],
+        [
+          0.2481,
+          0.2358,
+          0.0621,
+          0.454
+        ]
+      ]
+    },
+    "cross_encoder": {
+      "counts": [
+        [
+          44322,
+          20858,
+          3839,
+          10689
+        ],
+        [
+          18809,
+          32613,
+          1984,
+          10157
+        ],
+        [
+          2247,
+          1496,
+          3168,
+          1188
+        ],
+        [
+          6485,
+          7988,
+          1900,
+          13958
+        ]
+      ],
+      "row_share": [
+        [
+          0.5561,
+          0.2617,
+          0.0482,
+          0.1341
+        ],
+        [
+          0.2959,
+          0.5131,
+          0.0312,
+          0.1598
+        ],
+        [
+          0.2774,
+          0.1847,
+          0.3912,
+          0.1467
+        ],
+        [
+          0.2138,
+          0.2634,
+          0.0626,
+          0.4602
+        ]
+      ]
+    }
+  },
+  "calibration": [
+    {
+      "key": "tfidf_lr",
+      "name": "TF-IDF + LR",
+      "temperature": 1.2041,
+      "ece_before": {
+        "point": 0.0336,
+        "ci95": [
+          0.0304,
+          0.0393
+        ]
+      },
+      "ece_after": {
+        "point": 0.032,
+        "ci95": [
+          0.0273,
+          0.0372
+        ]
+      },
+      "brier_before": {
+        "point": 0.6685,
+        "ci95": [
+          0.6648,
+          0.6721
+        ]
+      },
+      "brier_after": {
+        "point": 0.667,
+        "ci95": [
+          0.6638,
+          0.67
+        ]
+      },
+      "ece_change": {
+        "point": -0.0016,
+        "ci95": [
+          -0.0091,
+          0.0039
+        ],
+        "ci_excludes_0": false
+      },
+      "brier_change": {
+        "point": -0.0015,
+        "ci95": [
+          -0.0022,
+          -0.0009
+        ],
+        "ci_excludes_0": true
+      },
+      "predictions_unchanged": true
+    },
+    {
+      "key": "bi_encoder",
+      "name": "Sentence embeddings + LR",
+      "temperature": 2.1057,
+      "ece_before": {
+        "point": 0.1444,
+        "ci95": [
+          0.1397,
+          0.1495
+        ]
+      },
+      "ece_after": {
+        "point": 0.0358,
+        "ci95": [
+          0.0327,
+          0.0396
+        ]
+      },
+      "brier_before": {
+        "point": 0.7305,
+        "ci95": [
+          0.726,
+          0.7354
+        ]
+      },
+      "brier_after": {
+        "point": 0.6898,
+        "ci95": [
+          0.6873,
+          0.6924
+        ]
+      },
+      "ece_change": {
+        "point": -0.1086,
+        "ci95": [
+          -0.1144,
+          -0.1021
+        ],
+        "ci_excludes_0": true
+      },
+      "brier_change": {
+        "point": -0.0407,
+        "ci95": [
+          -0.0432,
+          -0.0384
+        ],
+        "ci_excludes_0": true
+      },
+      "predictions_unchanged": true
+    },
+    {
+      "key": "cross_encoder",
+      "name": "DistilBERT cross-encoder",
+      "temperature": 1.819,
+      "ece_before": {
+        "point": 0.1748,
+        "ci95": [
+          0.1702,
+          0.1795
+        ]
+      },
+      "ece_after": {
+        "point": 0.0256,
+        "ci95": [
+          0.021,
+          0.0301
+        ]
+      },
+      "brier_before": {
+        "point": 0.6533,
+        "ci95": [
+          0.6471,
+          0.6592
+        ]
+      },
+      "brier_after": {
+        "point": 0.6038,
+        "ci95": [
+          0.5997,
+          0.6077
+        ]
+      },
+      "ece_change": {
+        "point": -0.1492,
+        "ci95": [
+          -0.15,
+          -0.1485
+        ],
+        "ci_excludes_0": true
+      },
+      "brier_change": {
+        "point": -0.0495,
+        "ci95": [
+          -0.0516,
+          -0.0473
+        ],
+        "ci_excludes_0": true
+      },
+      "predictions_unchanged": true
+    }
+  ],
+  "paired": {
+    "cross_encoder minus tfidf_lr": {
+      "macro_f1": {
+        "point": 0.0948,
+        "ci95": [
+          0.0883,
+          0.1011
+        ],
+        "share_of_resamples_le_0": 0.0,
+        "ci_excludes_0": true
+      },
+      "ndcg_full": {
+        "point": 0.012,
+        "ci95": [
+          0.0092,
+          0.0147
+        ],
+        "share_of_resamples_le_0": 0.0,
+        "ci_excludes_0": true
+      }
+    },
+    "bi_encoder minus tfidf_lr": {
+      "macro_f1": {
+        "point": -0.0123,
+        "ci95": [
+          -0.0187,
+          -0.0068
+        ],
+        "share_of_resamples_le_0": 1.0,
+        "ci_excludes_0": true
+      },
+      "ndcg_full": {
+        "point": -0.025,
+        "ci95": [
+          -0.0282,
+          -0.022
+        ],
+        "share_of_resamples_le_0": 1.0,
+        "ci_excludes_0": true
+      }
+    },
+    "cross_encoder minus bi_encoder": {
+      "macro_f1": {
+        "point": 0.1071,
+        "ci95": [
+          0.1016,
+          0.1127
+        ],
+        "share_of_resamples_le_0": 0.0,
+        "ci_excludes_0": true
+      },
+      "ndcg_full": {
+        "point": 0.037,
+        "ci95": [
+          0.0343,
+          0.04
+        ],
+        "share_of_resamples_le_0": 0.0,
+        "ci_excludes_0": true
+      }
+    },
+    "tfidf_lr minus bm25": {
+      "macro_f1": {
+        "point": 0.0584,
+        "ci95": [
+          0.0523,
+          0.0649
+        ],
+        "share_of_resamples_le_0": 0.0,
+        "ci_excludes_0": true
+      },
+      "ndcg_full": {
+        "point": 0.0169,
+        "ci95": [
+          0.0148,
+          0.019
+        ],
+        "share_of_resamples_le_0": 0.0,
+        "ci_excludes_0": true
+      }
+    }
+  }
+}

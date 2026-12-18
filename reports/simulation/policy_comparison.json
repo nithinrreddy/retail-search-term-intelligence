@@ -101,6 +101,23 @@
         0.5,
         8.0
       ],
+      "min_clicks_for_evidence": [
+        3,
+        10,
+        20
+      ],
+      "protect_threshold": [
+        0.3,
+        0.7
+      ],
+      "exclude_threshold": [
+        0.8,
+        0.95
+      ],
+      "review_threshold": [
+        0.6,
+        0.8
+      ],
       "price_median": [
         30.0,
         70.0
@@ -168,6 +185,61 @@
               3011.4
             ]
           },
+          "absolute": {
+            "net_utility": {
+              "mean": 19570.8652,
+              "ci95_over_trials": [
+                12122.8876,
+                30795.9517
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 29486.2073,
+              "ci95_over_trials": [
+                22023.797,
+                38021.9492
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": null,
+              "ci95_over_trials": null,
+              "worlds": 0
+            },
+            "auto_excluded_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
+          },
           "spend_removed": 0.0,
           "auto_excluded_terms": 0.0,
           "wrongly_excluded_valuable_terms": 0.0,
@@ -191,6 +263,64 @@
               -4105.1,
               1588.2
             ]
+          },
+          "absolute": {
+            "net_utility": {
+              "mean": 17645.5243,
+              "ci95_over_trials": [
+                10517.213,
+                28584.6618
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 23611.0976,
+              "ci95_over_trials": [
+                17152.772,
+                30515.5444
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 400.3,
+              "ci95_over_trials": [
+                264.925,
+                578.3
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.3478,
+              "ci95_over_trials": [
+                0.325,
+                0.3745
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 2230.0,
+              "ci95_over_trials": [
+                2230.0,
+                2230.0
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 775.655,
+              "ci95_over_trials": [
+                724.825,
+                835.1
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
           },
           "spend_removed": 9301.1,
           "auto_excluded_terms": 2230.0,
@@ -216,11 +346,151 @@
               0.0
             ]
           },
+          "absolute": {
+            "net_utility": {
+              "mean": 18550.8911,
+              "ci95_over_trials": [
+                11271.7671,
+                29904.6905
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 25072.1818,
+              "ci95_over_trials": [
+                18698.5432,
+                32919.6368
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 280.965,
+              "ci95_over_trials": [
+                190.95,
+                428.125
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.3162,
+              "ci95_over_trials": [
+                0.2913,
+                0.3433
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 1716.0,
+              "ci95_over_trials": [
+                1716.0,
+                1716.0
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 542.555,
+              "ci95_over_trials": [
+                499.95,
+                589.075
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
+          },
           "spend_removed": 6820.3,
           "auto_excluded_terms": 1716.0,
           "wrongly_excluded_valuable_terms": 542.6,
           "contribution_lost_to_wrong_exclusions": 3742.4,
           "auto_excluded_exact_or_substitute": 971.0,
+          "reviewed_terms": 0.0
+        },
+        "Relevance-only (calibrated P(I) >= 0.5)": {
+          "net_utility_mean": 19201.6,
+          "minus_no_exclusion": {
+            "mean": -369.3,
+            "ci95_over_trials": [
+              -2160.8,
+              1033.3
+            ],
+            "share_of_trials_better": 0.255
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": 650.7,
+            "ci95_over_trials": [
+              -529.9,
+              2213.4
+            ]
+          },
+          "absolute": {
+            "net_utility": {
+              "mean": 19201.5725,
+              "ci95_over_trials": [
+                11878.8091,
+                30510.5445
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 26998.8652,
+              "ci95_over_trials": [
+                19988.5709,
+                34897.8736
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 144.445,
+              "ci95_over_trials": [
+                89.975,
+                233.1
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.2892,
+              "ci95_over_trials": [
+                0.2586,
+                0.3219
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 982.0,
+              "ci95_over_trials": [
+                982.0,
+                982.0
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 284.035,
+              "ci95_over_trials": [
+                253.975,
+                316.125
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
+          },
+          "spend_removed": 3734.2,
+          "auto_excluded_terms": 982.0,
+          "wrongly_excluded_valuable_terms": 284.0,
+          "contribution_lost_to_wrong_exclusions": 1938.9,
+          "auto_excluded_exact_or_substitute": 505.0,
           "reviewed_terms": 0.0
         },
         "Performance rule (>= 10 clicks, 0 orders)": {
@@ -239,6 +509,64 @@
               -84.2,
               4813.9
             ]
+          },
+          "absolute": {
+            "net_utility": {
+              "mean": 20878.4681,
+              "ci95_over_trials": [
+                12688.7478,
+                32382.5593
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 22836.3669,
+              "ci95_over_trials": [
+                16559.5765,
+                30284.6632
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 217.16,
+              "ci95_over_trials": [
+                152.9,
+                284.05
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.376,
+              "ci95_over_trials": [
+                0.3346,
+                0.4178
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 728.775,
+              "ci95_over_trials": [
+                582.9,
+                867.075
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 273.545,
+              "ci95_over_trials": [
+                217.0,
+                328.025
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
           },
           "spend_removed": 9014.8,
           "auto_excluded_terms": 728.8,
@@ -264,6 +592,64 @@
               14138.2
             ]
           },
+          "absolute": {
+            "net_utility": {
+              "mean": 28110.3324,
+              "ci95_over_trials": [
+                19865.1873,
+                40747.3155
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 16031.2036,
+              "ci95_over_trials": [
+                12734.4112,
+                19538.1516
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 34.075,
+              "ci95_over_trials": [
+                12.925,
+                66.125
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.0323,
+              "ci95_over_trials": [
+                0.0168,
+                0.0464
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 539.345,
+              "ci95_over_trials": [
+                422.975,
+                677.1
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 17.51,
+              "ci95_over_trials": [
+                8.0,
+                29.0
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
+          },
           "spend_removed": 13742.6,
           "auto_excluded_terms": 539.3,
           "wrongly_excluded_valuable_terms": 17.5,
@@ -287,6 +673,64 @@
               5920.5,
               13864.0
             ]
+          },
+          "absolute": {
+            "net_utility": {
+              "mean": 27990.1275,
+              "ci95_over_trials": [
+                19840.0876,
+                40016.0409
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 16278.8529,
+              "ci95_over_trials": [
+                12091.4427,
+                20345.7627
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 34.915,
+              "ci95_over_trials": [
+                6.95,
+                83.0
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.0341,
+              "ci95_over_trials": [
+                0.0115,
+                0.057
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 536.405,
+              "ci95_over_trials": [
+                354.85,
+                751.3
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 19.14,
+              "ci95_over_trials": [
+                4.0,
+                41.0
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
           },
           "spend_removed": 13512.9,
           "auto_excluded_terms": 536.4,
@@ -312,6 +756,64 @@
               14363.6
             ]
           },
+          "absolute": {
+            "net_utility": {
+              "mean": 28394.6055,
+              "ci95_over_trials": [
+                20140.623,
+                41035.4863
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 12786.6246,
+              "ci95_over_trials": [
+                9562.8608,
+                15903.9668
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 8.185,
+              "ci95_over_trials": [
+                0.0,
+                28.225
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.04,
+              "ci95_over_trials": [
+                0.0,
+                0.0966
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 116.945,
+              "ci95_over_trials": [
+                57.975,
+                206.15
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 5.3,
+              "ci95_over_trials": [
+                0.0,
+                17.025
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 530.07,
+              "ci95_over_trials": [
+                531.0,
+                531.0
+              ],
+              "worlds": 200
+            }
+          },
           "spend_removed": 16773.3,
           "auto_excluded_terms": 116.9,
           "wrongly_excluded_valuable_terms": 5.3,
@@ -336,6 +838,64 @@
               22432.5
             ]
           },
+          "absolute": {
+            "net_utility": {
+              "mean": 35485.9927,
+              "ci95_over_trials": [
+                25925.1135,
+                48759.746
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 5882.695,
+              "ci95_over_trials": [
+                5709.725,
+                6084.05
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
+          },
           "spend_removed": 29486.2,
           "auto_excluded_terms": 5882.7,
           "wrongly_excluded_valuable_terms": 0.0,
@@ -355,6 +915,10 @@
         "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": {
           "keep:p_irrelevant_low": 8907,
           "exclude:uncalibrated_p_irrelevant_high": 1716
+        },
+        "Relevance-only (calibrated P(I) >= 0.5)": {
+          "keep:p_irrelevant_low": 9641,
+          "exclude:calibrated_p_irrelevant_high": 982
         },
         "Performance rule (>= 10 clicks, 0 orders)": {
           "keep:rule_not_triggered": 9883,
@@ -416,6 +980,61 @@
               1228.3
             ]
           },
+          "absolute": {
+            "net_utility": {
+              "mean": -197.8831,
+              "ci95_over_trials": [
+                -4958.7473,
+                4530.8514
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 32637.7273,
+              "ci95_over_trials": [
+                25312.2815,
+                41482.3105
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": null,
+              "ci95_over_trials": null,
+              "worlds": 0
+            },
+            "auto_excluded_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
+          },
           "spend_removed": 0.0,
           "auto_excluded_terms": 0.0,
           "wrongly_excluded_valuable_terms": 0.0,
@@ -439,6 +1058,64 @@
               -2521.1,
               2198.7
             ]
+          },
+          "absolute": {
+            "net_utility": {
+              "mean": 452.858,
+              "ci95_over_trials": [
+                -3854.9198,
+                5133.5548
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 25951.0907,
+              "ci95_over_trials": [
+                20298.2581,
+                32994.8285
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 256.375,
+              "ci95_over_trials": [
+                172.0,
+                412.125
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.3185,
+              "ci95_over_trials": [
+                0.287,
+                0.3445
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 2230.0,
+              "ci95_over_trials": [
+                2230.0,
+                2230.0
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 710.36,
+              "ci95_over_trials": [
+                639.925,
+                768.125
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
           },
           "spend_removed": 9036.2,
           "auto_excluded_terms": 2230.0,
@@ -464,11 +1141,151 @@
               0.0
             ]
           },
+          "absolute": {
+            "net_utility": {
+              "mean": 579.8504,
+              "ci95_over_trials": [
+                -3906.4262,
+                5420.8364
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 27560.9242,
+              "ci95_over_trials": [
+                21251.2081,
+                35193.087
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 181.02,
+              "ci95_over_trials": [
+                108.0,
+                306.25
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.3055,
+              "ci95_over_trials": [
+                0.2739,
+                0.3415
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 1716.0,
+              "ci95_over_trials": [
+                1716.0,
+                1716.0
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 524.175,
+              "ci95_over_trials": [
+                469.975,
+                586.0
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
+          },
           "spend_removed": 6781.0,
           "auto_excluded_terms": 1716.0,
           "wrongly_excluded_valuable_terms": 524.2,
           "contribution_lost_to_wrong_exclusions": 2386.7,
           "auto_excluded_exact_or_substitute": 971.0,
+          "reviewed_terms": 0.0
+        },
+        "Relevance-only (calibrated P(I) >= 0.5)": {
+          "net_utility_mean": 289.8,
+          "minus_no_exclusion": {
+            "mean": 487.7,
+            "ci95_over_trials": [
+              -900.8,
+              1549.1
+            ],
+            "share_of_trials_better": 0.805
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": -290.0,
+            "ci95_over_trials": [
+              -1332.8,
+              833.5
+            ]
+          },
+          "absolute": {
+            "net_utility": {
+              "mean": 289.8016,
+              "ci95_over_trials": [
+                -4197.1635,
+                5275.2887
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 29791.6984,
+              "ci95_over_trials": [
+                22801.1121,
+                38015.7291
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 98.81,
+              "ci95_over_trials": [
+                56.95,
+                178.425
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.296,
+              "ci95_over_trials": [
+                0.2586,
+                0.3392
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 982.0,
+              "ci95_over_trials": [
+                982.0,
+                982.0
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 290.655,
+              "ci95_over_trials": [
+                253.975,
+                333.05
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
+          },
+          "spend_removed": 3781.2,
+          "auto_excluded_terms": 982.0,
+          "wrongly_excluded_valuable_terms": 290.7,
+          "contribution_lost_to_wrong_exclusions": 1302.6,
+          "auto_excluded_exact_or_substitute": 505.0,
           "reviewed_terms": 0.0
         },
         "Performance rule (>= 10 clicks, 0 orders)": {
@@ -487,6 +1304,64 @@
               1696.3,
               6314.8
             ]
+          },
+          "absolute": {
+            "net_utility": {
+              "mean": 4253.8496,
+              "ci95_over_trials": [
+                -159.3232,
+                9227.8982
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 23268.4266,
+              "ci95_over_trials": [
+                17709.9196,
+                30391.6036
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 138.46,
+              "ci95_over_trials": [
+                94.875,
+                183.1
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.2539,
+              "ci95_over_trials": [
+                0.2215,
+                0.2905
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 841.705,
+              "ci95_over_trials": [
+                685.925,
+                1016.075
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 213.425,
+              "ci95_over_trials": [
+                162.975,
+                268.0
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
           },
           "spend_removed": 11156.0,
           "auto_excluded_terms": 841.7,
@@ -512,6 +1387,64 @@
               15455.5
             ]
           },
+          "absolute": {
+            "net_utility": {
+              "mean": 11252.7603,
+              "ci95_over_trials": [
+                6516.82,
+                17200.0821
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 16307.1075,
+              "ci95_over_trials": [
+                13348.3837,
+                19897.0346
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 38.445,
+              "ci95_over_trials": [
+                14.975,
+                71.0
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.0332,
+              "ci95_over_trials": [
+                0.0219,
+                0.0475
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 777.345,
+              "ci95_over_trials": [
+                616.975,
+                947.05
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 25.75,
+              "ci95_over_trials": [
+                15.975,
+                38.0
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
+          },
           "spend_removed": 16675.5,
           "auto_excluded_terms": 777.3,
           "wrongly_excluded_valuable_terms": 25.8,
@@ -535,6 +1468,64 @@
               7034.9,
               15516.7
             ]
+          },
+          "absolute": {
+            "net_utility": {
+              "mean": 11152.4146,
+              "ci95_over_trials": [
+                6533.1425,
+                16785.8157
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 16336.4895,
+              "ci95_over_trials": [
+                12150.9567,
+                21993.4745
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 42.625,
+              "ci95_over_trials": [
+                11.975,
+                90.05
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.0398,
+              "ci95_over_trials": [
+                0.0198,
+                0.0727
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 801.57,
+              "ci95_over_trials": [
+                504.725,
+                1115.3
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 33.38,
+              "ci95_over_trials": [
+                11.975,
+                70.15
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
           },
           "spend_removed": 16701.9,
           "auto_excluded_terms": 801.6,
@@ -560,6 +1551,64 @@
               14720.4
             ]
           },
+          "absolute": {
+            "net_utility": {
+              "mean": 10921.6046,
+              "ci95_over_trials": [
+                6362.4376,
+                16812.8334
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 14160.0553,
+              "ci95_over_trials": [
+                10926.8341,
+                18857.3007
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 9.275,
+              "ci95_over_trials": [
+                0.0,
+                29.0
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.0431,
+              "ci95_over_trials": [
+                0.0062,
+                0.1053
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 173.21,
+              "ci95_over_trials": [
+                86.0,
+                275.225
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 8.14,
+              "ci95_over_trials": [
+                1.0,
+                28.0
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 530.645,
+              "ci95_over_trials": [
+                531.0,
+                531.0
+              ],
+              "worlds": 200
+            }
+          },
           "spend_removed": 18567.8,
           "auto_excluded_terms": 173.2,
           "wrongly_excluded_valuable_terms": 8.1,
@@ -584,6 +1633,64 @@
               24763.9
             ]
           },
+          "absolute": {
+            "net_utility": {
+              "mean": 19466.6011,
+              "ci95_over_trials": [
+                13765.5805,
+                26305.2365
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 6895.15,
+              "ci95_over_trials": [
+                6718.875,
+                7068.475
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
+          },
           "spend_removed": 32637.7,
           "auto_excluded_terms": 6895.1,
           "wrongly_excluded_valuable_terms": 0.0,
@@ -603,6 +1710,10 @@
         "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": {
           "keep:p_irrelevant_low": 8907,
           "exclude:uncalibrated_p_irrelevant_high": 1716
+        },
+        "Relevance-only (calibrated P(I) >= 0.5)": {
+          "keep:p_irrelevant_low": 9641,
+          "exclude:calibrated_p_irrelevant_high": 982
         },
         "Performance rule (>= 10 clicks, 0 orders)": {
           "keep:rule_not_triggered": 9936,
@@ -664,6 +1775,61 @@
               1046.7
             ]
           },
+          "absolute": {
+            "net_utility": {
+              "mean": -579.1058,
+              "ci95_over_trials": [
+                -6667.074,
+                4411.2704
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 37359.4424,
+              "ci95_over_trials": [
+                28331.0496,
+                47842.4066
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": null,
+              "ci95_over_trials": null,
+              "worlds": 0
+            },
+            "auto_excluded_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
+          },
           "spend_removed": 0.0,
           "auto_excluded_terms": 0.0,
           "wrongly_excluded_valuable_terms": 0.0,
@@ -687,6 +1853,64 @@
               -2494.5,
               2345.1
             ]
+          },
+          "absolute": {
+            "net_utility": {
+              "mean": 109.6103,
+              "ci95_over_trials": [
+                -5083.1097,
+                4910.4751
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 30265.3198,
+              "ci95_over_trials": [
+                22722.6062,
+                38957.8729
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 283.81,
+              "ci95_over_trials": [
+                181.975,
+                399.25
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.2948,
+              "ci95_over_trials": [
+                0.2699,
+                0.3206
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 2230.0,
+              "ci95_over_trials": [
+                2230.0,
+                2230.0
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 657.445,
+              "ci95_over_trials": [
+                601.95,
+                715.025
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
           },
           "spend_removed": 9906.8,
           "auto_excluded_terms": 2230.0,
@@ -712,11 +1936,151 @@
               0.0
             ]
           },
+          "absolute": {
+            "net_utility": {
+              "mean": 75.9746,
+              "ci95_over_trials": [
+                -5616.0556,
+                4880.3868
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 32066.696,
+              "ci95_over_trials": [
+                23936.8169,
+                41670.2869
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 201.775,
+              "ci95_over_trials": [
+                131.775,
+                321.25
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.2701,
+              "ci95_over_trials": [
+                0.2424,
+                0.2972
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 1716.0,
+              "ci95_over_trials": [
+                1716.0,
+                1716.0
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 463.45,
+              "ci95_over_trials": [
+                416.0,
+                510.05
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
+          },
           "spend_removed": 7249.9,
           "auto_excluded_terms": 1716.0,
           "wrongly_excluded_valuable_terms": 463.4,
           "contribution_lost_to_wrong_exclusions": 2646.4,
           "auto_excluded_exact_or_substitute": 971.0,
+          "reviewed_terms": 0.0
+        },
+        "Relevance-only (calibrated P(I) >= 0.5)": {
+          "net_utility_mean": -88.1,
+          "minus_no_exclusion": {
+            "mean": 491.0,
+            "ci95_over_trials": [
+              -851.2,
+              2134.4
+            ],
+            "share_of_trials_better": 0.83
+          },
+          "minus_fixed_threshold_ml": {
+            "mean": -164.1,
+            "ci95_over_trials": [
+              -1124.5,
+              922.7
+            ]
+          },
+          "absolute": {
+            "net_utility": {
+              "mean": -88.1177,
+              "ci95_over_trials": [
+                -5695.3289,
+                4298.7459
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 34394.6189,
+              "ci95_over_trials": [
+                25929.3553,
+                44218.0522
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 104.17,
+              "ci95_over_trials": [
+                61.0,
+                196.075
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.2489,
+              "ci95_over_trials": [
+                0.2169,
+                0.2811
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 982.0,
+              "ci95_over_trials": [
+                982.0,
+                982.0
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 244.38,
+              "ci95_over_trials": [
+                212.975,
+                276.025
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
+          },
+          "spend_removed": 3981.1,
+          "auto_excluded_terms": 982.0,
+          "wrongly_excluded_valuable_terms": 244.4,
+          "contribution_lost_to_wrong_exclusions": 1395.6,
+          "auto_excluded_exact_or_substitute": 505.0,
           "reviewed_terms": 0.0
         },
         "Performance rule (>= 10 clicks, 0 orders)": {
@@ -735,6 +2099,64 @@
               1223.0,
               6323.8
             ]
+          },
+          "absolute": {
+            "net_utility": {
+              "mean": 3803.9426,
+              "ci95_over_trials": [
+                -1394.6533,
+                9084.176
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 27318.008,
+              "ci95_over_trials": [
+                20167.4167,
+                36192.5582
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 175.205,
+              "ci95_over_trials": [
+                127.975,
+                225.05
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.2797,
+              "ci95_over_trials": [
+                0.2402,
+                0.3106
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 915.495,
+              "ci95_over_trials": [
+                744.975,
+                1094.15
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 255.51,
+              "ci95_over_trials": [
+                206.0,
+                310.0
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
           },
           "spend_removed": 12241.0,
           "auto_excluded_terms": 915.5,
@@ -760,6 +2182,64 @@
               18498.7
             ]
           },
+          "absolute": {
+            "net_utility": {
+              "mean": 12942.8797,
+              "ci95_over_trials": [
+                7660.2694,
+                18212.5362
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 17524.4865,
+              "ci95_over_trials": [
+                14106.2404,
+                21286.3097
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 38.85,
+              "ci95_over_trials": [
+                16.0,
+                81.075
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.0287,
+              "ci95_over_trials": [
+                0.0196,
+                0.0395
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 860.315,
+              "ci95_over_trials": [
+                686.85,
+                1048.15
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 24.745,
+              "ci95_over_trials": [
+                14.0,
+                39.0
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
+          },
           "spend_removed": 20219.0,
           "auto_excluded_terms": 860.3,
           "wrongly_excluded_valuable_terms": 24.7,
@@ -783,6 +2263,64 @@
               8508.3,
               18136.8
             ]
+          },
+          "absolute": {
+            "net_utility": {
+              "mean": 12889.4476,
+              "ci95_over_trials": [
+                8261.7104,
+                17987.2268
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 17499.5209,
+              "ci95_over_trials": [
+                13287.3919,
+                22126.2394
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 43.825,
+              "ci95_over_trials": [
+                9.975,
+                98.025
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.0353,
+              "ci95_over_trials": [
+                0.0154,
+                0.0656
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 881.375,
+              "ci95_over_trials": [
+                628.85,
+                1203.45
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 32.27,
+              "ci95_over_trials": [
+                10.975,
+                76.025
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
           },
           "spend_removed": 20309.3,
           "auto_excluded_terms": 881.4,
@@ -808,6 +2346,64 @@
               17055.1
             ]
           },
+          "absolute": {
+            "net_utility": {
+              "mean": 12257.8412,
+              "ci95_over_trials": [
+                7459.9645,
+                17481.8547
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 15650.5731,
+              "ci95_over_trials": [
+                12059.6188,
+                20313.664
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 7.155,
+              "ci95_over_trials": [
+                0.0,
+                24.0
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.0341,
+              "ci95_over_trials": [
+                0.0,
+                0.0932
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 166.085,
+              "ci95_over_trials": [
+                91.95,
+                265.25
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 6.21,
+              "ci95_over_trials": [
+                0.0,
+                20.025
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 530.235,
+              "ci95_over_trials": [
+                531.0,
+                531.0
+              ],
+              "worlds": 200
+            }
+          },
           "spend_removed": 21785.6,
           "auto_excluded_terms": 166.1,
           "wrongly_excluded_valuable_terms": 6.2,
@@ -832,6 +2428,64 @@
               28878.8
             ]
           },
+          "absolute": {
+            "net_utility": {
+              "mean": 21508.1033,
+              "ci95_over_trials": [
+                15714.2482,
+                28201.8412
+              ],
+              "worlds": 200
+            },
+            "wasted_spend": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "missed_profitable_orders": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "incorrect_block_rate": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "auto_excluded_terms": {
+              "mean": 6925.39,
+              "ci95_over_trials": [
+                6772.85,
+                7088.0
+              ],
+              "worlds": 200
+            },
+            "wrongly_excluded_valuable_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            },
+            "reviewed_terms": {
+              "mean": 0.0,
+              "ci95_over_trials": [
+                0.0,
+                0.0
+              ],
+              "worlds": 200
+            }
+          },
           "spend_removed": 37359.4,
           "auto_excluded_terms": 6925.4,
           "wrongly_excluded_valuable_terms": 0.0,
@@ -851,6 +2505,10 @@
         "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": {
           "keep:p_irrelevant_low": 8907,
           "exclude:uncalibrated_p_irrelevant_high": 1716
+        },
+        "Relevance-only (calibrated P(I) >= 0.5)": {
+          "keep:p_irrelevant_low": 9641,
+          "exclude:calibrated_p_irrelevant_high": 982
         },
         "Performance rule (>= 10 clicks, 0 orders)": {
           "keep:rule_not_triggered": 9659,
@@ -1156,14 +2814,1192 @@
       }
     }
   },
-  "runtime_seconds": 132.7,
+  "threshold_sensitivity": {
+    "baseline (config values)": {
+      "aligned": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 8959.6,
+          "ci95": [
+            6205.6,
+            12492.9
+          ],
+          "wrongly_excluded_valuable_terms": 6.0,
+          "reviewed_terms": 528.7,
+          "wasted_spend": 12680.4007
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 8525.5,
+          "ci95": [
+            5926.0,
+            12315.5
+          ],
+          "wrongly_excluded_valuable_terms": 20.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16126.2939
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 8607.0,
+          "ci95": [
+            5936.8,
+            12078.3
+          ],
+          "wrongly_excluded_valuable_terms": 18.0,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16021.1107
+        }
+      },
+      "weak": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 10864.6,
+          "ci95": [
+            7717.0,
+            14671.5
+          ],
+          "wrongly_excluded_valuable_terms": 7.7,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 14151.1127
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 11011.1,
+          "ci95": [
+            7470.2,
+            15320.8
+          ],
+          "wrongly_excluded_valuable_terms": 32.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16428.7655
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 11149.7,
+          "ci95": [
+            8230.5,
+            15045.0
+          ],
+          "wrongly_excluded_valuable_terms": 26.1,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16353.1464
+        }
+      },
+      "divergent": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 12897.7,
+          "ci95": [
+            8708.0,
+            17378.6
+          ],
+          "wrongly_excluded_valuable_terms": 7.5,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 15606.792
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 13452.0,
+          "ci95": [
+            9074.9,
+            18024.1
+          ],
+          "wrongly_excluded_valuable_terms": 30.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 17583.5263
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 13491.1,
+          "ci95": [
+            8791.8,
+            17877.5
+          ],
+          "wrongly_excluded_valuable_terms": 24.5,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 17606.0885
+        }
+      }
+    },
+    "min clicks 3": {
+      "aligned": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 9092.7,
+          "ci95": [
+            6269.8,
+            12646.9
+          ],
+          "wrongly_excluded_valuable_terms": 8.7,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 12499.4279
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 8971.4,
+          "ci95": [
+            6329.7,
+            12952.6
+          ],
+          "wrongly_excluded_valuable_terms": 29.3,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 15479.5182
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 9046.5,
+          "ci95": [
+            6302.5,
+            12666.9
+          ],
+          "wrongly_excluded_valuable_terms": 25.1,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 15385.7752
+        }
+      },
+      "weak": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 11016.4,
+          "ci95": [
+            7934.7,
+            14792.5
+          ],
+          "wrongly_excluded_valuable_terms": 11.7,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 13945.2715
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 11649.7,
+          "ci95": [
+            7985.3,
+            16032.4
+          ],
+          "wrongly_excluded_valuable_terms": 49.8,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 15499.5257
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 11790.7,
+          "ci95": [
+            8775.8,
+            15687.0
+          ],
+          "wrongly_excluded_valuable_terms": 38.7,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 15434.5789
+        }
+      },
+      "divergent": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 13047.4,
+          "ci95": [
+            8754.0,
+            17591.2
+          ],
+          "wrongly_excluded_valuable_terms": 10.6,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 15398.5709
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 14159.6,
+          "ci95": [
+            9583.4,
+            18857.3
+          ],
+          "wrongly_excluded_valuable_terms": 43.5,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16591.3304
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 14192.4,
+          "ci95": [
+            9358.5,
+            18602.9
+          ],
+          "wrongly_excluded_valuable_terms": 34.7,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16633.356
+        }
+      }
+    },
+    "min clicks 10": {
+      "aligned": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 8417.3,
+          "ci95": [
+            5777.3,
+            12115.7
+          ],
+          "wrongly_excluded_valuable_terms": 3.1,
+          "reviewed_terms": 472.9,
+          "wasted_spend": 13609.9503
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 7582.1,
+          "ci95": [
+            5209.2,
+            11179.9
+          ],
+          "wrongly_excluded_valuable_terms": 11.7,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 17513.8609
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 7664.9,
+          "ci95": [
+            5142.9,
+            11163.1
+          ],
+          "wrongly_excluded_valuable_terms": 10.1,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 17399.5461
+        }
+      },
+      "weak": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 10375.4,
+          "ci95": [
+            7187.7,
+            14257.1
+          ],
+          "wrongly_excluded_valuable_terms": 3.9,
+          "reviewed_terms": 521.0,
+          "wasted_spend": 14792.594
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 9695.3,
+          "ci95": [
+            6462.4,
+            13521.8
+          ],
+          "wrongly_excluded_valuable_terms": 16.3,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 18290.018
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 9818.5,
+          "ci95": [
+            7115.0,
+            13550.4
+          ],
+          "wrongly_excluded_valuable_terms": 13.3,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 18204.2682
+        }
+      },
+      "divergent": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 12468.4,
+          "ci95": [
+            8376.2,
+            16862.6
+          ],
+          "wrongly_excluded_valuable_terms": 3.8,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 16143.4286
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 11988.6,
+          "ci95": [
+            7890.0,
+            16093.6
+          ],
+          "wrongly_excluded_valuable_terms": 17.2,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 19666.5449
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 12021.3,
+          "ci95": [
+            7690.7,
+            16179.3
+          ],
+          "wrongly_excluded_valuable_terms": 14.0,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 19681.8928
+        }
+      }
+    },
+    "min clicks 20": {
+      "aligned": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 7067.1,
+          "ci95": [
+            4725.3,
+            10731.7
+          ],
+          "wrongly_excluded_valuable_terms": 1.5,
+          "reviewed_terms": 244.4,
+          "wasted_spend": 16555.3626
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 6270.9,
+          "ci95": [
+            4226.9,
+            9483.0
+          ],
+          "wrongly_excluded_valuable_terms": 5.7,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 19509.3016
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 6328.8,
+          "ci95": [
+            4024.4,
+            9526.1
+          ],
+          "wrongly_excluded_valuable_terms": 4.7,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 19407.0254
+        }
+      },
+      "weak": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 8728.9,
+          "ci95": [
+            5771.2,
+            12744.5
+          ],
+          "wrongly_excluded_valuable_terms": 1.3,
+          "reviewed_terms": 315.8,
+          "wasted_spend": 17815.5955
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 7880.3,
+          "ci95": [
+            5105.4,
+            11523.4
+          ],
+          "wrongly_excluded_valuable_terms": 6.6,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 20884.7748
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 7983.7,
+          "ci95": [
+            5470.7,
+            11609.5
+          ],
+          "wrongly_excluded_valuable_terms": 5.6,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 20779.4849
+        }
+      },
+      "divergent": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 10842.8,
+          "ci95": [
+            6989.6,
+            14808.9
+          ],
+          "wrongly_excluded_valuable_terms": 1.6,
+          "reviewed_terms": 373.1,
+          "wasted_spend": 18986.3678
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 9963.1,
+          "ci95": [
+            6316.3,
+            13637.7
+          ],
+          "wrongly_excluded_valuable_terms": 8.0,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 22552.8334
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 9994.6,
+          "ci95": [
+            6177.3,
+            13944.2
+          ],
+          "wrongly_excluded_valuable_terms": 7.0,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 22553.9079
+        }
+      }
+    },
+    "protect if P(E)+P(S) >= 0.3": {
+      "aligned": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 8689.1,
+          "ci95": [
+            6029.4,
+            12135.1
+          ],
+          "wrongly_excluded_valuable_terms": 2.8,
+          "reviewed_terms": 529.4,
+          "wasted_spend": 13116.8233
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 8525.5,
+          "ci95": [
+            5926.0,
+            12315.5
+          ],
+          "wrongly_excluded_valuable_terms": 20.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16126.2939
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 8607.0,
+          "ci95": [
+            5936.8,
+            12078.3
+          ],
+          "wrongly_excluded_valuable_terms": 18.0,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16021.1107
+        }
+      },
+      "weak": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 10393.8,
+          "ci95": [
+            7564.6,
+            13972.9
+          ],
+          "wrongly_excluded_valuable_terms": 3.5,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 14881.6398
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 11011.1,
+          "ci95": [
+            7470.2,
+            15320.8
+          ],
+          "wrongly_excluded_valuable_terms": 32.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16428.7655
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 11149.7,
+          "ci95": [
+            8230.5,
+            15045.0
+          ],
+          "wrongly_excluded_valuable_terms": 26.1,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16353.1464
+        }
+      },
+      "divergent": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 12355.2,
+          "ci95": [
+            8370.8,
+            16490.0
+          ],
+          "wrongly_excluded_valuable_terms": 3.5,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 16419.887
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 13452.0,
+          "ci95": [
+            9074.9,
+            18024.1
+          ],
+          "wrongly_excluded_valuable_terms": 30.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 17583.5263
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 13491.1,
+          "ci95": [
+            8791.8,
+            17877.5
+          ],
+          "wrongly_excluded_valuable_terms": 24.5,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 17606.0885
+        }
+      }
+    },
+    "protect if P(E)+P(S) >= 0.7": {
+      "aligned": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 9292.5,
+          "ci95": [
+            6398.7,
+            13147.2
+          ],
+          "wrongly_excluded_valuable_terms": 9.4,
+          "reviewed_terms": 527.7,
+          "wasted_spend": 12118.7932
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 8525.5,
+          "ci95": [
+            5926.0,
+            12315.5
+          ],
+          "wrongly_excluded_valuable_terms": 20.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16126.2939
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 8607.0,
+          "ci95": [
+            5936.8,
+            12078.3
+          ],
+          "wrongly_excluded_valuable_terms": 18.0,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16021.1107
+        }
+      },
+      "weak": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 11438.9,
+          "ci95": [
+            8026.6,
+            15567.0
+          ],
+          "wrongly_excluded_valuable_terms": 13.2,
+          "reviewed_terms": 529.8,
+          "wasted_spend": 13216.8785
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 11011.1,
+          "ci95": [
+            7470.2,
+            15320.8
+          ],
+          "wrongly_excluded_valuable_terms": 32.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16428.7655
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 11149.7,
+          "ci95": [
+            8230.5,
+            15045.0
+          ],
+          "wrongly_excluded_valuable_terms": 26.1,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16353.1464
+        }
+      },
+      "divergent": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 13648.5,
+          "ci95": [
+            9263.3,
+            18388.6
+          ],
+          "wrongly_excluded_valuable_terms": 12.9,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 14439.1978
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 13452.0,
+          "ci95": [
+            9074.9,
+            18024.1
+          ],
+          "wrongly_excluded_valuable_terms": 30.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 17583.5263
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 13491.1,
+          "ci95": [
+            8791.8,
+            17877.5
+          ],
+          "wrongly_excluded_valuable_terms": 24.5,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 17606.0885
+        }
+      }
+    },
+    "block if P(loss) > 0.8": {
+      "aligned": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 9072.4,
+          "ci95": [
+            6234.0,
+            12758.9
+          ],
+          "wrongly_excluded_valuable_terms": 14.7,
+          "reviewed_terms": 528.4,
+          "wasted_spend": 12447.9713
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 9769.5,
+          "ci95": [
+            6706.4,
+            13959.2
+          ],
+          "wrongly_excluded_valuable_terms": 56.8,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 13259.113
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 9865.0,
+          "ci95": [
+            6766.7,
+            13957.6
+          ],
+          "wrongly_excluded_valuable_terms": 51.0,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 13106.5223
+        }
+      },
+      "weak": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 11025.0,
+          "ci95": [
+            7771.5,
+            14917.5
+          ],
+          "wrongly_excluded_valuable_terms": 17.4,
+          "reviewed_terms": 530.5,
+          "wasted_spend": 13817.3586
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 12451.5,
+          "ci95": [
+            8662.1,
+            17292.1
+          ],
+          "wrongly_excluded_valuable_terms": 81.3,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 13264.1227
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 12701.0,
+          "ci95": [
+            9515.5,
+            16941.7
+          ],
+          "wrongly_excluded_valuable_terms": 67.0,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 13026.7992
+        }
+      },
+      "divergent": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 13077.6,
+          "ci95": [
+            8881.5,
+            17607.6
+          ],
+          "wrongly_excluded_valuable_terms": 17.6,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 15231.4741
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 15069.5,
+          "ci95": [
+            10245.1,
+            20011.5
+          ],
+          "wrongly_excluded_valuable_terms": 84.3,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 13976.4228
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 15137.8,
+          "ci95": [
+            10462.5,
+            19737.7
+          ],
+          "wrongly_excluded_valuable_terms": 73.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 13904.0387
+        }
+      }
+    },
+    "block if P(loss) > 0.95": {
+      "aligned": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 8881.2,
+          "ci95": [
+            6131.5,
+            12370.7
+          ],
+          "wrongly_excluded_valuable_terms": 2.6,
+          "reviewed_terms": 529.0,
+          "wasted_spend": 12843.3628
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 7505.9,
+          "ci95": [
+            5126.6,
+            11242.2
+          ],
+          "wrongly_excluded_valuable_terms": 8.3,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 18241.3255
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 7495.3,
+          "ci95": [
+            4954.7,
+            10894.5
+          ],
+          "wrongly_excluded_valuable_terms": 6.6,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 18219.9933
+        }
+      },
+      "weak": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 10714.0,
+          "ci95": [
+            7665.7,
+            14480.9
+          ],
+          "wrongly_excluded_valuable_terms": 3.5,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 14410.3833
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 9733.6,
+          "ci95": [
+            6575.2,
+            13418.1
+          ],
+          "wrongly_excluded_valuable_terms": 14.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 18858.3745
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 9743.6,
+          "ci95": [
+            7174.0,
+            13345.4
+          ],
+          "wrongly_excluded_valuable_terms": 11.2,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 18906.2553
+        }
+      },
+      "divergent": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 12743.6,
+          "ci95": [
+            8599.8,
+            17246.5
+          ],
+          "wrongly_excluded_valuable_terms": 3.4,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 15895.9915
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 11915.5,
+          "ci95": [
+            7856.7,
+            16153.8
+          ],
+          "wrongly_excluded_valuable_terms": 11.8,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 20528.6117
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 11926.4,
+          "ci95": [
+            7880.9,
+            16029.8
+          ],
+          "wrongly_excluded_valuable_terms": 8.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 20549.2839
+        }
+      }
+    },
+    "review if P(loss) > 0.6": {
+      "aligned": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 9070.7,
+          "ci95": [
+            6338.9,
+            12652.4
+          ],
+          "wrongly_excluded_valuable_terms": 6.0,
+          "reviewed_terms": 530.5,
+          "wasted_spend": 12076.387
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 8525.5,
+          "ci95": [
+            5926.0,
+            12315.5
+          ],
+          "wrongly_excluded_valuable_terms": 20.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16126.2939
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 8607.0,
+          "ci95": [
+            5936.8,
+            12078.3
+          ],
+          "wrongly_excluded_valuable_terms": 18.0,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16021.1107
+        }
+      },
+      "weak": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 10984.1,
+          "ci95": [
+            8097.6,
+            14776.7
+          ],
+          "wrongly_excluded_valuable_terms": 7.7,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 13690.5946
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 11011.1,
+          "ci95": [
+            7470.2,
+            15320.8
+          ],
+          "wrongly_excluded_valuable_terms": 32.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16428.7655
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 11149.7,
+          "ci95": [
+            8230.5,
+            15045.0
+          ],
+          "wrongly_excluded_valuable_terms": 26.1,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16353.1464
+        }
+      },
+      "divergent": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 12912.6,
+          "ci95": [
+            8649.7,
+            17431.9
+          ],
+          "wrongly_excluded_valuable_terms": 7.5,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 15145.8636
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 13452.0,
+          "ci95": [
+            9074.9,
+            18024.1
+          ],
+          "wrongly_excluded_valuable_terms": 30.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 17583.5263
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 13491.1,
+          "ci95": [
+            8791.8,
+            17877.5
+          ],
+          "wrongly_excluded_valuable_terms": 24.5,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 17606.0885
+        }
+      }
+    },
+    "review if P(loss) > 0.8": {
+      "aligned": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 8603.3,
+          "ci95": [
+            5783.6,
+            12241.5
+          ],
+          "wrongly_excluded_valuable_terms": 6.0,
+          "reviewed_terms": 525.1,
+          "wasted_spend": 13784.2092
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 8525.5,
+          "ci95": [
+            5926.0,
+            12315.5
+          ],
+          "wrongly_excluded_valuable_terms": 20.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16126.2939
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 8607.0,
+          "ci95": [
+            5936.8,
+            12078.3
+          ],
+          "wrongly_excluded_valuable_terms": 18.0,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16021.1107
+        }
+      },
+      "weak": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 10532.8,
+          "ci95": [
+            7335.6,
+            14263.8
+          ],
+          "wrongly_excluded_valuable_terms": 7.7,
+          "reviewed_terms": 529.0,
+          "wasted_spend": 15058.7944
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 11011.1,
+          "ci95": [
+            7470.2,
+            15320.8
+          ],
+          "wrongly_excluded_valuable_terms": 32.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16428.7655
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 11149.7,
+          "ci95": [
+            8230.5,
+            15045.0
+          ],
+          "wrongly_excluded_valuable_terms": 26.1,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16353.1464
+        }
+      },
+      "divergent": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 12705.5,
+          "ci95": [
+            8667.7,
+            17397.2
+          ],
+          "wrongly_excluded_valuable_terms": 7.5,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 16512.9649
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 13452.0,
+          "ci95": [
+            9074.9,
+            18024.1
+          ],
+          "wrongly_excluded_valuable_terms": 30.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 17583.5263
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 13491.1,
+          "ci95": [
+            8791.8,
+            17877.5
+          ],
+          "wrongly_excluded_valuable_terms": 24.5,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 17606.0885
+        }
+      }
+    },
+    "prior strength 10 clicks": {
+      "aligned": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 8968.5,
+          "ci95": [
+            6131.3,
+            12555.5
+          ],
+          "wrongly_excluded_valuable_terms": 8.7,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 12448.4651
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 8805.7,
+          "ci95": [
+            6106.9,
+            12469.2
+          ],
+          "wrongly_excluded_valuable_terms": 33.0,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 15419.0373
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 8834.7,
+          "ci95": [
+            6142.4,
+            12411.8
+          ],
+          "wrongly_excluded_valuable_terms": 30.6,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 15396.1864
+        }
+      },
+      "weak": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 10877.5,
+          "ci95": [
+            8117.0,
+            14727.1
+          ],
+          "wrongly_excluded_valuable_terms": 11.7,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 13959.7453
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 11352.0,
+          "ci95": [
+            8049.8,
+            15630.4
+          ],
+          "wrongly_excluded_valuable_terms": 49.3,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 15634.3979
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 11488.4,
+          "ci95": [
+            8635.2,
+            15386.0
+          ],
+          "wrongly_excluded_valuable_terms": 37.6,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 15575.1864
+        }
+      },
+      "divergent": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 12774.7,
+          "ci95": [
+            8645.5,
+            17310.1
+          ],
+          "wrongly_excluded_valuable_terms": 12.1,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 15713.1501
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 13611.5,
+          "ci95": [
+            8835.0,
+            18160.1
+          ],
+          "wrongly_excluded_valuable_terms": 53.3,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 17001.8909
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 13631.8,
+          "ci95": [
+            8827.9,
+            18099.0
+          ],
+          "wrongly_excluded_valuable_terms": 45.0,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 16996.4409
+        }
+      }
+    },
+    "prior strength 200 clicks": {
+      "aligned": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 8554.9,
+          "ci95": [
+            5816.2,
+            11909.3
+          ],
+          "wrongly_excluded_valuable_terms": 15.7,
+          "reviewed_terms": 527.8,
+          "wasted_spend": 13201.1833
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 8820.0,
+          "ci95": [
+            5986.2,
+            12718.4
+          ],
+          "wrongly_excluded_valuable_terms": 59.4,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 14886.6611
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 8922.1,
+          "ci95": [
+            6075.5,
+            12938.5
+          ],
+          "wrongly_excluded_valuable_terms": 53.5,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 14778.6645
+        }
+      },
+      "weak": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 10538.2,
+          "ci95": [
+            7309.0,
+            14514.3
+          ],
+          "wrongly_excluded_valuable_terms": 18.3,
+          "reviewed_terms": 529.8,
+          "wasted_spend": 14534.098
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 11461.4,
+          "ci95": [
+            7730.6,
+            16120.7
+          ],
+          "wrongly_excluded_valuable_terms": 85.3,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 14965.1821
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 11626.4,
+          "ci95": [
+            8682.1,
+            15618.2
+          ],
+          "wrongly_excluded_valuable_terms": 70.9,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 14850.9733
+        }
+      },
+      "divergent": {
+        "Risk-aware + human review": {
+          "minus_no_exclusion": 12653.5,
+          "ci95": [
+            8449.1,
+            16836.8
+          ],
+          "wrongly_excluded_valuable_terms": 17.4,
+          "reviewed_terms": 531.0,
+          "wasted_spend": 15813.7158
+        },
+        "Calibrated cost-sensitive (Bayesian CVR)": {
+          "minus_no_exclusion": 13982.5,
+          "ci95": [
+            9360.2,
+            18760.0
+          ],
+          "wrongly_excluded_valuable_terms": 80.2,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 15786.4108
+        },
+        "Bayesian CVR, pooled prior (no relevance model)": {
+          "minus_no_exclusion": 14061.8,
+          "ci95": [
+            9598.7,
+            18508.3
+          ],
+          "wrongly_excluded_valuable_terms": 70.7,
+          "reviewed_terms": 0.0,
+          "wasted_spend": 15762.9256
+        }
+      }
+    }
+  },
+  "runtime_seconds": 301.8,
   "run": {
-    "git_commit": "764de0b97815a2d57d56c458fffa78391bde3301",
-    "git_dirty": false,
+    "git_commit": "b3ebf7c2bdf09f917afe7db7d90b988551d94e05",
+    "git_dirty": true,
     "data_fingerprint": "98d31968742f4f5da991761413f680a9f0e6bc599247311a6738fcaf59214c5f",
     "python": "3.13.18",
     "scikit_learn": "1.9.1",
     "hardware": "x86_64, 2 CPU, no GPU used",
-    "utc": "2026-12-16T02:38:58Z"
+    "utc": "2026-12-18T00:01:05Z"
   }
 }

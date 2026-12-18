@@ -60,4 +60,9 @@ sensitivity:                           # each varies one assumption, 50 trials, 
   cvr_log_sd_multiplier: [0.5, 2.0]
   impressions_median_per_week: [5, 80]
   review_cost_usd: [0.5, 8.0]
+  # Threshold sensitivity (added 2026-12-17, before any run with these values): one at a time around the config values.
+  min_clicks_for_evidence: [3, 10, 20]
+  protect_threshold: [0.3, 0.7]
+  exclude_threshold: [0.8, 0.95]
+  review_threshold: [0.6, 0.8]
   price_median: [30.0, 70.0]          # 30 = the pre-revision price (CPC and margin stay at the revised values)

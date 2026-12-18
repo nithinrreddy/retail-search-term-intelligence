@@ -16,6 +16,22 @@
   body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); }
   header { max-width: 1120px; margin: 0 auto; padding: 28px 20px 8px; }
   h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .prov3 { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-size: 13px; }
+  .prov3 span { border-radius: 8px; padding: 6px 10px; border: 1px solid var(--line); background: #fff; }
+  .prov3 b { margin-right: 4px; }
+  .prov3 .r b { color: #1f7a4d; } .prov3 .x b { color: #6b6a66; } .prov3 .s b { color: #9a6200; }
+  .human { font-size: 12px; margin-top: 4px; }
+  .human .chip { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; font-weight: 600; }
+  .disagree { color: #b3261e; font-weight: 600; margin-left: 6px; }
+  .failure { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #fbe9e7; color: #7a1d16; font-size: 13px; }
+  .math { font-size: 14px; }
+  .math summary { cursor: pointer; font-weight: 600; }
+  .math ol { padding-left: 20px; margin: 10px 0; } .math li { margin: 6px 0; }
+  .math code { background: #f1f0ec; border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  .math .rules div { padding: 3px 8px; border-radius: 6px; margin: 2px 0; color: var(--muted); }
+  .math .rules div.fired { background: #f1f4fb; color: var(--ink); font-weight: 600; }
+  .navlink { font-size: 14px; font-weight: 500; color: var(--accent); text-decoration: none; margin-left: 12px; vertical-align: 4px; }
+  .navlink:hover { text-decoration: underline; }
   .switch { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 3px; gap: 3px; margin-top: 14px; vertical-align: middle; }
   .switch button { border: 0; background: transparent; border-radius: 7px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; text-align: left; line-height: 1.25; }
   .switch button small { display: block; font-size: 11.5px; color: var(--muted); }
@@ -83,8 +99,13 @@
 </head>
 <body>
 <header>
-  <h1>SearchGuard</h1>
+  <h1>SearchGuard <a class="navlink" href="/experiments">Experiments & Results →</a></h1>
   <p>A shopper typed a search and saw your ad. Should you keep paying for that search term, block it, or have a person look at it? Change any input and the answer updates as you type.</p>
+  <div class="prov3">
+    <span class="r"><b>Real data:</b>searches, product titles and human labels from Amazon's ESCI dataset</span>
+    <span class="x"><b>Example numbers:</b>clicks, orders, prices and costs are made up</span>
+    <span class="s"><b>Simulated:</b>the keep / block / review rules were tested only in a simulator</span>
+  </div>
   <div><span class="switchlabel">Relevance model</span><div class="switch" id="switch"></div></div>
 </header>
 
@@ -143,10 +164,17 @@
         <div class="stat"><div class="k">This search, so far</div><div class="val" id="s_est">–</div></div>
       </div>
       <div class="gauge">
-        <div class="muted">How likely this search is losing money: <b id="s_p">–</b></div>
+        <div class="muted">How likely this search is losing money <span class="hint">(an estimate from the numbers above, not a guarantee)</span>: <b id="s_p">–</b></div>
         <div class="track"><div class="pin" id="pin" style="left:0"></div></div>
         <div class="scale"><span style="width:70%">keep</span><span style="width:20%">check</span><span style="width:10%">block</span></div>
       </div>
+    </div>
+
+    <div class="card">
+      <details class="math" id="mathbox">
+        <summary>How the decision is made (the maths)</summary>
+        <div id="math">…</div>
+      </details>
     </div>
 
     <div class="card">
@@ -158,7 +186,7 @@
         <span><i style="background:var(--C)"></i>Complement (goes with it)</span>
         <span><i style="background:var(--I)"></i>Irrelevant</span>
       </div>
-      <p class="muted" style="margin:10px 0 0">The label is the model's most likely answer out of four. If "exact match" plus "substitute" together reach 50% or more, the term is never blocked automatically: a person reviews it instead.</p>
+      <p class="muted" style="margin:10px 0 0">The colour label is the <b>model's</b> most likely answer out of four; the "human label" is the answer in Amazon's dataset (one person's judgement, which can also be wrong). If "exact match" plus "substitute" together reach 50% or more, the ad is <b>protected</b>: it is never blocked automatically and a person decides instead. Protected does <b>not</b> mean profitable; it only means "check before blocking".</p>
     </div>
   </section>
 </main>
@@ -173,6 +201,55 @@ const SITUATIONS = ["Proven winner", "Too early to tell", "Relevant but not sell
 const LABEL = {E: "Exact match", S: "Substitute", C: "Complement", I: "Irrelevant"};
 const $ = id => document.getElementById(id);
 const fields = ["query", "product", "others", "clicks", "orders", "cpc", "price", "margin", "cvr"];
+
+function validate() {
+  const num = id => $(id).value.trim() === "" ? NaN : Number($(id).value);
+  const c = num("clicks"), o = num("orders"), cpc = num("cpc"), price = num("price"), m = num("margin"), r = num("cvr");
+  if (!Number.isInteger(c) || c < 0) return "Clicks must be a whole number, 0 or more.";
+  if (!Number.isInteger(o) || o < 0) return "Orders must be a whole number, 0 or more.";
+  if (o > c) return "Orders can't be more than clicks: every order comes from a click.";
+  if (!(cpc > 0)) return "Cost per click must be more than $0 (open Money settings).";
+  if (!(price > 0)) return "Product price must be more than $0 (open Money settings).";
+  if (!(m > 0 && m <= 100)) return "Profit margin must be between 0% and 100% (open Money settings).";
+  if (!(r > 0 && r < 100)) return "Usual conversion rate must be between 0% and 100% (open Money settings).";
+  return null;
+}
+
+function humanLabel(title) {
+  const sr = SEARCHES[SEARCH];
+  if (!sr || $("query").value.trim() !== sr.query) return null;
+  const map = {[sr.ad.title]: sr.ad.human_label, [sr.wrong.title]: sr.wrong.human_label};
+  sr.others.forEach((t, i) => { map[t] = sr.other_labels[i]; });
+  return map[title] || null;
+}
+
+function mathHtml(d) {
+  const e = d.economics, t = d.thresholds, r = d.relevance;
+  const c = +$("clicks").value, o = +$("orders").value, cpc = +$("cpc").value, price = +$("price").value, m = +$("margin").value;
+  const pr = e.prior, po = e.posterior;
+  const rules = [
+    ["keep:insufficient_evidence", `Fewer than ${t.min_clicks} clicks → keep (not enough evidence).`],
+    ["review:likely_relevant_but_unprofitable", `P(losing money) above ${pct(t.exclude_above)} and the product is relevant (Exact + Substitute ≥ ${pct(t.protect_if_p_exact_or_substitute_above)}) → a person checks.`],
+    ["exclude:posterior_unprofitable", `P(losing money) above ${pct(t.exclude_above)} and not relevant → recommend blocking (exact match, this ad only).`],
+    ["review:uncertain_profitability", `P(losing money) between ${pct(t.review_above)} and ${pct(t.exclude_above)} → a person checks.`],
+    ["keep:not_confidently_unprofitable", `Otherwise → keep.`]];
+  return `<ol>
+    <li><b>Break-even rate.</b> A click costs ${money(cpc)}; a sale earns ${money(price)} × ${m}% = ${money(e.profit_per_sale)}.
+      The search pays for itself if at least <code>${money(cpc)} ÷ ${money(e.profit_per_sale)} = ${e.breakeven_impossible ? "100% or more" : pct(e.breakeven_cvr)}</code> of clicks buy.
+      ${e.breakeven_impossible ? "<br><b>Even if every click bought, it couldn't pay for itself</b>, so it is certainly losing money." : ""}</li>
+    <li><b>Starting belief (prior).</b> Before looking at this search's own numbers, assume it converts like your usual rate (${pct(pr.mean)}), with the weight of ${pr.strength_clicks} clicks:
+      <code>Beta(${pr.alpha.toFixed(1)}, ${pr.beta.toFixed(1)})</code>.</li>
+    <li><b>Update with the evidence.</b> ${o} sale${o === 1 ? "" : "s"} in ${c} click${c === 1 ? "" : "s"} gives
+      <code>Beta(${pr.alpha.toFixed(1)} + ${o}, ${pr.beta.toFixed(1)} + ${c - o}) = Beta(${po.alpha.toFixed(1)}, ${po.beta.toFixed(1)})</code>.
+      Best estimate of its conversion rate: <b>${pct(e.estimated_cvr)}</b>. Few clicks barely move it; many clicks dominate it.</li>
+    <li><b>Chance of losing money</b> = the share of that belief below the break-even rate: <b>${pct(e.p_unprofitable)}</b>.
+      This is an estimate under the model's assumptions (one fixed conversion rate per search, the chosen prior), not a guarantee.</li>
+    <li><b>Relevance.</b> The model gives Exact + Substitute = <b>${pct(r.p_exact_or_substitute)}</b> → ${r.protected ? "<b>protected</b> (a person decides before any block)" : "not protected"}.</li>
+    <li><b>Rule that applied</b> (thresholds fixed in advance, not tuned on test data):
+      <div class="rules">${rules.map(([k, txt]) => `<div class="${d.reason === k ? "fired" : ""}">${d.reason === k ? "→ " : ""}${txt}</div>`).join("")}</div></li>
+  </ol>
+  <p class="muted">Differences from the simulated policy: this page judges one search at a time, so the prior uses your usual conversion rate (the simulator estimates it from all search terms and the relevance model; the two performed the same in simulation), and there is no review budget (the simulator can review at most 5% of terms and keeps the rest). Details: <a href="https://github.com/nithinrreddy/retail-search-term-intelligence/blob/main/docs/decision_policy.md">docs/decision_policy.md</a>.</p>`;
+}
 
 function story(sr, sit, v) {
   const q = `"${sr.query}"`;
@@ -191,7 +268,8 @@ function load(searchName, sit) {
   $("query").value = sr.query; $("product").value = ad.title; $("others").value = rest.join("\n");
   $("clicks").value = v.clicks; $("orders").value = v.orders;
   $("cpc").value = sr.cpc; $("price").value = ad.price; $("margin").value = sr.margin; $("cvr").value = sr.cvr;
-  $("scenario").innerHTML = `<b>${esc(sr.intro)}</b> ` + esc(story(sr, sit, v));
+  $("scenario").innerHTML = `<b>${esc(sr.intro)}</b> ` + esc(story(sr, sit, v)) +
+    (sr.known_failure ? `<div class="failure"><b>Known model error.</b> ${esc(sr.known_failure)}</div>` : "");
   document.querySelectorAll("#searches button").forEach(b => b.classList.toggle("active", b.dataset.s === searchName));
   document.querySelectorAll("#examples button").forEach(b => b.classList.toggle("active", b.dataset.ex === sit));
   syncSliders(); run();
@@ -225,7 +303,7 @@ function explain(d) {
         `It's very likely losing money, but the product <b>is</b> what the shopper searched for. Blocking it could lose future sales (maybe the price or the listing is the problem), so a person decides.`];
     case "exclude:posterior_unprofitable":
       return ["block", "Block this search",
-        `It's very likely losing money, and the product <b>isn't</b> what the shopper searched for. Stop showing this ad when someone searches "${esc(q)}".`];
+        `It's very likely losing money, and the product <b>isn't</b> what the shopper searched for. Recommendation: add "${esc(q)}" as an exact-match negative keyword for this ad only. This is a suggestion; SearchGuard is not connected to Amazon Ads and changes nothing.`];
     default:
       return ["review", d.action, d.reason];
   }
@@ -241,10 +319,11 @@ async function run() {
   const clicks = Math.max(0, parseInt($("clicks").value || 0)), orders = Math.max(0, parseInt($("orders").value || 0));
   const v = $("verdict");
   if (!query || !product) { v.className = "verdict v-review"; v.innerHTML = `<div class="tag">Waiting</div><p>Type a search and a product.</p>`; return; }
-  if (orders > clicks) { v.className = "verdict v-review"; v.innerHTML = `<div class="tag">Check the numbers</div><p class="error">Orders can't be more than clicks.</p>`; return; }
+  const problem = validate();
+  if (problem) { v.className = "verdict v-review"; v.innerHTML = `<div class="tag">Check the numbers</div><p class="error">${problem}</p>`; return; }
   const body = {query, product: {title: product}, other_products: others.map(t => ({title: t})),
-    clicks, orders, cpc: +$("cpc").value || 0.01, price: +$("price").value || 1,
-    margin: (+$("margin").value || 35) / 100, account_cvr: (+$("cvr").value || 10) / 100, model: MODEL};
+    clicks, orders, cpc: +$("cpc").value, price: +$("price").value,
+    margin: +$("margin").value / 100, account_cvr: +$("cvr").value / 100, model: MODEL};
   try {
     const [dr, pr] = await Promise.all([
       fetch("/decide", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)}),
@@ -252,7 +331,10 @@ async function run() {
         body: JSON.stringify({model: MODEL, query, products: [product, ...others].map(t => ({title: t}))})}),
     ]);
     if (my !== seq) return;
-    if (!dr.ok || !pr.ok) throw new Error((await (dr.ok ? pr : dr).json()).detail || "request failed");
+    if (!dr.ok || !pr.ok) {
+      const det = (await (dr.ok ? pr : dr).json()).detail;
+      throw new Error(Array.isArray(det) ? det.map(x => `${(x.loc || []).slice(-1)[0]}: ${x.msg}`).join("; ") : (det || "request failed"));
+    }
     const d = await dr.json(), p = await pr.json();
     const [kind, head, text] = explain(d);
     v.className = "verdict v-" + kind;
@@ -281,8 +363,10 @@ async function run() {
           <span class="pill" style="background:var(--${r.label})">${LABEL[r.label]}</span>
         </div>
         <div class="bar">${["E", "S", "C", "I"].map(l => `<span title="${LABEL[l]} ${pct(r.probabilities[l])}" style="width:${r.probabilities[l] * 100}%;background:var(--${l})"></span>`).join("")}</div>
-        <div class="muted" style="font-size:12px;margin-top:4px">${["E", "S", "C", "I"].map(l => `${LABEL[l]} ${pct(r.probabilities[l])}`).join(" · ")}</div>
+        <div class="muted" style="font-size:12px;margin-top:4px">Model: ${["E", "S", "C", "I"].map(l => `${LABEL[l]} ${pct(r.probabilities[l])}`).join(" · ")}</div>
+        <div class="human">${(h => h ? `Human label: <span class="chip">${LABEL[h]}</span>${h !== r.label ? '<span class="disagree">model disagrees</span>' : ""}` : '<span class="muted">Human label: not available for text you typed</span>')(humanLabel(r.name))}</div>
       </div>`).join("");
+    $("math").innerHTML = mathHtml(d);
   } catch (err) {
     if (my !== seq) return;
     v.className = "verdict v-review";
@@ -309,7 +393,7 @@ function setModel(key, rerun = true) {
 
 async function init() {
   SEARCHES = (await (await fetch("/scenarios")).json()).searches;
-  $("searches").innerHTML = Object.keys(SEARCHES).map(n => `<button type="button" data-s="${esc(n)}">"${esc(n)}"</button>`).join("");
+  $("searches").innerHTML = Object.keys(SEARCHES).map(n => `<button type="button" data-s="${esc(n)}">"${esc(n)}"${SEARCHES[n].known_failure ? " ⚠ model error" : ""}</button>`).join("");
   $("examples").innerHTML = SITUATIONS.map(n => `<button type="button" data-ex="${n}">${n}</button>`).join("");
   MODELS = await (await fetch("/models")).json();
   $("switch").innerHTML = MODELS.map(m => `<button type="button" data-m="${m.key}" ${m.available === false ? 'disabled title="Not installed on this computer"' : ""}>${SHORT[m.key]}<small>${m.available === false ? "not installed here" : `${DESC[m.key]} · F1 ${m.test_macro_f1 != null ? m.test_macro_f1.toFixed(3) : "n/a"}`}</small></button>`).join("");
