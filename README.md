@@ -137,8 +137,7 @@ Docker and free hosting on Hugging Face Spaces: [`docs/deployment.md`](docs/depl
 
 ## Documents
 
-[Evaluation summary](docs/evaluation_summary.md) · [Model card](docs/model_card.md) · [Dataset card](docs/dataset_card.md) · [Decision policy](docs/decision_policy.md) · [Demo examples](docs/demo_examples.md) · [Experiment protocol](docs/experiment_protocol.md) · [Phase 0 audit of the original prototype](docs/phase0_audit.md) · [Deployment](docs/deployment.md) · [Interview guide](docs/interview_guide.md) · [Résumé bullets](docs/resume_bullets.md)
-
+[Evaluation summary](docs/evaluation_summary.md) · [Model card](docs/model_card.md) · [Dataset card](docs/dataset_card.md) · [Decision policy](docs/decision_policy.md) · [Demo examples](docs/demo_examples.md) · [Experiment protocol](docs/experiment_protocol.md) · [Phase 0 audit of the original prototype](docs/phase0_audit.md) · [Deployment](docs/deployment.md) · 
 ```
 src/searchguard/   esci/ (data), models/, evaluation/, calibration/, simulation/, serving/ (app), monitoring/
 configs/           every setting and seed
