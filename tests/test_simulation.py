@@ -96,3 +96,24 @@ def test_scoring_no_double_counting(cfg):
     assert excl["net_utility"] == 0 and excl["spend_removed"] == pytest.approx(w.truth["eval_spend"].sum())
     rev = score(w, np.full(n, pol.REVIEW), 2.0)
     assert rev["net_utility"] == pytest.approx(w.truth["eval_contribution"][w.truth["valuable"]].sum() - 2.0 * n)
+
+
+def test_new_metrics_definitions(cfg):
+    from searchguard.run_simulation import score
+    w = world(cfg)
+    n = len(w.observed)
+    keep = score(w, np.full(n, pol.KEEP), 2.0)
+    assert keep["wasted_spend"] == pytest.approx(w.truth["eval_spend"][~w.truth["valuable"]].sum())
+    assert keep["missed_profitable_orders"] == 0 and np.isnan(keep["incorrect_block_rate"])
+    block = score(w, np.full(n, pol.EXCLUDE), 2.0)
+    assert block["wasted_spend"] == 0
+    assert block["missed_profitable_orders"] == pytest.approx(w.truth["eval_orders"][w.truth["valuable"]].sum())
+    assert block["incorrect_block_rate"] == pytest.approx(w.truth["valuable"].mean())
+
+
+def test_calibrated_relevance_only_uses_calibrated_probabilities(cfg):
+    w = world(cfg)
+    obs = w.observed.copy()
+    obs["p_I"], obs["pcal_I"] = 0.9, 0.1          # uncalibrated says irrelevant, calibrated says not
+    act, _ = pol.relevance_only_calibrated(obs, cfg["policies"], cfg["traffic"]["margin"])
+    assert (act == pol.KEEP).all()

@@ -1,9 +1,12 @@
-"""Check the demo before presenting it: runs every scenario on the demo page through the served model.
+"""Regression check for the demo page: every scenario on the page, run through every installed model.
 
     python -m searchguard.serving.check_demo
 
-Prints which model is loaded, each scenario's answer versus the expected one, and each product's label.
-Exit code 1 if any scenario gives an unexpected answer, so you know before you are in front of people.
+This is a REGRESSION TEST, not an accuracy measurement. It confirms that the fixed demo scenarios still
+produce the answers their stories promise (keep / review / block), so a code, model or threshold change
+cannot silently break the demo. The examples were chosen because the models handle them (see
+docs/demo_examples.md), so passing says nothing about how often the models are right; that is measured on
+the locked test set (reports/results_summary.md). Exit code 1 if any scenario differs.
 """
 
 from __future__ import annotations
@@ -29,7 +32,8 @@ def main() -> int:
     bad = 0
     for name in avail:
         bad += check(c, name)
-    print("\nAll scenarios behave as expected." if not bad else f"\n{bad} scenario(s) differ: send this output to fix them.")
+    print("\nRegression check passed: all scenarios behave as expected (this is not an accuracy measurement)."
+          if not bad else f"\n{bad} scenario(s) differ: send this output to fix them.")
     return 1 if bad else 0
 
 

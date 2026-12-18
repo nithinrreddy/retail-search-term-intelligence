@@ -64,6 +64,11 @@ def score(world, act, review_cost):
         "contribution_lost_to_wrong_exclusions": float(t["eval_contribution"].values[wrong].sum()),
         "auto_excluded_exact_or_substitute": int((excluded_auto & np.isin(t["esci_label"].values, ["E", "S"])).sum()),
         "reviewed_terms": int((act == pol.REVIEW).sum()),
+        # added 2026-12-17 (protocol change log): money spent on kept terms that lose money, sales lost by
+        # wrongly blocking profitable terms, and the share of blocks that hit a profitable term
+        "wasted_spend": float(t["eval_spend"].values[retained & ~t["valuable"].values].sum()),
+        "missed_profitable_orders": float(t["eval_orders"].values[wrong].sum()),
+        "incorrect_block_rate": float(wrong.sum() / excluded_auto.sum()) if excluded_auto.sum() else float("nan"),
     }
 
 
@@ -128,6 +133,20 @@ def interval(x):
     return [round(float(np.percentile(x, 2.5)), 1), round(float(np.percentile(x, 97.5)), 1)]
 
 
+ABS_METRICS = ["net_utility", "wasted_spend", "missed_profitable_orders", "incorrect_block_rate",
+               "auto_excluded_terms", "wrongly_excluded_valuable_terms", "reviewed_terms"]
+
+
+def absolute(x: pd.Series) -> dict:
+    """Mean and middle 95% over simulated worlds (worlds where the metric is undefined, e.g. no blocks, are skipped)."""
+    x = x.dropna()
+    if x.empty:
+        return {"mean": None, "ci95_over_trials": None, "worlds": 0}
+    return {"mean": round(float(x.mean()), 4), "ci95_over_trials": [round(float(np.percentile(x, 2.5)), 4),
+                                                                    round(float(np.percentile(x, 97.5)), 4)],
+            "worlds": int(len(x))}
+
+
 def summarise(res):
     summ = {}
     for sname, r in res.items():
@@ -143,6 +162,7 @@ def summarise(res):
                     "minus_no_exclusion": {"mean": round(float((piv[p] - base).mean()), 1), "ci95_over_trials": interval(piv[p] - base),
                                            "share_of_trials_better": round(float((piv[p] > base).mean()), 3)},
                     "minus_fixed_threshold_ml": {"mean": round(float((piv[p] - fixed).mean()), 1), "ci95_over_trials": interval(piv[p] - fixed)},
+                    "absolute": {k: absolute(g[k]) for k in ABS_METRICS},
                     **{k: round(float(g[k].mean()), 1) for k in ["spend_removed", "auto_excluded_terms", "wrongly_excluded_valuable_terms",
                                                                  "contribution_lost_to_wrong_exclusions",
                                                                  "auto_excluded_exact_or_substitute", "reviewed_terms"]}}
@@ -183,8 +203,26 @@ def main():
                            "Risk-aware + human review", "Performance rule (>= 10 clicks, 0 orders)",
                            "Fixed-threshold ML (uncalibrated P(I) >= 0.5)", "Keyword-based exclusion"]} for s in r}
 
+    # Threshold sensitivity (added 2026-12-17): one threshold at a time, 50 worlds, same worlds as the baseline row.
+    THR = {"baseline (config values)": {},
+           **{f"min clicks {v}": {"min_clicks_for_evidence": v} for v in S["min_clicks_for_evidence"]},
+           **{f"protect if P(E)+P(S) >= {v}": {"protect_if_p_exact_or_substitute_above": v} for v in S["protect_threshold"]},
+           **{f"block if P(loss) > {v}": {"exclude_if_p_unprofitable_above": v} for v in S["exclude_threshold"]},
+           **{f"review if P(loss) > {v}": {"review_if_p_unprofitable_above": v} for v in S["review_threshold"]},
+           **{f"prior strength {v} clicks": {"prior_strength_clicks": v} for v in S["prior_strength_clicks"]}}
+    KEY = ["Risk-aware + human review", "Calibrated cost-sensitive (Bayesian CVR)", "Bayesian CVR, pooled prior (no relevance model)"]
+    thr = {}
+    for name, over in THR.items():
+        r = summarise(run_scenarios(terms, scfg, dict(pc, **over), n))
+        thr[name] = {s: {p: {"minus_no_exclusion": r[s]["policies"][p]["minus_no_exclusion"]["mean"],
+                             "ci95": r[s]["policies"][p]["minus_no_exclusion"]["ci95_over_trials"],
+                             "wrongly_excluded_valuable_terms": r[s]["policies"][p]["wrongly_excluded_valuable_terms"],
+                             "reviewed_terms": r[s]["policies"][p]["reviewed_terms"],
+                             "wasted_spend": r[s]["policies"][p]["absolute"]["wasted_spend"]["mean"]} for p in KEY} for s in r}
+    print(f"threshold sensitivity done in {time.time() - t0:.0f}s")
+
     res = {"terms": int(len(terms)), "config": scfg, "leakage_and_realism_checks": checks, "results": main_res,
-           "sensitivity_mean_net_utility_minus_no_exclusion": sens, "runtime_seconds": round(time.time() - t0, 1),
+           "sensitivity_mean_net_utility_minus_no_exclusion": sens, "threshold_sensitivity": thr, "runtime_seconds": round(time.time() - t0, 1),
            "run": run_info(dcfg)}
     json.dump(res, open(OUT / "policy_comparison.json", "w"), indent=2, default=str)
     write_md(res)
@@ -228,6 +266,51 @@ def write_md(res):
         rc = r["reason_codes_trial0"].get("Risk-aware + human review", {})
         L += ["", "Reason codes, risk-aware policy, first world: " + ", ".join(f"`{k}` {v:,}" for k, v in rc.items()) +
               f". Growth candidates (confidently profitable): {r['reason_codes_trial0']['growth_candidates_trial0']:,}."]
+    FAM = [("1. Never block", "No exclusion"), ("2. Relevance only: keyword overlap", "Keyword-based exclusion"),
+           ("2. Relevance only: uncalibrated model", "Fixed-threshold ML (uncalibrated P(I) >= 0.5)"),
+           ("2. Relevance only: calibrated model", "Relevance-only (calibrated P(I) >= 0.5)"),
+           ("3. Financial only: 10 clicks, 0 orders", "Performance rule (>= 10 clicks, 0 orders)"),
+           ("3. Financial only: Bayesian, pooled prior", "Bayesian CVR, pooled prior (no relevance model)"),
+           ("4. Combined: Bayesian + relevance prior", "Calibrated cost-sensitive (Bayesian CVR)"),
+           ("4. Combined: SearchGuard (risk-aware + review)", "Risk-aware + human review"),
+           ("Reference: oracle (knows hidden value)", "Oracle (knows true value; reference only)")]
+    def ab(a, k, d=0, pct=False):
+        x = a[k]
+        if x["mean"] is None:
+            return "n/a (no blocks)"
+        f = (lambda v: f"{v:.1%}") if pct else (lambda v: f"{v:,.{d}f}")
+        return f"{f(x['mean'])} [{f(x['ci95_over_trials'][0])}, {f(x['ci95_over_trials'][1])}]"
+    for s, rr in res["results"].items():
+        L += ["", f"## Policy families, scenario {s}: requested metrics (mean [middle 95% of worlds])", "",
+              "| Policy | Simulated profit | Wasted spend (kept losing terms) | Profitable sales missed | Share of blocks that were profitable | Blocks | Reviews |",
+              "|---|---|---|---|---|---:|---:|"]
+        for label, key in FAM:
+            a = rr["policies"][key]["absolute"]
+            L.append(f"| {label} | {ab(a, 'net_utility')} | {ab(a, 'wasted_spend')} | {ab(a, 'missed_profitable_orders', 1)} | "
+                     f"{ab(a, 'incorrect_block_rate', pct=True)} | {a['auto_excluded_terms']['mean']:,.0f} | {a['reviewed_terms']['mean']:,.0f} |")
+    L += ["", "Reading this table: *wasted spend* is money spent in the scoring weeks on kept terms whose true expected contribution is negative. "
+              "*Profitable sales missed* counts orders, in the scoring weeks, from profitable terms that a policy blocked automatically. "
+              "*Share of blocks that were profitable* is the incorrect-blocking rate; compare it with the number of blocks (a policy can have a "
+              "low rate and still block many good terms, or the reverse). Absolute intervals overlap because the simulated worlds differ "
+              "in size (traffic, prices); to compare two policies use the paired differences in the scenario tables above, where both "
+              "policies face the same worlds.",
+          "", "**Assumption that flatters the review policy:** the simulated reviewer always knows whether a term is truly profitable. "
+              "Real reviewers make mistakes, so the review policy's wasted-spend and missed-sales figures are best cases. Each review costs "
+              f"${c['policies']['review_cost_usd']:.2f}, and at most {c['policies']['review_budget_share']:.0%} of terms can be reviewed; "
+              "the budget is almost always fully used."]
+    T = res["threshold_sensitivity"]
+    L += ["", "## Threshold sensitivity (one threshold changed at a time, 50 worlds, simulated $)", "",
+          "Each cell: profit minus never-block [middle 95% of worlds] · profitable terms wrongly blocked · reviews. "
+          "The baseline row uses the same 50 worlds with the configured thresholds.", ""]
+    for p in ["Risk-aware + human review", "Calibrated cost-sensitive (Bayesian CVR)"]:
+        L += [f"**{p}**", "", "| Setting | " + " | ".join(T["baseline (config values)"].keys()) + " |", "|---|" + "---|" * len(T["baseline (config values)"])]
+        for name, d in T.items():
+            cells = []
+            for s in d:
+                v = d[s][p]
+                cells.append(f"{v['minus_no_exclusion']:+,.0f} [{v['ci95'][0]:+,.0f}, {v['ci95'][1]:+,.0f}] · {v['wrongly_excluded_valuable_terms']:.1f} · {v['reviewed_terms']:.0f}")
+            L.append(f"| {name} | " + " | ".join(cells) + " |")
+        L.append("")
     L += ["", "## Sensitivity (mean net utility minus no exclusion, simulated $, 50 worlds each)", "",
           "| Assumption changed | Scenario | Calibrated cost-sensitive | Same, pooled prior | Risk-aware + review | Performance rule | Fixed-threshold ML | Keyword |", "|---|---|---:|---:|---:|---:|---:|---:|"]
     for name, d in res["sensitivity_mean_net_utility_minus_no_exclusion"].items():

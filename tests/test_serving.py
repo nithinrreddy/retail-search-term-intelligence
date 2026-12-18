@@ -229,3 +229,64 @@ def test_auto_backend_falls_back_to_tfidf(model_path, monkeypatch, tmp_path):
     monkeypatch.setenv("SEARCHGUARD_DISTILBERT_DIR", str(tmp_path / "missing"))
     monkeypatch.setenv("SEARCHGUARD_MODEL", str(model_path))
     assert load_served("auto").meta["model_version"] == "toy"
+
+
+def test_demo_scenarios_file_is_complete():
+    """Every demo search has the fields the page and the regression check rely on, and human labels are valid."""
+    import json
+    from searchguard.serving.app import DEMO_PAGE
+    searches = json.loads((DEMO_PAGE.parent / "scenarios.json").read_text())["searches"]
+    assert len(searches) >= 5
+    for q, s in searches.items():
+        assert s["query"] == q and s["split"] in {"dev", "calib"}          # never the locked test set
+        assert s["ad"]["human_label"] == "E" and s["wrong"]["human_label"] == "I"
+        assert len(s["other_labels"]) == len(s["others"]) and set(s["other_labels"]) <= set("ESCI")
+        assert s["cpc"] > 0 and s["ad"]["price"] > 0 and s["wrong"]["price"] > 0 and 0 < s["margin"] <= 100
+        assert set(s["situations"]) == {"Proven winner", "Too early to tell", "Relevant but not selling", "Wasting money"}
+        for v in s["situations"].values():
+            assert 0 <= v["orders"] <= v["clicks"]
+    assert sum("known_failure" in s for s in searches.values()) >= 1   # at least one genuine model error is shown
+
+
+def test_experiments_page_and_data(client):
+    page = client.get("/experiments")
+    assert page.status_code == 200 and "Simulated" in page.text and "Real data" in page.text
+    d = client.get("/experiments/data").json()
+    assert d["esci"]["test_pairs"] == 181701
+    fams = {r["family"] for r in d["simulation"]["scenarios"]["aligned"]}
+    assert {"1", "2", "3", "4"} <= fams                      # never / relevance-only / financial-only / combined
+    sg = next(r for r in d["simulation"]["scenarios"]["aligned"] if r["key"] == "Risk-aware + human review")
+    lo, hi = sg["minus_never_block"]["ci95_over_trials"]
+    assert lo <= sg["minus_never_block"]["mean"] <= hi
+
+
+def test_decide_explains_its_maths(client):
+    d = decide(client, clicks=120, orders=10).json()
+    e = d["economics"]
+    assert e["prior"]["alpha"] == pytest.approx(50 * 0.03) and e["prior"]["beta"] == pytest.approx(50 * 0.97)
+    assert e["posterior"]["alpha"] == pytest.approx(1.5 + 10) and e["posterior"]["beta"] == pytest.approx(48.5 + 110)
+    assert e["estimated_cvr"] == pytest.approx(11.5 / (11.5 + 158.5), abs=1e-4)
+    assert e["profit_per_sale"] == pytest.approx(45 * 0.35) and e["breakeven_impossible"] is False
+    assert "not connected" not in d["note"] and "nothing is sent to Amazon Ads" in d["note"]
+
+
+def test_decide_impossible_breakeven_and_zero_clicks(client):
+    d = decide(client, cpc=100.0, price=20.0, clicks=50, orders=0).json()      # one click costs more than a sale earns
+    assert d["economics"]["breakeven_impossible"] is True and d["economics"]["p_unprofitable"] == 1.0
+    assert d["action"] in {"exclude_exact_match_negative", "human_review"}
+    z = decide(client, clicks=0, orders=0).json()
+    assert z["action"] == "keep" and z["economics"]["observed_cvr"] is None
+
+
+@pytest.mark.parametrize("bad", [{"cpc": 0}, {"price": -5}, {"margin": 0}, {"margin": 1.2}, {"account_cvr": 0},
+                                 {"clicks": -1}, {"orders": 500}, {"clicks": "many"}])
+def test_decide_rejects_invalid_inputs(client, bad):
+    assert decide(client, **bad).status_code == 422
+
+
+def test_distilbert_missing_files_are_named(tmp_path):
+    pytest.importorskip("torch")
+    from searchguard.serving.model import DistilBertServed
+    (tmp_path / "config.json").write_text("{}")
+    with pytest.raises(FileNotFoundError, match="model.safetensors.*tokenizer.json|tokenizer_config.json"):
+        DistilBertServed(tmp_path, 1.8, 128, 8)

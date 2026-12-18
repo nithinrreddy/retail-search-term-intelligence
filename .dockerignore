@@ -3,6 +3,8 @@
 data
 artifacts
 reports
+!reports/results_summary.json
+!reports/simulation/policy_comparison.json
 models
 notebooks
 legacy

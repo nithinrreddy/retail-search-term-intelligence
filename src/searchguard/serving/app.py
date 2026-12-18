@@ -19,6 +19,7 @@ The decision rules were evaluated only in a simulator; no real advertising outco
 from __future__ import annotations
 
 import io
+import json
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -34,7 +35,7 @@ from pydantic import BaseModel, Field
 from searchguard.evaluation.metrics import LABELS
 from searchguard.models import lexical
 from searchguard.models.tfidf_lr import short_product
-from searchguard.paths import CONFIGS
+from searchguard.paths import CONFIGS, REPORTS
 from searchguard.serving.model import BACKENDS, available_backends, default_backend, load_served, to_frame
 from searchguard.simulation import policies as pol
 
@@ -101,6 +102,48 @@ DEMO_PAGE = Path(__file__).parent / "static" / "demo.html"
 @app.get("/", include_in_schema=False)
 def demo():
     return FileResponse(DEMO_PAGE, media_type="text/html")
+
+
+FAMILIES = [("Never block", "1", "No exclusion"),
+            ("Relevance only: keyword overlap", "2", "Keyword-based exclusion"),
+            ("Relevance only: uncalibrated model", "2", "Fixed-threshold ML (uncalibrated P(I) >= 0.5)"),
+            ("Relevance only: calibrated model", "2", "Relevance-only (calibrated P(I) >= 0.5)"),
+            ("Financial only: 10 clicks, 0 orders", "3", "Performance rule (>= 10 clicks, 0 orders)"),
+            ("Financial only: Bayesian", "3", "Bayesian CVR, pooled prior (no relevance model)"),
+            ("Combined: Bayesian + relevance prior", "4", "Calibrated cost-sensitive (Bayesian CVR)"),
+            ("SearchGuard: combined + human review", "4", "Risk-aware + human review"),
+            ("Oracle (knows the hidden answer)", "ref", "Oracle (knows true value; reference only)")]
+
+
+@app.get("/experiments", include_in_schema=False)
+def experiments_page():
+    return FileResponse(DEMO_PAGE.parent / "experiments.html", media_type="text/html")
+
+
+@app.get("/experiments/data")
+def experiments_data():
+    """Verified results for the Experiments page: real-data ESCI results and simulated policy results, kept separate."""
+    try:
+        esci = json.load(open(REPORTS / "results_summary.json"))
+        sim = json.load(open(REPORTS / "simulation" / "policy_comparison.json"))
+    except FileNotFoundError as e:
+        raise HTTPException(503, f"results not found ({e.filename}); run python -m searchguard.report_results "
+                                 "and python -m searchguard.run_simulation")
+    scen = {}
+    for s, r in sim["results"].items():
+        scen[s] = [{"label": label, "family": fam, "key": key,
+                    "minus_never_block": r["policies"][key]["minus_no_exclusion"],
+                    "absolute": r["policies"][key]["absolute"]} for label, fam, key in FAMILIES]
+    c = sim["config"]
+    return {"esci": esci,
+            "simulation": {"terms": sim["terms"], "worlds": c["trials"], "history_weeks": c["history_periods"],
+                           "scoring_weeks": c["eval_periods"], "review_cost": c["policies"]["review_cost_usd"],
+                           "review_budget_share": c["policies"]["review_budget_share"], "scenarios": scen,
+                           "relevance_prior_minus_pooled_prior": {s: r["relevance_prior_minus_pooled_prior"] for s, r in sim["results"].items()},
+                           "threshold_sensitivity": sim["threshold_sensitivity"],
+                           "leakage_checks": {s: {"metrics_only_macro_f1": v["metrics_only_classifier_macro_f1"],
+                                                  "majority_macro_f1": v["majority_class_macro_f1_reference"]}
+                                              for s, v in sim["leakage_and_realism_checks"].items()}}}
 
 
 @app.get("/scenarios", include_in_schema=False)
@@ -240,7 +283,9 @@ def decide(req: DecideRequest):
     pc, kappa = POLICY_CFG, POLICY_CFG["prior_strength_clicks"]
     a = kappa * req.account_cvr + req.orders
     b = kappa * (1 - req.account_cvr) + req.clicks - req.orders
-    breakeven = min(req.cpc / (req.margin * req.price), 1.0)
+    breakeven_raw = req.cpc / (req.margin * req.price)
+    breakeven = min(breakeven_raw, 1.0)     # >= 100%: even if every click bought, the term could not pay
+
     p_unprof = float(beta.cdf(breakeven, a, b))
     p_es = float(r.pcal_E + r.pcal_S)
     protected = p_es >= pc["protect_if_p_exact_or_substitute_above"]
@@ -256,7 +301,11 @@ def decide(req: DecideRequest):
     return {**versions(m), "action": action, "reason": reason,
             "relevance": {"label": r.label, "probabilities": {l: round(float(getattr(r, f"pcal_{l}")), 4) for l in LABELS},
                           "p_exact_or_substitute": round(p_es, 4), "protected": bool(protected)},
-            "economics": {"breakeven_cvr": round(breakeven, 4),
+            "economics": {"breakeven_cvr": round(breakeven, 4), "breakeven_impossible": bool(breakeven_raw >= 1.0),
+                          "profit_per_sale": round(req.price * req.margin, 2),
+                          "prior": {"strength_clicks": kappa, "mean": req.account_cvr,
+                                    "alpha": round(kappa * req.account_cvr, 4), "beta": round(kappa * (1 - req.account_cvr), 4)},
+                          "posterior": {"alpha": round(a, 4), "beta": round(b, 4)},
                           "observed_cvr": round(req.orders / req.clicks, 4) if req.clicks else None,
                           "estimated_cvr": round(a / (a + b), 4), "p_unprofitable": round(p_unprof, 4),
                           "spend": round(req.clicks * req.cpc, 2),
@@ -264,4 +313,7 @@ def decide(req: DecideRequest):
             "thresholds": {"min_clicks": pc["min_clicks_for_evidence"], "exclude_above": pc["exclude_if_p_unprofitable_above"],
                            "review_above": pc["review_if_p_unprofitable_above"],
                            "protect_if_p_exact_or_substitute_above": pc["protect_if_p_exact_or_substitute_above"]},
-            "note": "Decision rules were evaluated in simulation only."}
+            "note": ("Decision rules were evaluated in simulation only. Blocking is a recommendation (an exact-match "
+                     "negative keyword for this search and this ad); nothing is sent to Amazon Ads. Unlike the simulated "
+                     "policy, this single-search endpoint uses the advertiser's usual conversion rate as the prior and "
+                     "applies no review budget (see docs/decision_policy.md).")}

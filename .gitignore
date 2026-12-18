@@ -13,3 +13,6 @@ data/processed/
 artifacts/
 .pytest_cache/
 *.egg-info/
+
+# Hugging Face Space build output (deploy/huggingface/prepare_space.py)
+build/

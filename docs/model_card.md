@@ -46,6 +46,7 @@ Intervals are query-grouped bootstrap (2,000 resamples).
 - Trained on 25% of the training queries; scores on the full data may differ.
 - The TF-IDF model scores a product partly against the other candidates sent for the same query; single-product requests score lower (dev macro F1 0.346 vs 0.368).
 - DistilBERT's CPU latency in the API was not measured.
+- Loading checks: the app refuses to start DistilBERT if a checkpoint file is missing, if the label order differs from E/S/C/I, or if the tokenizer does not lowercase text (the model is uncased); `/health` reports the SHA-256 prefix of the weights.
 - Before calibration, DistilBERT's confidence was much higher than its accuracy. Use only the calibrated probabilities.
 - The released test split combines the paper's public and private tests, so scores are not comparable with leaderboard numbers.
 - DistilBERT was still improving at epoch 3 of a pre-set 3 epochs.

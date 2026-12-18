@@ -69,6 +69,13 @@ def fixed_threshold_ml(obs, pc, margin):
     return np.where(ex, EXCLUDE, KEEP), np.where(ex, "exclude:uncalibrated_p_irrelevant_high", "keep:p_irrelevant_low").astype(object)
 
 
+def relevance_only_calibrated(obs, pc, margin):
+    """Relevance-only baseline on calibrated probabilities: exclude when calibrated P(I) >= the same 0.5 cut-off."""
+    _check(obs)
+    ex = obs["pcal_I"].values >= pc["fixed_threshold_p_irrelevant"]
+    return np.where(ex, EXCLUDE, KEEP), np.where(ex, "exclude:calibrated_p_irrelevant_high", "keep:p_irrelevant_low").astype(object)
+
+
 def performance_rule(obs, pc, margin):
     """Conventional practitioner heuristic, no model: exclude after N clicks with zero orders."""
     _check(obs)
@@ -121,6 +128,7 @@ POLICIES = {
     "No exclusion": no_exclusion,
     "Keyword-based exclusion": keyword,
     "Fixed-threshold ML (uncalibrated P(I) >= 0.5)": fixed_threshold_ml,
+    "Relevance-only (calibrated P(I) >= 0.5)": relevance_only_calibrated,
     "Performance rule (>= 10 clicks, 0 orders)": performance_rule,
     "Bayesian CVR, pooled prior (no relevance model)": bayesian_pooled_prior,
     "Calibrated cost-sensitive (Bayesian CVR)": calibrated_cost_sensitive,
